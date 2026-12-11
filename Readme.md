@@ -1,57 +1,74 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/Logo-diginamic-color-blk.png">
-    <img src="assets/Logo-diginamic-color.svg" alt="Diginamic Formation" width="358">
-  </picture>
-</p>
+# Python et les bases de données
 
-# Template de cours public
+Un programme Python qui garde ses données dans des dictionnaires les perd au
+premier redémarrage. Ce cours apprend à les ranger dans une base, à écrire le
+schéma qui les tient, et à interroger cette base depuis Python avec SQLModel.
 
-Ce dépôt est le modèle des cours Diginamic. On n'y rédige pas de cours : on
-s'en sert pour créer le dépôt de chaque cours, qui hérite de tout l'outillage :
+Deux journées, trois chapitres, un exercice par chapitre avec son corrigé. Aucune
+installation de serveur de base de données n'est nécessaire : le cours travaille
+sur SQLite, une base qui tient dans un fichier.
 
-- le **support de cours** en PDF, assemblé à partir du Readme et des chapitres ;
-- les **diapositives**, en PDF et PPTX, sur fond sombre et sur fond clair ;
-- une **release** GitHub par version, qui porte ces documents ;
-- la **partie pédagogique** du cours : un dépôt privé `<cours>-Peda`, où sont
-  produits la déclaration RNCP et le syllabus.
+## Ce que vous saurez faire à la fin
 
-Les fichiers du template servent à la fois de documentation et d'exemple : ce
-Readme montre comment ouvrir un cours, les chapitres comment les écrire.
+- décrire une base par ses tables, ses colonnes, ses clés et ses contraintes, et
+  justifier chaque décision ;
+- décider où placer une clé étrangère, et ce qui arrive quand on supprime le
+  parent ;
+- écrire un modèle SQLModel qui donne une table, et le distinguer d'un modèle de
+  données qui valide une entrée ;
+- créer les tables dans une base de développement, et vérifier le schéma
+  réellement obtenu ;
+- écrire les quatre opérations d'un CRUD avec une session, en sachant ce que
+  chaque geste envoie à la base ;
+- filtrer, trier et paginer une collection sans deviner combien de lignes
+  existent ;
+- distinguer une absence, un conflit et une erreur de validation, et choisir le
+  code de statut qui va avec ;
+- compter les requêtes qu'une lecture déclenche, et reconnaître un N+1.
 
-## 1. Créer le dépôt d'un cours
+## Prérequis
 
-1. **Créer le dépôt** : sur GitHub, *Use this template* → *Create a new
-   repository*, propriétaire `DiginamicAcademy`, nom du cours sans espace ni
-   accent (`Angular-22`), visibilité *Public*.
-2. **Déclarer le cours** dans `config.yaml` : ce qu'il vise (`course`) et qui
-   le signe (`credits`).
-3. **Faire place nette** : réécrire ce Readme, remplacer les chapitres `00-` à
-   `05-` et `slides.md` par ceux du cours.
-4. **Rédiger**, en poussant au fil de l'eau.
-5. **Publier une version** : `git tag v1.0 && git push origin v1.0`.
+- **Python impératif** : variables, types, fonctions, boucles, listes et
+  dictionnaires. Le cours écrit des classes et des annotations de type, sans les
+  enseigner.
+- **Python orienté objet** : classes, héritage, attributs. SQLModel repose
+  entièrement dessus.
+- **Bases de données** : avoir vu ce qu'est une table, une ligne, une colonne, et
+  savoir lire un `SELECT` simple. Les requêtes du cours sont données quand elles
+  servent ; aucune n'est à inventer.
 
-Chaque étape est détaillée au [chapitre 00](00-Creer-un-depot-de-cours.md).
+Aucune connaissance d'un cadriciel web n'est nécessaire. Le chapitre 03 montre en
+huit lignes comment la session s'ouvre dans une requête, et c'est tout ce qu'il
+en dit.
 
-## 2. Comment rédiger le cours ?
+## Les deux journées
 
-### 2.1 Parties conseillées
+**Journée 1 : le modèle et sa traduction.** Le chapitre 01 décide le schéma :
+tables, clés, cardinalités, contraintes, nullabilité, et ce que l'application
+devra savoir répondre. Le chapitre 02 fait passer ce schéma dans du code, avec
+SQLModel : modèles de table, moteur, session, relations, cycle de vie d'une
+session.
 
-Commencer par une section "Objectifs pédagogiques" rappelant / dévoilant les objectifs du cours.
+**Journée 2 : l'usage.** Le chapitre 03 branche les opérations sur la base :
+créer, lire, modifier, supprimer, filtrer, trier, paginer, et traiter les trois
+cas qui séparent une démonstration d'une application : la ligne absente, la ligne
+en double, la collection vide.
 
-Continuer avec un phasage : quelles sont les étapes du cours ?
+## Le contenu du cours
 
-## 3. Le parcours
+- [01 - Modéliser une base](01-modeliser-une-base.md)
+- [02 - SQLModel : tables et relations](02-sqlmodel-tables-et-relations.md)
+- [03 - Persister et interroger](03-persister-et-interroger.md)
+- [A - Glossaire et ressources](A-Glossaire-et-ressources.md)
 
-Chaque étape est un fichier. On les suit **dans l'ordre** : chacune s'appuie sur la base laissée par la précédente.
+## La pile employée
 
-| # | Étape | Durée | Ce qu'on y fait |
-|---|---|---|---|
-| [00](00-Creer-un-depot-de-cours.md) | Créer le dépôt d'un cours | 15 min | le bouton *Use this template*, ce qu'on garde et ce qu'on remplace, la première version |
-| [01](01-Exemple%20de%20cours%20en%20un%20seul%20fichier.md) | Un cours en un seul fichier | 20 min | la structure type d'un chapitre : objectifs, schémas Mermaid, images, code, parties escamotables |
-| [02](02-Exemple%20de%20cours%20en%20multi-fichier.md) | Organiser un cours en plusieurs fichiers | 20 min | nommage et ordre des chapitres, intercalaires, liens entre fichiers, pièges de génération |
-| [03](03-Slides.md) | Faire les diapositives avec Marp | 20 min | en-tête du diaporama, séparation des diapositives, images, duo sombre / clair, prévisualisation |
-| [04](04-Auteurs-et-contributeurs.md) | Créditer l'auteur et les contributeurs | 10 min | la section `credits` de `config.yaml`, la liste tirée de l'historique git, la section « Crédits » |
-| [05](05-Partie-pedagogique.md) | Déclarer le cours et sa partie pédagogique | 15 min | la section `course` de `config.yaml`, sa vérification, le dépôt privé `-Peda` créé et régénéré à chaque version |
+Python 3.13, SQLModel 0.0.50, SQLAlchemy 2.1, Pydantic 2.
 
-Ce tableau est le sommaire du cours : il tient lieu de plan et donne au lecteur une idée du temps à prévoir. Les liens pointent vers les fichiers du dépôt ; à la génération du support, ils deviennent des liens internes vers le chapitre correspondant.
+```bash
+pip install "sqlmodel==0.0.50"
+```
+
+Les sorties citées dans les chapitres ont été obtenues sur ces versions : un
+message d'erreur recopié d'une autre installation peut différer sans que le code
+soit faux.
