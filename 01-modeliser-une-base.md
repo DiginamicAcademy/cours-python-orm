@@ -384,7 +384,7 @@ Cette définition a des effets surprenants. Le support des mesures est une table
   `IS NOT NULL`.
 - Un filtre `date_retour != '2026-11-18'` écarte la ligne non rendue, sans rien
   dire : elle n'est ni retenue ni signalée. Des trois emprunts, ce filtre n'en
-  rend qu'un. Pour retrouver les deux autres, il faut écrire
+  rend qu'un. Pour retrouver la ligne écartée, il faut écrire
   `date_retour IS NULL OR date_retour != '2026-11-18'`, qui en rend deux.
 - L'inverse ne corrige rien : `NOT (date_retour = '2026-11-18')` rend le même
   compte, un, parce que la négation d'une comparaison sur NULL est encore NULL.

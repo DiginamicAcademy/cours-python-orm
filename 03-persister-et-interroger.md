@@ -181,14 +181,23 @@ Une dépendance FastAPI écrit ce branchement en huit lignes, et c'est le seul
 endroit du chapitre qui nomme un cadriciel :
 
 ```python
-from collections.abc import Generator
+from collections.abc import Iterator
+from typing import Annotated
+
+from fastapi import Depends
 
 
-def get_session() -> Generator[Session, None, None]:
+def get_session() -> Iterator[Session]:
     """Ouvre une session pour une requête, et la referme quoi qu'il arrive."""
     with Session(engine) as session:
         yield session
+
+
+SessionDep = Annotated[Session, Depends(get_session)]
 ```
+
+`SessionDep` est le nom que le cours suivant réutilise partout : une route écrit
+`session: SessionDep` et n'a plus à répéter la dépendance.
 
 `check_same_thread=False` est propre à SQLite : FastAPI exécute une route
 ordinaire dans un fil d'exécution différent de celui qui a ouvert la connexion, et
