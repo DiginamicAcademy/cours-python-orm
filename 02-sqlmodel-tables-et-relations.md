@@ -438,12 +438,11 @@ utilisable d'un seul côté, et la seconde moitié du code ne trouve rien.
 L'annotation qui cite une classe écrite plus bas se met entre guillemets :
 `list["Livre"]`, puisque `Livre` n'existe pas encore quand `Auteur` est défini.
 Quand la classe existe déjà, comme `Auteur` pour `Livre`, l'annotation s'écrit
-normalement. Un piège mesuré : `auteur: "Auteur | None"` échoue au premier objet
-construit, sur `InvalidRequestError: ... expression 'Auteur | None' failed to
-locate a name`. Les guillemets doivent entourer le nom de classe seul,
-`Optional["Auteur"]`, ou disparaître quand la classe est déjà connue. Mettre
-l'union entière entre guillemets ne veut rien dire pour SQLAlchemy, qui cherche
-une classe de ce nom.
+normalement. Un piège à connaître : `auteur: "Auteur | None"` échoue au premier
+objet construit, sur `InvalidRequestError` à la configuration des mappers. Les
+guillemets doivent entourer le nom de classe seul, `Optional["Auteur"]`, ou
+disparaître quand la classe est déjà connue. Une union entière entre guillemets
+n'est pas un nom que SQLAlchemy sait résoudre.
 
 `passive_deletes="all"` accompagne ici la relation : il indique à l'ORM de ne pas
 s'occuper des enfants au moment d'une suppression, et de laisser la base
