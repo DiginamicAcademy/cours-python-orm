@@ -66,3 +66,7 @@ entre parenthèses est celui qui les travaille.
 - **SQLite**, documentation officielle, pour les types, `STRICT` et les clés étrangères : <https://www.sqlite.org/lang_createtable.html>
 - **Pydantic 2**, documentation officielle, pour la validation : <https://docs.pydantic.dev/latest/>
 - **FastAPI**, section "Bases de données SQL" du tutoriel, pour le branchement d'une session par requête : <https://fastapi.tiangolo.com/tutorial/sql-databases/>
+
+---
+
+[← Chapitre précédent](03-persister-et-interroger.md) · [Sommaire](Readme.md)
