@@ -786,6 +786,8 @@ WHERE etage = NULL;
 | --- | --- |
 | *aucune ligne* | |
 
+- `NULL` n'est pas une valeur, c'est une absence : `= NULL` n'est jamais vrai, sans être une erreur.
+
 ```sql
 SELECT nom, etage
 FROM salle
@@ -797,7 +799,6 @@ WHERE etage <> 1;
 | B204 | 2 |
 | C305 | 3 |
 
-- `NULL` n'est pas une valeur, c'est une absence : `= NULL` n'est jamais vrai, sans être une erreur.
 - `<> 1` écarte aussi les lignes dont la valeur est `NULL`.
 - `NOT IN (1, NULL)` ne renvoie **rien** : un seul `NULL` dans la liste suffit.
 
