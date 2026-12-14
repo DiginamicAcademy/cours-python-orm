@@ -512,11 +512,15 @@ HAVING          -- les groupes gardés
 ```sql
 SELECT * FROM salle;
 SELECT nom, places FROM salle;
-SELECT nom, places FROM salle WHERE places >= 10;
 ```
 
 - `*` rend toutes les colonnes, dans l'ordre du schéma.
 - Nommer les colonnes restreint le résultat ; l'ordre de la liste est celui des colonnes rendues.
+
+```sql
+SELECT nom, places FROM salle WHERE places >= 10;
+```
+
 - Sans `WHERE`, la requête rend toutes les lignes.
 
 ---
