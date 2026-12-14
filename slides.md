@@ -55,6 +55,7 @@ style: |
   .juste { color: #67b26f; font-weight: 700; }
   .agregat { color: #e8a33d; font-weight: 700; }
   .note { color: #8b8b97; }
+  section.etapes > table, section.etapes > marp-pre, section.etapes > p { margin: 4px 0; }
   section hr { border: none; border-top: 1px solid #3a3744; margin: 10px 0; }
   .duo p { margin: 0 0 4px; }
   .duo table { margin: 0; }
@@ -893,24 +894,41 @@ HAVING <span class="agregat">SUM(places)</span> &gt; 10;</pre>
 
 ---
 
-<!-- _class: serre -->
+<!-- _class: serre etapes -->
 
 ## II. WHERE avant, HAVING après
 
+| id | nom | etage | places |
+| --- | --- | --- | --- |
+| 1 | A101 | 1 | 12 |
+| 2 | B204 | 2 | `NULL` |
+| 3 | A102 | 1 | 6 |
+
 ```sql
-SELECT etage, COUNT(*), SUM(places)
-FROM salle
-WHERE places > 10
+WHERE places > 5
+```
+
+| id | nom | etage | places |
+| --- | --- | --- | --- |
+| 1 | A101 | 1 | 12 |
+| 3 | A102 | 1 | 6 |
+
+```sql
 GROUP BY etage
-HAVING SUM(places) > 10;
 ```
 
 | etage | COUNT(*) | SUM(places) |
 | --- | --- | --- |
-| 1 | 1 | 12 |
+| 1 | 2 | 18 |
 
-- Le `WHERE` écarte d'abord la salle de 6 places : l'étage 1 ne compte plus qu'une salle pour 12 places, au lieu de deux pour 18.
-- Le `HAVING` filtre ensuite les groupes déjà formés : les deux ne s'échangent pas.
+```sql
+HAVING SUM(places) > 20
+```
+
+| etage | COUNT(*) | SUM(places) |
+| --- | --- | --- |
+
+Zéro ligne : le groupe à 18 n'atteint pas 20.
 
 ---
 
