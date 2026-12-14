@@ -429,25 +429,27 @@ ALTER TABLE salle ADD CONSTRAINT etage_borne CHECK (etage BETWEEN 0 AND 5);
 ## Correction - Les deux tables en SQLModel
 
 ```python
+from datetime import datetime
 from sqlmodel import SQLModel, Field
 
-class Album(SQLModel, table=True):
+class Salle(SQLModel, table=True):
     id: int | None = Field(default=None, primary_key=True)
-    titre: str
-    annee: int
+    nom: str
+    etage: int
+    places: int
 
-class Piste(SQLModel, table=True):
+class Reservation(SQLModel, table=True):
     id: int | None = Field(default=None, primary_key=True)
-    titre: str
-    duree: int
-    album_id: int = Field(foreign_key="album.id")
+    debut: datetime
+    fin: datetime
+    salle_id: int = Field(foreign_key="salle.id")
 
 SQLModel.metadata.create_all(engine)
 ```
 
 - `table=True` fait la table : sans lui, la classe n'est qu'un schéma.
 - Le type Python donne le type SQL : `int` en `INT`, `str` en `VARCHAR`.
-- `foreign_key="album.id"` : la table en minuscules, la colonne après le point.
+- `foreign_key="salle.id"` : la table en minuscules, la colonne après le point.
 
 ---
 
@@ -459,11 +461,11 @@ SQLModel.metadata.create_all(engine)
 from sqlmodel import Session
 
 with Session(engine) as session:
-    album = Album(titre="Kind of Blue", annee=1959)
-    session.add(album)
+    salle = Salle(nom="A101", etage=1, places=12)
+    session.add(salle)
     session.commit()
-    session.refresh(album)
-    print(album.id)
+    session.refresh(salle)
+    print(salle.id)
 ```
 
 - `add` met l'objet dans la session : rien n'est écrit avant le `commit`.
