@@ -995,15 +995,15 @@ ALTER TABLE reservation
   ON DELETE CASCADE;
 ```
 
-| `ON DELETE` | Ce qui arrive aux réservations de la salle supprimée |
-| --- | --- |
-| `RESTRICT` | erreur, la salle ne part pas : c'est le défaut |
-| `CASCADE` | elles partent avec elle |
-| `SET NULL` | leur `salle_id` passe à `NULL` |
+| | `ON DELETE` : la salle disparaît | `ON UPDATE` : son `id` change |
+| --- | --- | --- |
+| `RESTRICT` | erreur, la salle ne part pas : c'est le défaut | erreur, l'`id` ne change pas : c'est le défaut |
+| `CASCADE` | ses réservations partent avec elle | leur `salle_id` suit le nouvel `id` |
+| `SET NULL` | leur `salle_id` passe à `NULL` | leur `salle_id` passe à `NULL` |
 
 - La clause se pose à la création comme ici, et se change en retirant puis en reposant la contrainte.
 - `CASCADE` s'écrit en connaissance de cause : il efface des lignes qu'on n'a pas nommées.
-- `SET NULL` demande une colonne qui accepte `NULL`, et une réservation sans salle ne veut plus rien dire.
+- `ON UPDATE` ne se déclenche jamais ici : un `id` `AUTO_INCREMENT` n'est pas réécrit.
 
 ---
 
