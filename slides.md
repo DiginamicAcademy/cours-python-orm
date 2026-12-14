@@ -54,6 +54,8 @@ style: |
   .faux { color: #e06a5f; font-weight: 700; }
   .juste { color: #67b26f; font-weight: 700; }
   .agregat { color: #e8a33d; font-weight: 700; }
+  .note { color: #8b8b97; }
+  section hr { border: none; border-top: 1px solid #3a3744; margin: 10px 0; }
   .duo p { margin: 0 0 4px; }
   .duo table { margin: 0; }
   .hljs-keyword, .hljs-built_in { color: #8261f1; }
@@ -846,19 +848,21 @@ FROM salle;
 
 ## I. Grouper
 
-<pre class="sql">SELECT <span class="juste">etage</span>, <span class="agregat">COUNT(*)</span>, <span class="agregat">SUM(places)</span>
+<pre class="sql"><span class="note">-- la bonne façon</span>
+SELECT <span class="juste">etage</span>, <span class="agregat">COUNT(*)</span>, <span class="agregat">SUM(places)</span>
 FROM salle
 GROUP BY <span class="juste">etage</span>;</pre>
 
-<pre class="sql">SELECT <span class="faux">etage, nom</span>, COUNT(*)
-FROM salle GROUP BY <span class="faux">etage</span>;</pre>
+<hr>
 
-- `nom` n'est ni groupé ni agrégé : la base prend une des deux salles de l'étage 1, sans le signaler.
+<pre class="sql"><span class="note">-- deux mauvaises façons</span>
+SELECT <span class="faux">etage, nom</span>, <span class="agregat">COUNT(*)</span>   <span class="note">-- nom n'est ni groupé ni agrégé</span>
+FROM salle GROUP BY <span class="faux">etage</span>;
 
-<pre class="sql">SELECT <span class="faux">etage</span>, COUNT(*)
-FROM salle;  <span class="faux">-- aucun GROUP BY</span></pre>
+SELECT <span class="faux">etage</span>, <span class="agregat">COUNT(*)</span>
+FROM salle;   <span class="faux">-- aucun GROUP BY</span></pre>
 
-- Avec `ONLY_FULL_GROUP_BY`, les deux requêtes sont refusées, erreur 1055.
+- Avec `ONLY_FULL_GROUP_BY`, les deux requêtes du bas sont refusées, erreur 1055.
 
 ---
 
