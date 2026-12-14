@@ -1,6 +1,6 @@
-[← Chapitre précédent](06-td-06-les-transactions.md) · [Sommaire](Readme.md) · [Chapitre suivant →](A-Glossaire-et-ressources.md)
+[← Chapitre précédent](05-td-05-modifier-et-supprimer.md) · [Sommaire](Readme.md) · [Chapitre suivant →](07-td-07-les-transactions.md)
 
-# TD-07 - Créer et interroger une relation N..N
+# TD-06 - Créer et interroger une relation N..N
 
 > **Nature :** atelier, en autonomie · **Code :** SQL puis Python · **Livrable :** un dossier `td07/` et deux fichiers
 
@@ -19,15 +19,15 @@ Le TD précédent ajoutait des lignes. Celui-ci ajoute une relation. Un album pe
 
 ## Sommaire
 
-- [I. Le sujet et le livrable](#td-07-i-le-sujet-et-le-livrable)
-- [II. L'état de départ](#td-07-ii-l-etat-de-depart)
-- [III. Exercice 1 - Créer les deux tables](#td-07-iii-exercice-1-creer-les-deux-tables)
-- [IV. Exercice 2 - Remplir la liaison](#td-07-iv-exercice-2-remplir-la-liaison)
-- [V. Exercice 3 - Requêter dans les deux sens](#td-07-v-exercice-3-requeter-dans-les-deux-sens)
-- [VI. Exercice 4 - Le même travail en SQLModel](#td-07-vi-exercice-4-le-meme-travail-en-sqlmodel)
-- [VII. Auto-évaluation](#td-07-vii-auto-evaluation)
+- [I. Le sujet et le livrable](#td-06-i-le-sujet-et-le-livrable)
+- [II. L'état de départ](#td-06-ii-l-etat-de-depart)
+- [III. Exercice 1 - Créer les deux tables](#td-06-iii-exercice-1-creer-les-deux-tables)
+- [IV. Exercice 2 - Remplir la liaison](#td-06-iv-exercice-2-remplir-la-liaison)
+- [V. Exercice 3 - Requêter dans les deux sens](#td-06-v-exercice-3-requeter-dans-les-deux-sens)
+- [VI. Exercice 4 - Le même travail en SQLModel](#td-06-vi-exercice-4-le-meme-travail-en-sqlmodel)
+- [VII. Auto-évaluation](#td-06-vii-auto-evaluation)
 
-<a id="td-07-i-le-sujet-et-le-livrable"></a>
+<a id="td-06-i-le-sujet-et-le-livrable"></a>
 
 ## I. Le sujet et le livrable
 
@@ -39,7 +39,7 @@ La discothèque devient crédible : on ne sait plus qui a fait quoi. `album` ne 
 - `relations.py`, avec l'exercice 4 ;
 - `connexion.py` et `modeles.py`, repris des TD précédents.
 
-<a id="td-07-ii-l-etat-de-depart"></a>
+<a id="td-06-ii-l-etat-de-depart"></a>
 
 ## II. L'état de départ
 
@@ -50,7 +50,7 @@ SELECT id, titre, annee FROM album ORDER BY id;
 SELECT COUNT(*) FROM piste;
 ```
 
-<a id="td-07-iii-exercice-1-creer-les-deux-tables"></a>
+<a id="td-06-iii-exercice-1-creer-les-deux-tables"></a>
 
 ## III. Exercice 1 - Créer les deux tables
 
@@ -92,7 +92,7 @@ Les deux `NOT NULL` ne sont pas décoratifs. Une liaison dont une moitié manque
 
 </details>
 
-<a id="td-07-iv-exercice-2-remplir-la-liaison"></a>
+<a id="td-06-iv-exercice-2-remplir-la-liaison"></a>
 
 ## IV. Exercice 2 - Remplir la liaison
 
@@ -128,7 +128,7 @@ Réinsérer `(1, 1)` est refusé, la clé primaire composée le garde. Aucune co
 
 </details>
 
-<a id="td-07-v-exercice-3-requeter-dans-les-deux-sens"></a>
+<a id="td-06-v-exercice-3-requeter-dans-les-deux-sens"></a>
 
 ## V. Exercice 3 - Requêter dans les deux sens
 
@@ -170,7 +170,7 @@ La troisième requête compte les paires, pas les albums. `GROUP BY` sur l'album
 
 </details>
 
-<a id="td-07-vi-exercice-4-le-meme-travail-en-sqlmodel"></a>
+<a id="td-06-vi-exercice-4-le-meme-travail-en-sqlmodel"></a>
 
 ## VI. Exercice 4 - Le même travail en SQLModel
 
@@ -230,7 +230,7 @@ Une table de liaison n'a pas à être déclarée comme une relation dans SQLMode
 
 </details>
 
-<a id="td-07-vii-auto-evaluation"></a>
+<a id="td-06-vii-auto-evaluation"></a>
 
 ## VII. Auto-évaluation
 

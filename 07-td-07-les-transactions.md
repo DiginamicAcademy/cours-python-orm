@@ -1,6 +1,6 @@
-[← Chapitre précédent](05-td-05-modifier-et-supprimer.md) · [Sommaire](Readme.md) · [Chapitre suivant →](07-td-07-les-relations-n-n.md)
+[← Chapitre précédent](06-td-06-les-relations-n-n.md) · [Sommaire](Readme.md) · [Chapitre suivant →](A-Glossaire-et-ressources.md)
 
-# TD-06 - Les transactions
+# TD-07 - Les transactions
 
 > **Nature :** atelier, en autonomie · **Code :** SQL puis Python · **Livrable :** un dossier `td06/` et deux fichiers
 
@@ -19,15 +19,15 @@ Ce TD écrit plusieurs lignes qui doivent tenir ensemble. Un album et ses pistes
 
 ## Sommaire
 
-- [I. Le sujet et le livrable](#td-06-i-le-sujet-et-le-livrable)
-- [II. L'état de départ](#td-06-ii-l-etat-de-depart)
-- [III. Exercice 1 - Une écriture en deux temps](#td-06-iii-exercice-1-une-ecriture-en-deux-temps)
-- [IV. Exercice 2 - La même, annulée](#td-06-iv-exercice-2-la-meme-annulee)
-- [V. Exercice 3 - Sans transaction](#td-06-v-exercice-3-sans-transaction)
-- [VI. Exercice 4 - La session est la transaction](#td-06-vi-exercice-4-la-session-est-la-transaction)
-- [VII. Auto-évaluation](#td-06-vii-auto-evaluation)
+- [I. Le sujet et le livrable](#td-07-i-le-sujet-et-le-livrable)
+- [II. L'état de départ](#td-07-ii-l-etat-de-depart)
+- [III. Exercice 1 - Une écriture en deux temps](#td-07-iii-exercice-1-une-ecriture-en-deux-temps)
+- [IV. Exercice 2 - La même, annulée](#td-07-iv-exercice-2-la-meme-annulee)
+- [V. Exercice 3 - Sans transaction](#td-07-v-exercice-3-sans-transaction)
+- [VI. Exercice 4 - La session est la transaction](#td-07-vi-exercice-4-la-session-est-la-transaction)
+- [VII. Auto-évaluation](#td-07-vii-auto-evaluation)
 
-<a id="td-06-i-le-sujet-et-le-livrable"></a>
+<a id="td-07-i-le-sujet-et-le-livrable"></a>
 
 ## I. Le sujet et le livrable
 
@@ -41,7 +41,7 @@ Même discothèque, mêmes tables. Vous allez y ajouter un album et ses pistes, 
 
 Avant chaque transaction, dites ce que la base contiendra après. C'est la seule façon de vérifier autre chose que « la requête n'a pas planté ».
 
-<a id="td-06-ii-l-etat-de-depart"></a>
+<a id="td-07-ii-l-etat-de-depart"></a>
 
 ## II. L'état de départ
 
@@ -54,7 +54,7 @@ SELECT COUNT(*) FROM piste;
 
 Notez les deux résultats. Tout ce qui suit se vérifie par rapport à cet état.
 
-<a id="td-06-iii-exercice-1-une-ecriture-en-deux-temps"></a>
+<a id="td-07-iii-exercice-1-une-ecriture-en-deux-temps"></a>
 
 ## III. Exercice 1 - Une écriture en deux temps
 
@@ -84,7 +84,7 @@ Tant que le `COMMIT` n'a pas parlé, une autre session ouverte sur la même base
 
 </details>
 
-<a id="td-06-iv-exercice-2-la-meme-annulee"></a>
+<a id="td-07-iv-exercice-2-la-meme-annulee"></a>
 
 ## IV. Exercice 2 - La même, annulée
 
@@ -114,7 +114,7 @@ Une transaction se termine toujours de l'une des deux façons : validée ou annu
 
 </details>
 
-<a id="td-06-v-exercice-3-sans-transaction"></a>
+<a id="td-07-v-exercice-3-sans-transaction"></a>
 
 ## V. Exercice 3 - Sans transaction
 
@@ -150,7 +150,7 @@ C'est le cas que la transaction existe pour empêcher. Sans elle, il n'y a pas d
 
 </details>
 
-<a id="td-06-vi-exercice-4-la-session-est-la-transaction"></a>
+<a id="td-07-vi-exercice-4-la-session-est-la-transaction"></a>
 
 ## VI. Exercice 4 - La session est la transaction
 
@@ -204,7 +204,7 @@ Sous une session ouverte, un `add` non validé est visible **de cette session se
 
 </details>
 
-<a id="td-06-vii-auto-evaluation"></a>
+<a id="td-07-vii-auto-evaluation"></a>
 
 ## VII. Auto-évaluation
 

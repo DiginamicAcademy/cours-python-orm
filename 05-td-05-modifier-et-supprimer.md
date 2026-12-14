@@ -1,4 +1,4 @@
-[← Chapitre précédent](04-td-04-les-jointures.md) · [Sommaire](Readme.md) · [Chapitre suivant →](06-td-06-les-transactions.md)
+[← Chapitre précédent](04-td-04-les-jointures.md) · [Sommaire](Readme.md) · [Chapitre suivant →](06-td-06-les-relations-n-n.md)
 
 # TD-05 - Modifier et supprimer
 
@@ -266,4 +266,4 @@ Cochez ce que vous avez réellement fait, sans complaisance. Une case non coché
 
 ---
 
-[← Chapitre précédent](04-td-04-les-jointures.md) · [Sommaire](Readme.md) · [Chapitre suivant →](06-td-06-les-transactions.md)
+[← Chapitre précédent](04-td-04-les-jointures.md) · [Sommaire](Readme.md) · [Chapitre suivant →](06-td-06-les-relations-n-n.md)

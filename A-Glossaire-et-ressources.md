@@ -1,4 +1,4 @@
-[← Chapitre précédent](07-td-07-les-relations-n-n.md) · [Sommaire](Readme.md)
+[← Chapitre précédent](07-td-07-les-transactions.md) · [Sommaire](Readme.md)
 
 # A - Glossaire et ressources
 
@@ -69,4 +69,4 @@ entre parenthèses est celui qui les travaille.
 
 ---
 
-[← Chapitre précédent](07-td-07-les-relations-n-n.md) · [Sommaire](Readme.md)
+[← Chapitre précédent](07-td-07-les-transactions.md) · [Sommaire](Readme.md)

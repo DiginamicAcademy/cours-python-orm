@@ -1171,7 +1171,7 @@ CREATE TABLE facture (
 
 <!-- _class: exercise -->
 
-## [TD 07 - Créer et interroger une relation N..N](07-td-07-les-relations-n-n.md)
+## [TD 06 - Créer et interroger une relation N..N](06-td-06-les-relations-n-n.md)
 
 ---
 
@@ -1237,7 +1237,7 @@ COMMIT;   -- ou ROLLBACK;
 
 <!-- _class: exercise -->
 
-## [TD 06 - Les transactions](06-td-06-les-transactions.md)
+## [TD 07 - Les transactions](07-td-07-les-transactions.md)
 
 ---
 
