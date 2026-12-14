@@ -396,26 +396,6 @@ INSERT INTO salle (nom, etage, places) VALUES ('D406', 4, 6);
 
 ---
 
-## II. Insérer, l'index et les chaînes
-
-```sql
-SELECT nom FROM salle WHERE nom = 'A101';
-SELECT nom FROM salle WHERE nom LIKE 'A%';
-SELECT nom FROM salle WHERE nom LIKE '%02';
-```
-
-| Requête | Ce que la base parcourt |
-| --- | --- |
-| `nom = 'A101'` | descend l'index jusqu'à la bonne entrée |
-| `LIKE 'A%'` | lit une plage de l'index, celle qui commence par A |
-| `LIKE '%02'` | toute la table : le début n'est pas connu |
-
-- Un index est trié : il ne sert que si le début de la chaîne est connu.
-- `LIKE 'A%'` garde le tri, `LIKE '%02'` le perd : le motif commence par un joker.
-- Comparer deux chaînes suit la collation, et coûte plus qu'un entier.
-
----
-
 ## II. Ce que la base refuse
 
 ![h:155](assets/deck/schema-erreurs.svg)
