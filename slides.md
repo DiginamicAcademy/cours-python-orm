@@ -956,9 +956,14 @@ HAVING SUM(places) > 20
 
 ```sql
 -- viser d'abord
-SELECT id, nom FROM salle WHERE etage = 2;
+SELECT id, nom
+FROM salle
+WHERE etage = 2;
+
 -- puis tirer
-UPDATE salle SET places = places + 2 WHERE etage = 2;
+UPDATE salle
+SET places = places + 2
+WHERE etage = 2;
 ```
 
 - Sans `WHERE`, l'`UPDATE` touche toutes les lignes de la table.
