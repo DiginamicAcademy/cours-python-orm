@@ -1,4 +1,4 @@
-[Sommaire](Readme.md) · [Chapitre suivant →](01-modeliser-une-base.md)
+[Sommaire](Readme.md) · [Chapitre suivant →](02-ecrire-le-schema-et-les-donnees.md)
 
 # 01 - La base et ses réglages
 
@@ -384,4 +384,4 @@ engine = create_engine(url)
 
 ---
 
-[Sommaire](Readme.md) · [Chapitre suivant →](01-modeliser-une-base.md)
+[Sommaire](Readme.md) · [Chapitre suivant →](02-ecrire-le-schema-et-les-donnees.md)

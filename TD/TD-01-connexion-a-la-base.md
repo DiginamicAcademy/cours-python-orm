@@ -269,7 +269,7 @@ Résultat attendu : `1`. Et le message d'erreur, quand le mot de passe est faux 
 sqlalchemy.exc.OperationalError: (pymysql.err.OperationalError) (1045, "Access denied for user 'app_reservations'@'localhost' (using password: YES)")
 ```
 
-## Ce que SQLModel apporte ici
+#### Ce que SQLModel apporte ici
 
 `create_engine` reçoit une adresse unique, et cette adresse nomme son pilote : `mysql+pymysql`. Le moteur sait donc quel paquet parler au serveur, et le code n'a plus à connaître ni l'hôte, ni le compte, ni le mot de passe : il les a lus ailleurs. C'est ce déplacement qui rend la même base utilisable en local et sur un serveur, sans changer une ligne.
 

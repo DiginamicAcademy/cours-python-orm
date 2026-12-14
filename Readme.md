@@ -5,8 +5,8 @@ premier redémarrage. Ce cours apprend à les ranger dans une base, à écrire l
 schéma qui les tient, et à interroger cette base depuis Python avec SQLModel.
 
 Deux journées, neuf chapitres au support de présentation, sept TD et un TP. Aucune
-installation de serveur de base de données n'est nécessaire : le cours travaille
-sur SQLite, une base qui tient dans un fichier.
+installation de serveur de base de données n'est nécessaire : la MariaDB du cours
+est fournie, elle se lance en une commande depuis le dossier `environnement/`.
 
 ## Ce que vous saurez faire à la fin
 
@@ -22,9 +22,15 @@ sur SQLite, une base qui tient dans un fichier.
   chaque geste envoie à la base ;
 - filtrer, trier et paginer une collection sans deviner combien de lignes
   existent ;
-- distinguer une absence, un conflit et une erreur de validation, et choisir le
-  code de statut qui va avec ;
-- compter les requêtes qu'une lecture déclenche, et reconnaître un N+1.
+- compter, grouper et filtrer des groupes de lignes, sans confondre `WHERE` et
+  `HAVING` ;
+- joindre deux tables, y compris dans le cas où une ligne n'a pas de
+  correspondance ;
+- distinguer une absence, un doublon et un refus de contrainte, et dire lequel des
+  trois la base a renvoyé ;
+- écrire une transaction, et dire ce qu'elle protège et ce qu'elle ne protège pas ;
+- expliquer à quoi tient la vitesse d'une requête : index, parcours de table et
+  ordre de grandeur.
 
 ## Prérequis
 
@@ -37,9 +43,9 @@ sur SQLite, une base qui tient dans un fichier.
   savoir lire un `SELECT` simple. Les requêtes du cours sont données quand elles
   servent ; aucune n'est à inventer.
 
-Aucune connaissance d'un cadriciel web n'est nécessaire. Le chapitre 03 montre en
-huit lignes comment la session s'ouvre dans une requête, et c'est tout ce qu'il
-en dit.
+Aucune connaissance d'un cadriciel web n'est nécessaire. Le chapitre 03 montre la
+session qui s'ouvre et se referme autour d'une lecture, en trois lignes, et c'est
+tout ce qu'il en dit.
 
 ## Les deux journées
 
@@ -55,19 +61,36 @@ décide. Le chapitre 07 relie deux tables en N..N, avec son aparté sur le One t
 One. Le chapitre 08 ouvre les transactions, le chapitre 09 explique ce que la
 base fait pour aller vite : index et complexité.
 
-Chaque chapitre se termine par un TD, qui porte sur la discothèque du cours et
-s'écrit autant en SQL qu'en SQLModel.
+Sept TD accompagnent le cours, sur la discothèque, quand le cours travaille sur les
+salles et les réservations. Ils s'écrivent autant en SQL qu'en SQLModel, et se
+rangent dans le dossier `TD/`.
 
 ## Le contenu du cours
 
+Les neuf chapitres :
+
 - [01 - La base et ses réglages](01-la-base-et-ses-reglages.md)
-- [TD 01 - Connexion à la base](01-td-01-connexion-a-la-base.md)
-- [TD 02 - Créer deux tables et les remplir](02-td-02-creer-deux-tables-et-les-remplir.md)
-- [TD 03 - Lire : les premières requêtes](03-td-03-lire-les-premieres-requetes.md)
-- [TD 04 - Les jointures](04-td-04-les-jointures.md)
-- [TD 05 - Modifier et supprimer](05-td-05-modifier-et-supprimer.md)
-- [TD 06 - Créer et interroger une relation N..N](06-td-06-les-relations-n-n.md)
-- [TD 07 - Les transactions](07-td-07-les-transactions.md)
+- [02 - Écrire : le schéma et les données](02-ecrire-le-schema-et-les-donnees.md)
+- [03 - Lire : filtrer](03-lire-filtrer.md)
+- [04 - Lire : joindre](04-lire-joindre.md)
+- [05 - Lire : compter, agréger et grouper](05-lire-compter-agreger-et-grouper.md)
+- [06 - Update and delete](06-update-and-delete.md)
+- [07 - Les relations N..N](07-les-relations-n-n.md)
+- [08 - Transactions](08-transactions.md)
+- [09 - Indexes](09-indexes.md)
+
+Les sept TD :
+
+- [TD 01 - Connexion à la base](TD/TD-01-connexion-a-la-base.md)
+- [TD 02 - Créer deux tables et les remplir](TD/TD-02-creer-deux-tables-et-les-remplir.md)
+- [TD 03 - Lire, les premières requêtes](TD/TD-03-lire-les-premieres-requetes.md)
+- [TD 04 - Les jointures](TD/TD-04-les-jointures.md)
+- [TD 05 - Modifier et supprimer](TD/TD-05-modifier-et-supprimer.md)
+- [TD 06 - Créer et interroger une relation N..N](TD/TD-06-les-relations-n-n.md)
+- [TD 07 - Les transactions](TD/TD-07-les-transactions.md)
+
+Et les annexes :
+
 - [A - Glossaire et ressources](A-Glossaire-et-ressources.md)
 
 ## La pile employée
