@@ -250,11 +250,11 @@ CREATE TABLE reservation (
 );
 ```
 
+- Elle se place du côté « plusieurs » : une salle, plusieurs réservations.
 - `salle_id` ne contient pas la salle, seulement de quoi la retrouver : son identifiant.
 - La base refuse une réservation dont la salle n'existe pas.
-- Elle se place du côté « plusieurs » : une salle, plusieurs réservations.
-- Son nom dit les deux tables : `fk_reservation_salle`.
 - Une contrainte se nomme, sinon la base en invente un illisible.
+- Son nom dit les deux tables : `fk_reservation_salle`.
 - Elle se vérifie **à chaque écriture**, pas au moment de la déclaration.
 
 ---
