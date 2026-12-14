@@ -36,7 +36,7 @@ Une jointure croise deux tables sur une condition. La question n'est jamais la
 condition, elle est toujours la même : que fait-on des lignes qui n'ont pas de
 correspondance de l'autre côté ?
 
-![Les types de jointure sur deux rangées, avec la condition de chacune](assets/deck/jointures.svg)
+![Les types de jointure sur deux rangées, avec la condition de chacune](assets/deck/jointures-clair.svg)
 
 - `INNER` ne garde que les couples qui se correspondent.
 - `LEFT` garde en plus les lignes de gauche sans correspondance, complétées par des
