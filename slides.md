@@ -199,6 +199,7 @@ FLUSH PRIVILEGES;
 - `NOT NULL` : la colonne doit recevoir une valeur.
 - Sans `NOT NULL`, l'absence est permise : `NULL` est le défaut, pas une option à déclarer.
 - `DEFAULT` : la valeur existe quand on ne la donne pas.
+- `CHECK` : une condition que toute valeur doit satisfaire, et la base refuse le reste.
 
 ```sql
 CREATE TABLE salle (
