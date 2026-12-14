@@ -418,6 +418,60 @@ ALTER TABLE salle ADD CONSTRAINT etage_borne CHECK (etage BETWEEN 0 AND 5);
 
 ---
 
+<!-- _class: exercise -->
+
+## TD 02 - Créer deux tables et les remplir
+
+---
+
+<!-- _class: correction -->
+
+## Correction - Les deux tables en SQLModel
+
+```python
+from sqlmodel import SQLModel, Field
+
+class Album(SQLModel, table=True):
+    id: int | None = Field(default=None, primary_key=True)
+    titre: str
+    annee: int
+
+class Piste(SQLModel, table=True):
+    id: int | None = Field(default=None, primary_key=True)
+    titre: str
+    duree: int
+    album_id: int = Field(foreign_key="album.id")
+
+SQLModel.metadata.create_all(engine)
+```
+
+- `table=True` fait la table : sans lui, la classe n'est qu'un schéma.
+- Le type Python donne le type SQL : `int` en `INT`, `str` en `VARCHAR`.
+- `foreign_key="album.id"` : la table en minuscules, la colonne après le point.
+
+---
+
+<!-- _class: correction -->
+
+## Correction - Remplir par la session
+
+```python
+from sqlmodel import Session
+
+with Session(engine) as session:
+    album = Album(titre="Kind of Blue", annee=1959)
+    session.add(album)
+    session.commit()
+    session.refresh(album)
+    print(album.id)
+```
+
+- `add` met l'objet dans la session : rien n'est écrit avant le `commit`.
+- `commit` écrit et attribue l'identifiant, `refresh` le relit.
+- `create_all` complète ce qui manque : sur les tables du SQL, il ne fait rien.
+
+---
+
 <!-- _class: intercalaire -->
 <!-- header: "03 - Lire : requêtes et agrégats" -->
 <!-- _header: "" -->
