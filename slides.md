@@ -309,12 +309,12 @@ SELECT nom, places FROM salle WHERE etage = 3;
 
 ## II. Ce que la base refuse
 
-| Ce qu'on essaie | Ce qui revient |
-| --- | --- |
-| `INSERT INTO salle (nom) VALUES ('A101')` | `Duplicate entry 'A101' for key 'nom'` |
-| `INSERT INTO salle (nom, places) VALUES ('D1', -3)` | `Check constraint 'places_positives' is violated` |
-| `INSERT INTO reservation (salle_id) VALUES (99)` | `Cannot add or update a child row` |
-| `INSERT INTO salle (nom) VALUES (NULL)` | `Column 'nom' cannot be null` |
+| Ce qu'on essaie | Contrainte | Ce qui revient |
+| --- | --- | --- |
+| `INSERT INTO salle (nom) VALUES ('A101')` | UNIQUE | `Duplicate entry 'A101' for key 'nom'` |
+| `INSERT INTO salle (nom, places) VALUES ('D1', -3)` | CHECK | `Check constraint 'places_positives' is violated` |
+| `INSERT INTO reservation (salle_id) VALUES (99)` | FOREIGN KEY | `Cannot add or update a child row` |
+| `INSERT INTO salle (id, nom) VALUES (NULL, 'D1')` | PRIMARY KEY | `Column 'id' cannot be null` |
 
 > Le message d'erreur de la base est un document : il nomme la contrainte violée.
 
