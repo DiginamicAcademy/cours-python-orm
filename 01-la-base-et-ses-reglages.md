@@ -1,4 +1,4 @@
-[Sommaire](Readme.md)
+[Sommaire](Readme.md) · [Chapitre suivant →](01-modeliser-une-base.md)
 
 # 01 - La base et ses réglages
 
@@ -301,3 +301,7 @@ protégé.
   droits.
 - Un type garantit ce que le moteur en fait. Le vérifier une fois vaut mieux que
   le supposer.
+
+---
+
+[Sommaire](Readme.md) · [Chapitre suivant →](01-modeliser-une-base.md)

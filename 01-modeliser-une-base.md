@@ -1,4 +1,4 @@
-[Sommaire](Readme.md) · [Chapitre suivant →](02-sqlmodel-tables-et-relations.md)
+[← Chapitre précédent](01-la-base-et-ses-reglages.md) · [Sommaire](Readme.md) · [Chapitre suivant →](02-sqlmodel-tables-et-relations.md)
 
 # 01 - Modéliser une base
 
@@ -670,4 +670,4 @@ homonymes s'y confondent.
 
 ---
 
-[Sommaire](Readme.md) · [Chapitre suivant →](02-sqlmodel-tables-et-relations.md)
+[← Chapitre précédent](01-la-base-et-ses-reglages.md) · [Sommaire](Readme.md) · [Chapitre suivant →](02-sqlmodel-tables-et-relations.md)
