@@ -943,10 +943,10 @@ HAVING SUM(places) > 20
 ---
 
 <!-- _class: intercalaire -->
-<!-- header: "06 - Écrire, protéger, livrer" -->
+<!-- header: "06 - Update and delete" -->
 <!-- _header: "" -->
 
-# 06 - Écrire, protéger, livrer
+# 06 - Update and delete
 
 ## Modifier, transiger, se défendre, rendre
 
