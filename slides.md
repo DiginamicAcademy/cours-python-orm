@@ -526,14 +526,15 @@ SELECT nom, places FROM salle WHERE places >= 10;
 SELECT nom, places FROM salle WHERE places >= 10 AND places <= 20;
 ```
 
+- `WHERE` écarte des lignes, avant tout le reste.
+- Deux conditions se combinent avec `AND` : ici, au moins 10 et au plus 20.
+- Sans `WHERE`, la requête rend toutes les lignes.
+
 ```sql
 SELECT nom, places FROM salle WHERE places BETWEEN 10 AND 20;
 ```
 
-- `WHERE` écarte des lignes, avant tout le reste.
-- Deux conditions se combinent avec `AND` : ici, au moins 10 et au plus 20.
 - `BETWEEN 10 AND 20` dit la même chose, bornes comprises.
-- Sans `WHERE`, la requête rend toutes les lignes.
 
 ---
 
