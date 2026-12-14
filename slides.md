@@ -842,17 +842,7 @@ FROM salle;
 
 ## I. Grouper
 
-```sql
-SELECT etage, COUNT(*) AS salles, SUM(places) AS capacite
-FROM salle
-GROUP BY etage
-HAVING SUM(places) > 10
-ORDER BY etage;
-```
-
-| etage | salles | capacite |
-| --- | --- | --- |
-| 1 | 2 | 18 |
+![w:900](assets/deck/regroupement-juste.svg)
 
 ---
 
@@ -860,39 +850,8 @@ ORDER BY etage;
 
 ## I. Les regroupements faux
 
-Les deux requêtes passent sans erreur. Voilà ce qu'elles rendent.
+![w:900](assets/deck/regroupements-faux.svg)
 
-<div class="duo">
-<div>
-
-```sql
-SELECT etage, nom, COUNT(*) AS salles
-FROM salle
-GROUP BY etage;
-```
-
-| etage | nom | salles |
-| --- | --- | --- |
-| 1 | A101 | 2 |
-| 2 | B204 | 1 |
-
-</div>
-<div>
-
-```sql
-SELECT etage, COUNT(*) AS salles
-FROM salle;
-```
-
-| etage | salles |
-| --- | --- |
-| 1 | 3 |
-
-</div>
-</div>
-
-- `nom` n'est pas groupé : l'étage 1 porte deux salles, la requête n'en nomme qu'une, prise au hasard. Rien ne le signale.
-- Sans `GROUP BY`, la base rend un étage au hasard et le compte de toute la table : trois salles attribuées au premier étage.
 - Avec `ONLY_FULL_GROUP_BY`, les deux requêtes sont refusées, erreur 1055.
 
 ---

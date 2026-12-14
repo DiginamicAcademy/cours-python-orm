@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" width="1000" height="400" role="img" aria-labelledby="titre">
+  <title id="titre">Deux regroupements faux : à gauche, nom sorti d'un GROUP BY sur etage nomme une seule des deux salles du premier étage ; à droite, un COUNT sans GROUP BY attribue les trois salles à un étage arbitraire</title>
+
+  <!-- Premier regroupement : nom n'est pas groupe -->
+  <rect x="20" y="20" width="470" height="360" rx="14" fill="#ffffff" stroke="#c9c9d6" stroke-width="2"/>
+  <text x="42" y="54" font-family="Segoe UI, Noto Sans, sans-serif" font-size="20" font-weight="700" fill="#1f2328">nom n'est pas groupé</text>
+  <rect x="36" y="70" width="438" height="82" rx="8" fill="#f2f2f7"/>
+  <text x="50" y="100" font-family="Cascadia Mono, DejaVu Sans Mono, monospace" font-size="15" fill="#1f2328">SELECT etage, nom, COUNT(*) AS salles</text>
+  <text x="50" y="126" font-family="Cascadia Mono, DejaVu Sans Mono, monospace" font-size="15" fill="#1f2328">FROM salle GROUP BY etage;</text>
+  <rect x="36" y="172" width="146" height="30" fill="#eceafa" stroke="#c9c9d6" stroke-width="1"/>
+  <text x="109" y="193" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" font-weight="700" fill="#7c5ce6" text-anchor="middle">etage</text>
+  <rect x="182" y="172" width="146" height="30" fill="#eceafa" stroke="#c9c9d6" stroke-width="1"/>
+  <text x="255" y="193" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" font-weight="700" fill="#7c5ce6" text-anchor="middle">nom</text>
+  <rect x="328" y="172" width="146" height="30" fill="#eceafa" stroke="#c9c9d6" stroke-width="1"/>
+  <text x="401" y="193" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" font-weight="700" fill="#7c5ce6" text-anchor="middle">salles</text>
+  <rect x="36" y="202" width="146" height="30" fill="#ffffff" stroke="#c9c9d6" stroke-width="1"/>
+  <text x="109" y="223" font-family="Segoe UI, Noto Sans, sans-serif" font-size="16" fill="#1f2328" text-anchor="middle">1</text>
+  <rect x="182" y="202" width="146" height="30" fill="#fbeceb" stroke="#c9c9d6" stroke-width="1"/>
+  <text x="255" y="223" font-family="Segoe UI, Noto Sans, sans-serif" font-size="16" font-weight="700" fill="#b3261e" text-anchor="middle">A101</text>
+  <rect x="328" y="202" width="146" height="30" fill="#ffffff" stroke="#c9c9d6" stroke-width="1"/>
+  <text x="401" y="223" font-family="Segoe UI, Noto Sans, sans-serif" font-size="16" fill="#1f2328" text-anchor="middle">2</text>
+  <rect x="36" y="232" width="146" height="30" fill="#ffffff" stroke="#c9c9d6" stroke-width="1"/>
+  <text x="109" y="253" font-family="Segoe UI, Noto Sans, sans-serif" font-size="16" fill="#1f2328" text-anchor="middle">2</text>
+  <rect x="182" y="232" width="146" height="30" fill="#ffffff" stroke="#c9c9d6" stroke-width="1"/>
+  <text x="255" y="253" font-family="Segoe UI, Noto Sans, sans-serif" font-size="16" fill="#1f2328" text-anchor="middle">B204</text>
+  <rect x="328" y="232" width="146" height="30" fill="#ffffff" stroke="#c9c9d6" stroke-width="1"/>
+  <text x="401" y="253" font-family="Segoe UI, Noto Sans, sans-serif" font-size="16" fill="#1f2328" text-anchor="middle">1</text>
+  <rect x="184" y="204" width="142" height="26" rx="5" fill="none" stroke="#b3261e" stroke-width="2.5"/>
+  <text x="42" y="312" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" fill="#b3261e">L'étage 1 compte deux salles,</text>
+  <text x="42" y="336" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" fill="#b3261e">la requête n'en nomme qu'une.</text>
+
+  <!-- Second regroupement : agregat sans GROUP BY -->
+  <rect x="510" y="20" width="470" height="360" rx="14" fill="#ffffff" stroke="#c9c9d6" stroke-width="2"/>
+  <text x="532" y="54" font-family="Segoe UI, Noto Sans, sans-serif" font-size="20" font-weight="700" fill="#1f2328">agrégat sans GROUP BY</text>
+  <rect x="526" y="70" width="438" height="82" rx="8" fill="#f2f2f7"/>
+  <text x="540" y="100" font-family="Cascadia Mono, DejaVu Sans Mono, monospace" font-size="15" fill="#1f2328">SELECT etage, COUNT(*) AS salles</text>
+  <text x="540" y="126" font-family="Cascadia Mono, DejaVu Sans Mono, monospace" font-size="15" fill="#1f2328">FROM salle;</text>
+  <rect x="526" y="172" width="219" height="30" fill="#eceafa" stroke="#c9c9d6" stroke-width="1"/>
+  <text x="635" y="193" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" font-weight="700" fill="#7c5ce6" text-anchor="middle">etage</text>
+  <rect x="745" y="172" width="219" height="30" fill="#eceafa" stroke="#c9c9d6" stroke-width="1"/>
+  <text x="854" y="193" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" font-weight="700" fill="#7c5ce6" text-anchor="middle">salles</text>
+  <rect x="526" y="202" width="219" height="30" fill="#fbeceb" stroke="#c9c9d6" stroke-width="1"/>
+  <text x="635" y="223" font-family="Segoe UI, Noto Sans, sans-serif" font-size="16" font-weight="700" fill="#b3261e" text-anchor="middle">1</text>
+  <rect x="745" y="202" width="219" height="30" fill="#ffffff" stroke="#c9c9d6" stroke-width="1"/>
+  <text x="854" y="223" font-family="Segoe UI, Noto Sans, sans-serif" font-size="16" fill="#1f2328" text-anchor="middle">3</text>
+  <rect x="528" y="204" width="215" height="26" rx="5" fill="none" stroke="#b3261e" stroke-width="2.5"/>
+  <text x="532" y="312" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" fill="#b3261e">Un seul étage, choisi au hasard,</text>
+  <text x="532" y="336" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" fill="#b3261e">pour le compte de toute la table.</text>
+</svg>
