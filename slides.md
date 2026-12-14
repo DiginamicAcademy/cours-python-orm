@@ -813,18 +813,36 @@ WHERE etage <> 1;
 
 ---
 
+<!-- _class: serre -->
+
 ## I. Agréger
 
 ```sql
-SELECT COUNT(*) FROM salle;            -- le nombre de lignes
-SELECT COUNT(etage) FROM salle;        -- le nombre d'étages renseignés
-SELECT AVG(places) AS moyenne FROM salle;
-SELECT MIN(places), MAX(places) FROM salle;
+SELECT COUNT(*) AS lignes
+FROM salle;
 ```
 
-- `COUNT(*)` compte les lignes, `COUNT(colonne)` ignore les `NULL`.
-- Un agrégat sans `GROUP BY` répond sur toute la table, en une ligne.
-- `AVG` sur des entiers rend un décimal : attention au sens du nombre.
+| lignes |
+| --- |
+| 3 |
+
+```sql
+SELECT COUNT(etage) AS etages
+FROM salle;
+```
+
+| etages |
+| --- |
+| 3 |
+
+```sql
+SELECT AVG(places) AS moyenne, MIN(places) AS mini, MAX(places) AS maxi
+FROM salle;
+```
+
+| moyenne | mini | maxi |
+| --- | --- | --- |
+| 13.3333 | 8 | 20 |
 
 ---
 
