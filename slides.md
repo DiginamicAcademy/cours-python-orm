@@ -196,13 +196,12 @@ FLUSH PRIVILEGES;
 
 ## IV. Les types, et leurs options
 
-- `AUTO_INCREMENT` : la base attribue l'identifiant.
-- `DEFAULT` : la valeur existe quand on ne la donne pas.
+- `NOT NULL` : la colonne doit recevoir une valeur.
 - `NULL` : l'absence est autorisée, et devra être traitée partout.
+- `DEFAULT` : la valeur existe quand on ne la donne pas.
 
 ```sql
 CREATE TABLE salle (
-  id      INT AUTO_INCREMENT PRIMARY KEY,
   nom     VARCHAR(80) NOT NULL UNIQUE,
   etage   INT NULL,
   places  INT NOT NULL DEFAULT 0,

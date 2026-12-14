@@ -271,15 +271,13 @@ borné, qui permet de poser un index.
 
 ### B. Les options de colonne
 
-Le type ne dit pas tout. Quatre options changent l'usage d'une colonne.
+Le type ne dit pas tout. Trois options changent l'usage d'une colonne.
 
-- `AUTO_INCREMENT` : la base attribue elle-même la valeur, à chaque insertion.
 - `NOT NULL` : la colonne doit recevoir une valeur, toujours.
 - `DEFAULT` : une valeur de repli s'applique quand on n'en donne pas.
 - `CHECK` : une condition que toute valeur doit satisfaire.
 
     CREATE TABLE salle (
-      id      INT AUTO_INCREMENT PRIMARY KEY,
       nom     VARCHAR(80) NOT NULL UNIQUE,
       etage   INT NULL,
       places  INT NOT NULL DEFAULT 0,
