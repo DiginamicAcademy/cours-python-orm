@@ -316,15 +316,6 @@ with Session(engine) as session:
 
 La session se relit comme une conversation avec la base : `add` propose, `commit` écrit, `refresh` relit ce que la base a ajouté, l'identifiant compris. Sans le `refresh`, `album.id` serait resté vide, puisque c'est la base qui le décide.
 
-## Ce que SQLModel apporte ici
-
-`table=True` est ce qui fait la table. Sans lui, la classe reste un schéma de données : elle valide, elle ne crée rien, et `create_all` ne la voit pas.
-
-Le type Python donne le type SQL, sans table de correspondance à tenir : `int` devient `INT`, `str` devient `VARCHAR`. Une colonne se décrit là où elle se lit.
-
-`foreign_key="album.id"` remplace la clause `REFERENCES`, et l'écrit en minuscules, avec un point entre la table et la colonne. La contrainte n'est pas nommée à la main : l'essentiel est que la table de destination soit la bonne.
-
-`create_all` compare avant d'agir. Il crée les tables qui manquent, ne touche pas à celles qui existent, et ne supprime jamais rien. C'est pourquoi il est sans effet ici, où le SQL a déjà fait le travail : deux chemins, un seul schéma, et aucune erreur.
 
 </details>
 
