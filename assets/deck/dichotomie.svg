@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 320" width="1000" height="320" role="img" aria-labelledby="titre">
+  <title id="titre">Recherche dichotomique de 6 dans huit valeurs triées : la première comparaison écarte quatre valeurs, la seconde trouve la bonne</title>
+
+  <!-- Deux étapes, à gauche -->
+  <text x="0" y="94" font-family="Segoe UI, Noto Sans, sans-serif" font-size="19" fill="#5a5666">étape 1</text>
+  <text x="0" y="242" font-family="Segoe UI, Noto Sans, sans-serif" font-size="19" fill="#5a5666">étape 2</text>
+
+  <!-- Étape 1 : les huit valeurs, le milieu en 4, la moitié gauche écartée -->
+  <rect x="100" y="56" width="96" height="64" rx="10" fill="#e9e9f0" stroke="#c9c9d6" stroke-width="2" stroke-dasharray="6 5"/>
+  <rect x="204" y="56" width="96" height="64" rx="10" fill="#e9e9f0" stroke="#c9c9d6" stroke-width="2" stroke-dasharray="6 5"/>
+  <rect x="308" y="56" width="96" height="64" rx="10" fill="#e9e9f0" stroke="#c9c9d6" stroke-width="2" stroke-dasharray="6 5"/>
+  <rect x="412" y="56" width="96" height="64" rx="10" fill="#f2f2f7" stroke="#7c5ce6" stroke-width="3"/>
+  <rect x="516" y="56" width="96" height="64" rx="10" fill="#ffffff" stroke="#1f5fa8" stroke-width="2"/>
+  <rect x="620" y="56" width="96" height="64" rx="10" fill="#ffffff" stroke="#1f5fa8" stroke-width="2"/>
+  <rect x="724" y="56" width="96" height="64" rx="10" fill="#ffffff" stroke="#1f5fa8" stroke-width="2"/>
+  <rect x="828" y="56" width="96" height="64" rx="10" fill="#ffffff" stroke="#1f5fa8" stroke-width="2"/>
+
+  <text x="148" y="99" font-family="Segoe UI, Noto Sans, sans-serif" font-size="28" font-weight="700" fill="#8b8b97" text-anchor="middle">1</text>
+  <text x="252" y="99" font-family="Segoe UI, Noto Sans, sans-serif" font-size="28" font-weight="700" fill="#8b8b97" text-anchor="middle">2</text>
+  <text x="356" y="99" font-family="Segoe UI, Noto Sans, sans-serif" font-size="28" font-weight="700" fill="#8b8b97" text-anchor="middle">3</text>
+  <text x="460" y="99" font-family="Segoe UI, Noto Sans, sans-serif" font-size="28" font-weight="700" fill="#1f2328" text-anchor="middle">4</text>
+  <text x="564" y="99" font-family="Segoe UI, Noto Sans, sans-serif" font-size="28" font-weight="700" fill="#1f2328" text-anchor="middle">5</text>
+  <text x="668" y="99" font-family="Segoe UI, Noto Sans, sans-serif" font-size="28" font-weight="700" fill="#1f2328" text-anchor="middle">6</text>
+  <text x="772" y="99" font-family="Segoe UI, Noto Sans, sans-serif" font-size="28" font-weight="700" fill="#1f2328" text-anchor="middle">7</text>
+  <text x="876" y="99" font-family="Segoe UI, Noto Sans, sans-serif" font-size="28" font-weight="700" fill="#1f2328" text-anchor="middle">8</text>
+
+  <text x="460" y="146" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" fill="#7c5ce6" text-anchor="middle">le milieu vaut 4</text>
+  <text x="460" y="174" font-family="Segoe UI, Noto Sans, sans-serif" font-size="19" fill="#5a5666" text-anchor="middle">6 est plus grand : la moitié gauche s'écarte d'un coup</text>
+
+  <!-- Étape 2 : il ne reste que 5 à 8, le milieu vaut 6 -->
+  <rect x="100" y="204" width="96" height="64" rx="10" fill="#f2f2f7" stroke="#c9c9d6" stroke-width="2" stroke-dasharray="6 5"/>
+  <rect x="204" y="204" width="96" height="64" rx="10" fill="#f2f2f7" stroke="#c9c9d6" stroke-width="2" stroke-dasharray="6 5"/>
+  <rect x="308" y="204" width="96" height="64" rx="10" fill="#f2f2f7" stroke="#c9c9d6" stroke-width="2" stroke-dasharray="6 5"/>
+  <rect x="412" y="204" width="96" height="64" rx="10" fill="#f2f2f7" stroke="#c9c9d6" stroke-width="2" stroke-dasharray="6 5"/>
+  <rect x="516" y="204" width="96" height="64" rx="10" fill="#ffffff" stroke="#1f5fa8" stroke-width="2"/>
+  <rect x="620" y="204" width="96" height="64" rx="10" fill="#eaf6ee" stroke="#1e7a46" stroke-width="3"/>
+  <rect x="724" y="204" width="96" height="64" rx="10" fill="#ffffff" stroke="#1f5fa8" stroke-width="2"/>
+  <rect x="828" y="204" width="96" height="64" rx="10" fill="#ffffff" stroke="#1f5fa8" stroke-width="2"/>
+
+  <text x="148" y="247" font-family="Segoe UI, Noto Sans, sans-serif" font-size="28" font-weight="700" fill="#dcdce4" text-anchor="middle">1</text>
+  <text x="252" y="247" font-family="Segoe UI, Noto Sans, sans-serif" font-size="28" font-weight="700" fill="#dcdce4" text-anchor="middle">2</text>
+  <text x="356" y="247" font-family="Segoe UI, Noto Sans, sans-serif" font-size="28" font-weight="700" fill="#dcdce4" text-anchor="middle">3</text>
+  <text x="460" y="247" font-family="Segoe UI, Noto Sans, sans-serif" font-size="28" font-weight="700" fill="#dcdce4" text-anchor="middle">4</text>
+  <text x="564" y="247" font-family="Segoe UI, Noto Sans, sans-serif" font-size="28" font-weight="700" fill="#1f2328" text-anchor="middle">5</text>
+  <text x="668" y="247" font-family="Segoe UI, Noto Sans, sans-serif" font-size="28" font-weight="700" fill="#1e7a46" text-anchor="middle">6</text>
+  <text x="772" y="247" font-family="Segoe UI, Noto Sans, sans-serif" font-size="28" font-weight="700" fill="#1f2328" text-anchor="middle">7</text>
+  <text x="876" y="247" font-family="Segoe UI, Noto Sans, sans-serif" font-size="28" font-weight="700" fill="#1f2328" text-anchor="middle">8</text>
+
+  <text x="668" y="294" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" fill="#1e7a46" text-anchor="middle">le milieu vaut 6 : trouvé</text>
+  <text x="196" y="294" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" fill="#a8a8b4" text-anchor="middle">écartées à l'étape 1</text>
+</svg>
