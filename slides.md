@@ -66,13 +66,6 @@ footer: "![height:20px](assets/Logo-diginamic-color-blk.png)"
 
 ---
 
-## Comment lire ce cours
-
-- **A. en SQL** : le geste, écrit à la main sur la base.
-- **B. en SQLModel** : le même geste, écrit en Python.
-
----
-
 ## Le programme
 
 | # | Chapitre |
@@ -96,8 +89,6 @@ footer: "![height:20px](assets/Logo-diginamic-color-blk.png)"
 
 ## I. Ce qu'est une base
 
-### A. En SQL
-
 - Un SGBD est un serveur : il écoute, authentifie, sauvegarde.
 
 ![h:250](assets/deck/schema-vocabulaire.svg)
@@ -106,9 +97,7 @@ footer: "![height:20px](assets/Logo-diginamic-color-blk.png)"
 
 ---
 
-## I. Ce qu'est une base
-
-### A. En SQL, un schéma qui se dégrade
+## I. Ce qu'est une base, un schéma qui se dégrade
 
 ```sql
 -- 1FN : les deux salles tiennent dans une seule case
@@ -120,13 +109,7 @@ reservation(id, salle_nom, salle_etage, debut)
 
 ---
 
-## I. Ce qu'est une base
-
-### B. En SQLModel
-
-- Le code traduit les cardinalités, il ne les choisit pas.
-- Une classe donne un nom et des types, pas une base à jour.
-- Une table au singulier, une ressource au pluriel.
+## I. Ce qu'est une base, en SQLModel
 
 ```python
 class Salle(SQLModel, table=True):
@@ -134,11 +117,13 @@ class Salle(SQLModel, table=True):
     nom: str
 ```
 
+- Le code traduit les cardinalités, il ne les choisit pas.
+- Une classe donne un nom et des types, pas une base à jour.
+- Une table au singulier, une ressource au pluriel.
+
 ---
 
 ## II. Charset et interclassement
-
-### A. En SQL
 
 - `utf8mb4` encode tout l'Unicode. `latin1` ne sait pas écrire `Élodie`.
 - Mauvais charset : des points d'interrogation, ou `Ã©` à la place de `é`.
@@ -153,9 +138,7 @@ CREATE DATABASE reservations
 
 ---
 
-## II. Charset et interclassement
-
-### A. En SQL, la démonstration
+## II. Charset et interclassement, la démonstration
 
 ```sql
 -- base en utf8mb4_unicode_ci
@@ -169,9 +152,7 @@ SELECT nom FROM salle WHERE nom = 'elodie';
 
 ---
 
-## II. Charset et interclassement
-
-### B. En SQLModel
+## II. Charset et interclassement, en SQLModel
 
 - Aucune ligne de Python ne décide du charset.
 - Le choix se fait une fois, à la création de la base.
@@ -180,8 +161,6 @@ SELECT nom FROM salle WHERE nom = 'elodie';
 ---
 
 ## III. L'utilisateur applicatif
-
-### A. En SQL
 
 - `root` administre. Il ne fait pas tourner l'application.
 - Un compte applicatif, avec les seuls droits nécessaires.
@@ -194,9 +173,7 @@ GRANT SELECT, INSERT, UPDATE, DELETE
 
 ---
 
-## III. L'utilisateur applicatif
-
-### B. En SQLModel
+## III. L'utilisateur applicatif, en SQLModel
 
 ```python
 from dotenv import load_dotenv
@@ -217,8 +194,6 @@ engine = create_engine(
 
 ## IV. Les types
 
-### A. En SQL
-
 | Type | Ce qu'il accepte | Le piège |
 | --- | --- | --- |
 | `INT` | ± 2,1 milliards | trop petit pour un gros volume |
@@ -230,9 +205,7 @@ engine = create_engine(
 
 ---
 
-## IV. Les types
-
-### A. En SQL, les options
+## IV. Les types, et leurs options
 
 ```sql
 CREATE TABLE salle (
@@ -250,9 +223,7 @@ CREATE TABLE salle (
 
 ---
 
-## IV. Les types
-
-### B. En SQLModel
+## IV. Les types, en SQLModel
 
 | Annotation | Type SQL | Ce qu'elle change |
 | --- | --- | --- |
@@ -267,9 +238,7 @@ CREATE TABLE salle (
 
 ---
 
-## IV. Les types
-
-### B. En SQLModel, la limite
+## IV. Les types, en SQLModel, la limite
 
 Une chaîne ne rentre pas dans une colonne entière. Ce que le type garantit dépend du moteur.
 
@@ -292,15 +261,11 @@ INSERT INTO salle (nom, places) VALUES ('B204', 'douze')
 
 ## I. Créer une table
 
-### A. En SQL
-
 `CREATE TABLE` : colonnes, types, clé primaire, unicité, `NOT NULL`, `DEFAULT`, `CHECK`, clé étrangère, action de suppression.
 
 ---
 
-## I. Créer une table
-
-### B. En SQLModel
+## I. Créer une table, en SQLModel
 
 `table=True`, `Field`, `foreign_key`, `ondelete`, `__table_args__`. Le registre des modèles, et ce que `create_all` exige.
 
@@ -308,15 +273,11 @@ INSERT INTO salle (nom, places) VALUES ('B204', 'douze')
 
 ## II. Insérer
 
-### A. En SQL
-
 `INSERT` d'une ligne et de plusieurs, `INSERT ... SELECT`, puis les requêtes de contrôle.
 
 ---
 
-## II. Insérer
-
-### B. En SQLModel
+## II. Insérer, en SQLModel
 
 Moteur, session, `add`, `flush`, `commit`, `rollback`. L'ordre des écritures entre deux tables liées.
 
@@ -324,15 +285,11 @@ Moteur, session, `add`, `flush`, `commit`, `rollback`. L'ordre des écritures en
 
 ## III. Modifier un schéma qui existe
 
-### A. En SQL
-
 `ALTER TABLE` : ajouter une colonne, changer un type, poser une contrainte après coup.
 
 ---
 
-## III. Modifier un schéma qui existe
-
-### B. En SQLModel
+## III. Modifier un schéma qui existe, en SQLModel
 
 `create_all` ne migre pas : il ne voit pas les écarts et l'échec arrive plus tard, ailleurs.
 
@@ -350,15 +307,11 @@ Moteur, session, `add`, `flush`, `commit`, `rollback`. L'ordre des écritures en
 
 ## I. Sélectionner et filtrer
 
-### A. En SQL
-
 `SELECT` et ses alias, `DISTINCT`, `WHERE`, `IN`, `BETWEEN`, `LIKE`, le piège de `NULL`, `ORDER BY`, `LIMIT` et `OFFSET`.
 
 ---
 
-## I. Sélectionner et filtrer
-
-### B. En SQLModel
+## I. Sélectionner et filtrer, en SQLModel
 
 `select()`, `where`, `order_by`, `limit`, `offset`. Le résultat est une collection d'objets. `first` contre `one`.
 
@@ -366,15 +319,11 @@ Moteur, session, `add`, `flush`, `commit`, `rollback`. L'ordre des écritures en
 
 ## II. Agréger
 
-### A. En SQL
-
 `COUNT`, `SUM`, `AVG`, `MIN`, `MAX`, `GROUP BY`, `HAVING`, et `COUNT(*)` contre `COUNT(colonne)`.
 
 ---
 
-## II. Agréger
-
-### B. En SQLModel
+## II. Agréger, en SQLModel
 
 `func.count`, `group_by`. Pour un agrégat, redescendre en SQL n'est pas une faute.
 
@@ -382,15 +331,11 @@ Moteur, session, `add`, `flush`, `commit`, `rollback`. L'ordre des écritures en
 
 ## III. Joindre
 
-### A. En SQL
-
 `INNER`, `LEFT`, la ligne qui double sans qu'on l'ait demandé, l'anti-jointure.
 
 ---
 
-## III. Joindre
-
-### B. En SQLModel
+## III. Joindre, en SQLModel
 
 `selectinload` contre le N+1, comptage des requêtes avant et après, puis le `JOIN` qu'on écrit quand même.
 
@@ -410,15 +355,11 @@ Moteur, session, `add`, `flush`, `commit`, `rollback`. L'ordre des écritures en
 
 ## I. Mettre à jour et supprimer
 
-### A. En SQL
-
 `UPDATE` et `DELETE`, la règle du `WHERE`, viser puis tirer, et le refus d'une clé étrangère.
 
 ---
 
-## I. Mettre à jour et supprimer
-
-### B. En SQLModel
+## I. Mettre à jour et supprimer, en SQLModel
 
 Lire l'objet, le modifier, le commiter. Supprimer. L'idempotence, et `passive_deletes`.
 
@@ -426,23 +367,17 @@ Lire l'objet, le modifier, le commiter. Supprimer. L'idempotence, et `passive_de
 
 ## II. La transaction
 
-### A. En SQL
-
 `BEGIN`, `COMMIT`, `ROLLBACK`, ACID, l'autocommit. La démonstration à deux sessions.
 
 ---
 
-## II. La transaction
-
-### B. En SQLModel
+## II. La transaction, en SQLModel
 
 `commit`, `rollback`, `expire_on_commit`, et l'objet détaché.
 
 ---
 
 ## III. Ce que le code protège
-
-### A. En SQL, la faille exécutée
 
 ```python
 email = "' OR '1'='1"
@@ -460,9 +395,7 @@ curseur.execute("SELECT * FROM utilisateur WHERE email = %s", (email,))
 
 ---
 
-## III. Ce que le code protège
-
-### B. En SQLModel
+## III. Ce que le code protège, en SQLModel
 
 - `where()` envoie un paramètre lié par construction.
 - `text(f"...")` reste la trappe ouverte.
