@@ -958,9 +958,11 @@ HAVING SUM(places) > 20
 UPDATE salle
 SET places = places + 2
 WHERE etage = 2;
+
+UPDATE salle
+SET places = places + 2;   -- ⚠️ sans WHERE, toutes les lignes sont touchées
 ```
 
-- Sans `WHERE`, l'`UPDATE` touche toutes les lignes de la table.
 - La base rend le nombre de lignes touchées : le lire, à chaque fois.
 
 ---
