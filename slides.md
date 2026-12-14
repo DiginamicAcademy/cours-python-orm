@@ -619,7 +619,7 @@ SELECT nom FROM salle ORDER BY id LIMIT 10 OFFSET 20;
 
 ## I. Les types de jointure
 
-![w:1050](assets/deck/jointures.svg)
+![w:1000](assets/deck/jointures.svg)
 
 ---
 

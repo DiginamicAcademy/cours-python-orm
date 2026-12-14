@@ -1,76 +1,78 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 212" role="img" aria-label="Les types de jointure, en deux ensembles, avec la contrainte de chacune">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 360" role="img" aria-label="Les types de jointure sur deux rangees, avec la contrainte de chacune">
   <defs>
-    <clipPath id="lentille-inner"><circle cx="56" cy="90" r="34"/></clipPath>
+    <clipPath id="lentille-inner"><circle cx="150" cy="70" r="40"/></clipPath>
     <mask id="masque-anti-left">
-      <rect x="0" y="0" width="1000" height="212" fill="white"/>
-      <circle cx="658" cy="90" r="34" fill="black"/>
+      <rect x="0" y="0" width="1000" height="360" fill="white"/>
+      <circle cx="392" cy="250" r="40" fill="black"/>
     </mask>
     <mask id="masque-anti-right">
-      <rect x="0" y="0" width="1000" height="212" fill="white"/>
-      <circle cx="771" cy="90" r="34" fill="black"/>
+      <rect x="0" y="0" width="1000" height="360" fill="white"/>
+      <circle cx="608" cy="250" r="40" fill="black"/>
     </mask>
     <mask id="masque-full">
-      <rect x="0" y="0" width="1000" height="212" fill="black"/>
-      <circle cx="485" cy="90" r="34" fill="white"/>
-      <circle cx="515" cy="90" r="34" fill="white"/>
+      <rect x="0" y="0" width="1000" height="360" fill="black"/>
+      <circle cx="108" cy="250" r="40" fill="white"/>
+      <circle cx="142" cy="250" r="40" fill="white"/>
     </mask>
     <mask id="masque-cross">
-      <rect x="0" y="0" width="1000" height="212" fill="black"/>
-      <circle cx="906" cy="90" r="30" fill="white"/>
-      <circle cx="946" cy="90" r="30" fill="white"/>
+      <rect x="0" y="0" width="1000" height="360" fill="black"/>
+      <circle cx="853" cy="250" r="34" fill="white"/>
+      <circle cx="897" cy="250" r="34" fill="white"/>
     </mask>
   </defs>
 
+  <!-- Premiere rangee : INNER, LEFT, RIGHT -->
   <!-- INNER : l'intersection -->
-  <circle cx="56" cy="90" r="34" fill="#f2f2f7" stroke="#7c5ce6" stroke-width="3"/>
-  <circle cx="86" cy="90" r="34" fill="#f2f2f7" stroke="#7c5ce6" stroke-width="3"/>
-  <circle cx="86" cy="90" r="34" fill="#4a90d9" clip-path="url(#lentille-inner)"/>
-  <circle cx="86" cy="90" r="34" fill="none" stroke="#7c5ce6" stroke-width="3"/>
-  <text x="71" y="170" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#f2f2f7">INNER</text>
-  <text x="71" y="192" text-anchor="middle" font-family="monospace" font-size="12" fill="#b9b3c6">r.salle_id = s.id</text>
+  <circle cx="150" cy="70" r="40" fill="#f2f2f7" stroke="#7c5ce6" stroke-width="3"/>
+  <circle cx="184" cy="70" r="40" fill="#f2f2f7" stroke="#7c5ce6" stroke-width="3"/>
+  <circle cx="184" cy="70" r="40" fill="#4a90d9" clip-path="url(#lentille-inner)"/>
+  <circle cx="184" cy="70" r="40" fill="none" stroke="#7c5ce6" stroke-width="3"/>
+  <text x="167" y="150" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#f2f2f7">INNER</text>
+  <text x="167" y="172" text-anchor="middle" font-family="monospace" font-size="13" fill="#b9b3c6">r.salle_id = s.id</text>
 
   <!-- LEFT : tout ce qui est a gauche -->
-  <circle cx="229" cy="90" r="34" fill="#f2f2f7" stroke="#7c5ce6" stroke-width="3"/>
-  <circle cx="199" cy="90" r="34" fill="#4a90d9" stroke="#7c5ce6" stroke-width="3"/>
-  <circle cx="229" cy="90" r="34" fill="none" stroke="#7c5ce6" stroke-width="3"/>
-  <text x="214" y="170" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#f2f2f7">LEFT</text>
-  <text x="214" y="192" text-anchor="middle" font-family="monospace" font-size="12" fill="#b9b3c6">r.salle_id = s.id</text>
+  <circle cx="532" cy="70" r="40" fill="#f2f2f7" stroke="#7c5ce6" stroke-width="3"/>
+  <circle cx="468" cy="70" r="40" fill="#4a90d9" stroke="#7c5ce6" stroke-width="3"/>
+  <circle cx="532" cy="70" r="40" fill="none" stroke="#7c5ce6" stroke-width="3"/>
+  <text x="500" y="150" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#f2f2f7">LEFT</text>
+  <text x="500" y="172" text-anchor="middle" font-family="monospace" font-size="13" fill="#b9b3c6">r.salle_id = s.id</text>
 
   <!-- RIGHT : tout ce qui est a droite -->
-  <circle cx="342" cy="90" r="34" fill="#f2f2f7" stroke="#7c5ce6" stroke-width="3"/>
-  <circle cx="372" cy="90" r="34" fill="#4a90d9" stroke="#7c5ce6" stroke-width="3"/>
-  <circle cx="342" cy="90" r="34" fill="none" stroke="#7c5ce6" stroke-width="3"/>
-  <text x="357" y="170" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#f2f2f7">RIGHT</text>
-  <text x="357" y="192" text-anchor="middle" font-family="monospace" font-size="12" fill="#b9b3c6">r.salle_id = s.id</text>
+  <circle cx="816" cy="70" r="40" fill="#f2f2f7" stroke="#7c5ce6" stroke-width="3"/>
+  <circle cx="850" cy="70" r="40" fill="#4a90d9" stroke="#7c5ce6" stroke-width="3"/>
+  <circle cx="816" cy="70" r="40" fill="none" stroke="#7c5ce6" stroke-width="3"/>
+  <text x="833" y="150" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#f2f2f7">RIGHT</text>
+  <text x="833" y="172" text-anchor="middle" font-family="monospace" font-size="13" fill="#b9b3c6">r.salle_id = s.id</text>
 
+  <!-- Seconde rangee : FULL, ANTI LEFT, ANTI RIGHT, CROSS -->
   <!-- FULL : l'union, remplie d'un seul tenant puis soulignee -->
-  <rect x="440" y="50" width="120" height="80" fill="#4a90d9" mask="url(#masque-full)"/>
-  <circle cx="485" cy="90" r="34" fill="none" stroke="#7c5ce6" stroke-width="3"/>
-  <circle cx="515" cy="90" r="34" fill="none" stroke="#7c5ce6" stroke-width="3"/>
-  <text x="500" y="170" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#f2f2f7">FULL OUTER</text>
-  <text x="500" y="192" text-anchor="middle" font-family="monospace" font-size="12" fill="#b9b3c6">r.salle_id = s.id</text>
+  <rect x="60" y="204" width="130" height="92" fill="#4a90d9" mask="url(#masque-full)"/>
+  <circle cx="108" cy="250" r="40" fill="none" stroke="#7c5ce6" stroke-width="3"/>
+  <circle cx="142" cy="250" r="40" fill="none" stroke="#7c5ce6" stroke-width="3"/>
+  <text x="125" y="330" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#f2f2f7">FULL OUTER</text>
+  <text x="125" y="352" text-anchor="middle" font-family="monospace" font-size="13" fill="#b9b3c6">r.salle_id = s.id</text>
 
   <!-- ANTI LEFT : la gauche sans les correspondances -->
-  <circle cx="658" cy="90" r="34" fill="#f2f2f7" stroke="#7c5ce6" stroke-width="3"/>
-  <circle cx="628" cy="90" r="34" fill="#4a90d9" stroke="#7c5ce6" stroke-width="3" mask="url(#masque-anti-left)"/>
-  <circle cx="628" cy="90" r="34" fill="none" stroke="#7c5ce6" stroke-width="3"/>
-  <circle cx="658" cy="90" r="34" fill="none" stroke="#7c5ce6" stroke-width="3"/>
-  <text x="643" y="170" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#f2f2f7">ANTI LEFT</text>
-  <text x="643" y="192" text-anchor="middle" font-family="monospace" font-size="12" fill="#b9b3c6">r.id IS NULL</text>
+  <circle cx="392" cy="250" r="40" fill="#f2f2f7" stroke="#7c5ce6" stroke-width="3"/>
+  <circle cx="358" cy="250" r="40" fill="#4a90d9" stroke="#7c5ce6" stroke-width="3" mask="url(#masque-anti-left)"/>
+  <circle cx="358" cy="250" r="40" fill="none" stroke="#7c5ce6" stroke-width="3"/>
+  <circle cx="392" cy="250" r="40" fill="none" stroke="#7c5ce6" stroke-width="3"/>
+  <text x="375" y="330" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#f2f2f7">ANTI LEFT</text>
+  <text x="375" y="352" text-anchor="middle" font-family="monospace" font-size="13" fill="#b9b3c6">r.id IS NULL</text>
 
   <!-- ANTI RIGHT : la droite sans les correspondances -->
-  <circle cx="771" cy="90" r="34" fill="#f2f2f7" stroke="#7c5ce6" stroke-width="3"/>
-  <circle cx="801" cy="90" r="34" fill="#4a90d9" stroke="#7c5ce6" stroke-width="3" mask="url(#masque-anti-right)"/>
-  <circle cx="771" cy="90" r="34" fill="none" stroke="#7c5ce6" stroke-width="3"/>
-  <circle cx="801" cy="90" r="34" fill="none" stroke="#7c5ce6" stroke-width="3"/>
-  <text x="786" y="170" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#f2f2f7">ANTI RIGHT</text>
-  <text x="786" y="192" text-anchor="middle" font-family="monospace" font-size="12" fill="#b9b3c6">s.id IS NULL</text>
+  <circle cx="608" cy="250" r="40" fill="#f2f2f7" stroke="#7c5ce6" stroke-width="3"/>
+  <circle cx="642" cy="250" r="40" fill="#4a90d9" stroke="#7c5ce6" stroke-width="3" mask="url(#masque-anti-right)"/>
+  <circle cx="608" cy="250" r="40" fill="none" stroke="#7c5ce6" stroke-width="3"/>
+  <circle cx="642" cy="250" r="40" fill="none" stroke="#7c5ce6" stroke-width="3"/>
+  <text x="625" y="330" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#f2f2f7">ANTI RIGHT</text>
+  <text x="625" y="352" text-anchor="middle" font-family="monospace" font-size="13" fill="#b9b3c6">s.id IS NULL</text>
 
   <!-- CROSS : les deux ensembles, chaque ligne avec chaque ligne -->
-  <rect x="866" y="50" width="120" height="80" fill="#4a90d9" mask="url(#masque-cross)"/>
-  <circle cx="906" cy="90" r="30" fill="none" stroke="#7c5ce6" stroke-width="3"/>
-  <circle cx="946" cy="90" r="30" fill="none" stroke="#7c5ce6" stroke-width="3"/>
-  <text x="926" y="98" text-anchor="middle" font-family="sans-serif" font-size="22" fill="#f2f2f7">×</text>
-  <text x="926" y="170" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#f2f2f7">CROSS</text>
-  <text x="926" y="192" text-anchor="middle" font-family="monospace" font-size="12" fill="#b9b3c6">sans ON</text>
+  <rect x="815" y="212" width="120" height="76" fill="#4a90d9" mask="url(#masque-cross)"/>
+  <circle cx="853" cy="250" r="34" fill="none" stroke="#7c5ce6" stroke-width="3"/>
+  <circle cx="897" cy="250" r="34" fill="none" stroke="#7c5ce6" stroke-width="3"/>
+  <text x="875" y="259" text-anchor="middle" font-family="sans-serif" font-size="24" fill="#f2f2f7">×</text>
+  <text x="875" y="330" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#f2f2f7">CROSS</text>
+  <text x="875" y="352" text-anchor="middle" font-family="monospace" font-size="13" fill="#b9b3c6">sans ON</text>
 </svg>
