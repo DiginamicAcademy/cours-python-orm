@@ -955,19 +955,12 @@ HAVING SUM(places) > 20
 ## I. Mettre à jour
 
 ```sql
--- viser d'abord
-SELECT id, nom
-FROM salle
-WHERE etage = 2;
-
--- puis tirer
 UPDATE salle
 SET places = places + 2
 WHERE etage = 2;
 ```
 
 - Sans `WHERE`, l'`UPDATE` touche toutes les lignes de la table.
-- `SELECT` avant `UPDATE` : la même clause, relue, avant d'écrire.
 - La base rend le nombre de lignes touchées : le lire, à chaque fois.
 
 ---
