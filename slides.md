@@ -352,11 +352,10 @@ INSERT INTO salle (nom, id, places, etage) VALUES ('A102', 2, 6, 1);
 ```sql
 -- sans AUTO_INCREMENT : l'application choisit
 SELECT COALESCE(MAX(id), 0) + 1 FROM salle;
-INSERT INTO salle (id, nom, etage, places) VALUES (4, 'D406', 4, 6);
 ```
 
 - Sur une table vide, `MAX(id)` vaut `NULL` : `COALESCE` le remplace par zéro.
-- Deux écritures simultanées lisent le même maximum, l'une échoue en doublon.
+- ⚠️ Deux écritures simultanées lisent le même maximum, l'une échoue en doublon.
 - Une ligne supprimée laisse un trou, que le calcul suivant réutilise.
 
 ```sql
@@ -370,7 +369,7 @@ CREATE TABLE salle (
 INSERT INTO salle (nom, etage, places) VALUES ('D406', 4, 6);
 ```
 
-- `LAST_INSERT_ID()` rend l'identifiant que la base vient d'attribuer.
+- La liste des colonnes devient obligatoire : `id` n'est jamais cité, la base l'attribue, et toutes les autres colonnes doivent donc être nommées.
 
 ---
 
