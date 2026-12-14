@@ -307,11 +307,13 @@ INSERT INTO salle (nom, etage, places) VALUES ('D406', 4, 6);
 
 ## I. Créer une table, l'index
 
-- Une clé primaire est indexée : la base tient à part un ordre trié, qui évite de lire la table entière.
-- Chercher dans un index sur `INT`, c'est comparer des nombres ; sur un `VARCHAR`, des chaînes, caractère par caractère.
-- Un `INT` occupe 4 octets, un `VARCHAR(80)` jusqu'à 80 : l'index est plus petit, donc plus court à parcourir.
-- Chaque index coûte à l'écriture : il se met à jour à chaque `INSERT`, `UPDATE` et `DELETE`.
-- `salle_id` est un `INT` pour la même raison : la clé étrangère cherche dans l'index de `salle.id`.
+![h:250](assets/deck/index.svg)
+
+- Une clé primaire est indexée : la base tient à part la liste triée de ses identifiants.
+- Chercher par `id` parcourt cette liste courte, pas les lignes de la table.
+- Un `INT` s'y compare en un coup ; un `VARCHAR`, caractère par caractère, avec sa collation.
+- Un `INT` tient sur 4 octets, un `VARCHAR(80)` jusqu'à 80 : l'index est plus petit.
+- Chaque index coûte à l'écriture : il se met à jour à chaque `INSERT`, `UPDATE`, `DELETE`.
 
 ---
 

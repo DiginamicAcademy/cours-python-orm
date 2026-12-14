@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 320" width="1000" height="320" role="img" aria-labelledby="titre">
+  <title id="titre">La table garde ses lignes dans l'ordre d'insertion, l'index tient à part les identifiants triés et pointe vers chaque ligne</title>
+
+  <!-- La table, dans l'ordre d'insertion -->
+  <rect x="40" y="8" width="300" height="292" rx="12" fill="#f2f2f7" stroke="#7c5ce6" stroke-width="2"/>
+  <path d="M40 60 L340 60" stroke="#7c5ce6" stroke-width="2"/>
+  <text x="60" y="42" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700" fill="#1f2328">la table salle</text>
+
+  <text x="60" y="104" font-family="Segoe UI, Noto Sans, sans-serif" font-size="22" font-weight="700" fill="#b3261e">3</text>
+  <text x="150" y="104" font-family="Segoe UI, Noto Sans, sans-serif" font-size="21" fill="#1f2328">C305</text>
+
+  <text x="60" y="154" font-family="Segoe UI, Noto Sans, sans-serif" font-size="22" font-weight="700" fill="#b3261e">1</text>
+  <text x="150" y="154" font-family="Segoe UI, Noto Sans, sans-serif" font-size="21" fill="#1f2328">A101</text>
+
+  <text x="60" y="204" font-family="Segoe UI, Noto Sans, sans-serif" font-size="22" font-weight="700" fill="#b3261e">4</text>
+  <text x="150" y="204" font-family="Segoe UI, Noto Sans, sans-serif" font-size="21" fill="#1f2328">D406</text>
+
+  <text x="60" y="254" font-family="Segoe UI, Noto Sans, sans-serif" font-size="22" font-weight="700" fill="#b3261e">2</text>
+  <text x="150" y="254" font-family="Segoe UI, Noto Sans, sans-serif" font-size="21" fill="#1f2328">B204</text>
+
+  <text x="60" y="288" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" fill="#5a5666">dans l'ordre où on les a écrites</text>
+
+  <!-- L'index, trié sur id -->
+  <rect x="620" y="8" width="300" height="292" rx="12" fill="#f2f2f7" stroke="#1f5fa8" stroke-width="2"/>
+  <path d="M620 60 L920 60" stroke="#1f5fa8" stroke-width="2"/>
+  <text x="640" y="42" font-family="Segoe UI, Noto Sans, sans-serif" font-size="24" font-weight="700" fill="#1f2328">l'index de id</text>
+
+  <text x="660" y="104" font-family="Segoe UI, Noto Sans, sans-serif" font-size="22" font-weight="700" fill="#1f5fa8">1</text>
+  <text x="660" y="154" font-family="Segoe UI, Noto Sans, sans-serif" font-size="22" font-weight="700" fill="#1f5fa8">2</text>
+  <text x="660" y="204" font-family="Segoe UI, Noto Sans, sans-serif" font-size="22" font-weight="700" fill="#1f5fa8">3</text>
+  <text x="660" y="254" font-family="Segoe UI, Noto Sans, sans-serif" font-size="22" font-weight="700" fill="#1f5fa8">4</text>
+
+  <text x="640" y="288" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" fill="#5a5666">trié sur id, et chaque entrée désigne sa ligne</text>
+
+  <!-- Liens : chaque entrée de l'index pointe vers sa ligne -->
+  <path d="M620 98 L340 148" stroke="#1f5fa8" stroke-width="2" fill="none"/>
+  <path d="M620 148 L340 248" stroke="#1f5fa8" stroke-width="2" fill="none"/>
+  <path d="M620 198 L340 98" stroke="#1f5fa8" stroke-width="2" fill="none"/>
+  <path d="M620 248 L340 198" stroke="#1f5fa8" stroke-width="2" fill="none"/>
+
+  <circle cx="620" cy="98" r="4" fill="#1f5fa8"/>
+  <circle cx="340" cy="148" r="4" fill="#1f5fa8"/>
+  <circle cx="620" cy="148" r="4" fill="#1f5fa8"/>
+  <circle cx="340" cy="248" r="4" fill="#1f5fa8"/>
+  <circle cx="620" cy="198" r="4" fill="#1f5fa8"/>
+  <circle cx="340" cy="98" r="4" fill="#1f5fa8"/>
+  <circle cx="620" cy="248" r="4" fill="#1f5fa8"/>
+  <circle cx="340" cy="198" r="4" fill="#1f5fa8"/>
+</svg>
