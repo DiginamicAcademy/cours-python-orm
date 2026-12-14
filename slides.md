@@ -214,7 +214,7 @@ CREATE TABLE salle (
 
 <!-- _class: exercise -->
 
-## TD 01 - Connexion à la base
+## [TD 01](01-td-01-connexion-a-la-base.md) - Connexion à la base
 
 ```bash
 docker compose exec db mariadb -u app_reservations -p reservations
@@ -230,6 +230,41 @@ STATUS;
 - Situer : quel serveur, quel compte, quelle base, quels droits.
 - La chaîne de connexion vit dans `.env`, que le dépôt ignore.
 - `python-dotenv` la charge, `create_engine` la reçoit, `SELECT 1` le prouve.
+
+---
+
+<!-- _class: correction -->
+
+## Correction - Brancher Python sur la base
+
+```python
+from dotenv import load_dotenv
+import os
+from sqlmodel import create_engine
+
+load_dotenv()
+url = (
+    f"mysql+pymysql://{os.environ['DB_USER']}:{os.environ['DB_PASSWORD']}"
+    f"@{os.environ['DB_HOST']}:{os.environ['DB_PORT']}/{os.environ['DB_NAME']}"
+)
+engine = create_engine(url)
+```
+
+- L'adresse nomme son pilote : `mysql+pymysql`, le paquet qui parle au serveur.
+- Le code ne connaît ni l'hôte, ni le compte, ni le mot de passe : il les lit ailleurs.
+
+---
+
+<!-- _class: correction -->
+
+## Correction - Ce que SQLModel décide
+
+- `create_engine` ne se connecte pas : il ouvre au premier usage, puis garde la connexion.
+- La preuve est donc une requête : `SELECT 1` rend `1`, un `print` ne prouve rien.
+- `load_dotenv()` met les valeurs dans l'environnement, `os.environ` les relit.
+- SQLModel ne lit pas `.env` : la séparation est volontaire, un serveur reçoit ses variables autrement.
+- Un mot de passe faux rend `1045 Access denied` ; une variable absente rend `KeyError`.
+- L'adresse affichée masque le mot de passe : un journal recopié est une fuite.
 
 ---
 
