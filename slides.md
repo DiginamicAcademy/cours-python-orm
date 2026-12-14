@@ -894,9 +894,16 @@ HAVING <span class="agregat">SUM(places)</span> &gt; 10;</pre>
 
 ---
 
-<!-- _class: serre etapes -->
+<!-- _class: serre etapes duo-large -->
 
 ## II. WHERE avant, HAVING après
+
+<div class="duo">
+<div>
+
+```sql
+FROM salle
+```
 
 | id | nom | etage | places |
 | --- | --- | --- | --- |
@@ -913,6 +920,9 @@ WHERE places > 5
 | 1 | A101 | 1 | 12 |
 | 3 | A102 | 1 | 6 |
 
+</div>
+<div>
+
 ```sql
 GROUP BY etage
 ```
@@ -928,7 +938,8 @@ HAVING SUM(places) > 20
 | etage | COUNT(*) | SUM(places) |
 | --- | --- | --- |
 
-Zéro ligne : le groupe à 18 n'atteint pas 20.
+</div>
+</div>
 
 ---
 
