@@ -861,7 +861,13 @@ ORDER BY etage;
 | 1 | 1 | 12 |
 | 3 | 1 | 20 |
 
-Deux requêtes fausses, que la base accepte quand même:
+---
+
+<!-- _class: serre -->
+
+## I. Les regroupements faux
+
+Deux requêtes que la base accepte quand même:
 
 ```sql
 -- nom n'est pas groupé
