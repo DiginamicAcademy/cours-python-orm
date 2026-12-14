@@ -487,27 +487,21 @@ with Session(engine) as session:
 ## I. La forme d'une requête
 
 ```sql
-SELECT
+SELECT          -- les colonnes rendues
   colonnes
 
-FROM
+FROM            -- la table lue
   table
 
-WHERE
+WHERE           -- les lignes gardées
   condition sur les lignes
 
-GROUP BY
+GROUP BY        -- les lignes rassemblées par valeur
   colonne de regroupement
 
-HAVING
+HAVING          -- les groupes gardés
   condition sur les groupes
 ```
-
-- `SELECT` : les colonnes rendues.
-- `FROM` : la table lue.
-- `WHERE` : les lignes gardées, avant tout regroupement.
-- `GROUP BY` : les lignes rassemblées par valeur.
-- `HAVING` : les groupes gardés, après le regroupement.
 
 ---
 
