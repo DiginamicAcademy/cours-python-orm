@@ -844,6 +844,8 @@ FROM salle;
 
 ---
 
+<!-- _class: serre -->
+
 ## I. Grouper
 
 ```sql
@@ -854,9 +856,23 @@ HAVING SUM(places) > 10
 ORDER BY etage;
 ```
 
-- `GROUP BY` fabrique une ligne par groupe.
-- `HAVING` filtre les groupes, `WHERE` filtre les lignes, et l'ordre compte.
-- Hors agrégat, une colonne doit être groupée : sinon la base choisit, ou refuse.
+| etage | salles | capacite |
+| --- | --- | --- |
+| 1 | 1 | 12 |
+| 3 | 1 | 20 |
+
+Deux requêtes fausses, que la base accepte quand même:
+
+```sql
+-- nom n'est pas groupé
+SELECT etage, nom, COUNT(*) AS salles FROM salle GROUP BY etage;
+
+-- agrégat sans GROUP BY
+SELECT etage, COUNT(*) AS salles FROM salle;
+```
+
+- Hors agrégat, une colonne doit figurer dans le `GROUP BY` : sinon la base rend une valeur au hasard.
+- Avec `ONLY_FULL_GROUP_BY`, ces deux requêtes sont refusées, erreur 1055.
 
 ---
 
