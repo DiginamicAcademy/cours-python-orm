@@ -980,7 +980,30 @@ WHERE id = 12;   -- refusé si des réservations existent
 ```
 
 - `DELETE` est idempotent : la seconde exécution supprime zéro ligne, et c'est normal.
-- `ON DELETE RESTRICT` transforme une suppression dangereuse en erreur.
+
+---
+
+## II. Une ligne que d'autres retiennent
+
+```sql
+ALTER TABLE reservation
+  DROP FOREIGN KEY fk_reservation_salle;
+
+ALTER TABLE reservation
+  ADD CONSTRAINT fk_reservation_salle
+  FOREIGN KEY (salle_id) REFERENCES salle(id)
+  ON DELETE CASCADE;
+```
+
+| `ON DELETE` | Ce qui arrive aux réservations de la salle supprimée |
+| --- | --- |
+| `RESTRICT` | erreur, la salle ne part pas : c'est le défaut |
+| `CASCADE` | elles partent avec elle |
+| `SET NULL` | leur `salle_id` passe à `NULL` |
+
+- La clause se pose à la création comme ici, et se change en retirant puis en reposant la contrainte.
+- `CASCADE` s'écrit en connaissance de cause : il efface des lignes qu'on n'a pas nommées.
+- `SET NULL` demande une colonne qui accepte `NULL`, et une réservation sans salle ne veut plus rien dire.
 
 ---
 
