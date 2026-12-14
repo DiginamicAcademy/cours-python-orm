@@ -695,24 +695,32 @@ SELECT nom FROM salle ORDER BY id LIMIT 10 OFFSET 20;
 
 ---
 
+<!-- _class: serre -->
+
 ## I. Joindre
 
 ```sql
-SELECT r.id, s.nom, r.debut
+SELECT *
 FROM reservation AS r, salle AS s
 WHERE s.id = r.salle_id;
 ```
 
+| r.id | salle_id | debut | fin | s.id | nom | etage | places |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 1 | 09:00 | 10:00 | 1 | A101 | 1 | 12 |
+| 2 | 1 | 11:00 | 12:00 | 1 | A101 | 1 | 12 |
+| 3 | 1 | 14:00 | 15:00 | 1 | A101 | 1 | 12 |
+
 - La virgule du `FROM` joint les tables, et la correspondance tombe dans le `WHERE`, mêlée aux filtres.
 
 ```sql
-SELECT r.id, s.nom, r.debut
+SELECT *
 FROM reservation AS r
 JOIN salle AS s ON s.id = r.salle_id;
 ```
 
-- Chaque mot-clé garde son rôle: `FROM` nomme les tables, `ON` porte la correspondance, `WHERE` filtre.
-- C'est la forme à préférer: elle se lit mieux, et elle s'étend à `LEFT` et `RIGHT` sans réécrire la requête.
+- Même résultat, et chaque mot-clé garde son rôle : `FROM` nomme les tables, `ON` porte la correspondance, `WHERE` filtre.
+- C'est la forme à préférer : elle se lit mieux, et elle s'étend à `LEFT` et `RIGHT` sans réécrire la requête.
 
 ---
 
@@ -720,29 +728,40 @@ JOIN salle AS s ON s.id = r.salle_id;
 
 ## I. LEFT, avec les données
 
-```sql
-SELECT * FROM salle s
-JOIN reservation r ON r.salle_id = s.id;
-```
-
-| s.id | nom | etage | places | r.id | salle_id | debut | fin |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | A101 | 1 | 12 | 1 | 1 | 09:00 | 10:00 |
-| 1 | A101 | 1 | 12 | 2 | 1 | 11:00 | 12:00 |
-| 1 | A101 | 1 | 12 | 3 | 1 | 14:00 | 15:00 |
+<div class="duo">
+<div>
 
 ```sql
-SELECT * FROM salle s
-LEFT JOIN reservation r ON r.salle_id = s.id;
+SELECT r.id, s.nom, r.debut
+FROM salle AS s
+JOIN reservation AS r ON r.salle_id = s.id;
 ```
 
-| s.id | nom | etage | places | r.id | salle_id | debut | fin |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | A101 | 1 | 12 | 1 | 1 | 09:00 | 10:00 |
-| 1 | A101 | 1 | 12 | 2 | 1 | 11:00 | 12:00 |
-| 1 | A101 | 1 | 12 | 3 | 1 | 14:00 | 15:00 |
-| 2 | B204 | 2 | `NULL` | `NULL` | `NULL` | `NULL` | `NULL` |
-| 3 | A102 | 1 | 6 | `NULL` | `NULL` | `NULL` | `NULL` |
+| r.id | s.nom | r.debut |
+| --- | --- | --- |
+| 1 | A101 | 09:00 |
+| 2 | A101 | 11:00 |
+| 3 | A101 | 14:00 |
+
+</div>
+<div>
+
+```sql
+SELECT r.id, s.nom, r.debut
+FROM salle AS s
+LEFT JOIN reservation AS r ON r.salle_id = s.id;
+```
+
+| r.id | s.nom | r.debut |
+| --- | --- | --- |
+| 1 | A101 | 09:00 |
+| 2 | A101 | 11:00 |
+| 3 | A101 | 14:00 |
+| **`NULL`** | B204 | **`NULL`** |
+| **`NULL`** | A102 | **`NULL`** |
+
+</div>
+</div>
 
 ---
 
