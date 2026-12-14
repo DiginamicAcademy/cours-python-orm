@@ -330,12 +330,18 @@ ALTER TABLE reservation
 
 ```sql
 INSERT INTO salle VALUES (1, 'A101', 1, 12);
-INSERT INTO salle (id, nom, etage, places) VALUES (2, 'A102', 1, 6);
 INSERT INTO salle (id, nom, etage) VALUES (3, 'B204', 2);
+INSERT INTO salle (nom, id, places, etage) VALUES ('A102', 2, 6, 1);
 ```
 
+| id | nom | etage | places |
+| --- | --- | --- | --- |
+| 1 | A101 | 1 | 12 |
+| 2 | A102 | 1 | 6 |
+| 3 | B204 | 2 | `NULL` |
+
 - Sans la liste des colonnes, les valeurs suivent l'ordre du schéma, et rien ne le rappelle.
-- Nommer les colonnes reste préférable : l'ordre du schéma peut changer, l'insertion tient.
+- Nommer les colonnes permet de les écrire dans n'importe quel ordre : ici `nom` passe avant `id`.
 - L'identifiant s'écrit à la main : la base ne l'invente pas.
 - Une colonne omise prend sa valeur par défaut, ou `NULL` si elle l'accepte.
 
