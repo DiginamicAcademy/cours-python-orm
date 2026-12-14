@@ -499,12 +499,12 @@ HAVING          -- les groupes gardés
   condition sur les groupes
 ```
 
-| Mot | Ce qu'il fait |
+| Écriture | Ce qu'elle fait |
 | --- | --- |
-| `ORDER BY` | trie le résultat ; sans lui, l'ordre n'est pas garanti |
-| `LIMIT` | borne le nombre de lignes rendues |
-| `OFFSET` | saute des lignes avant de rendre, dans la plupart des bases |
-| `LIMIT m, n` | propre à MySQL et MariaDB : saute `m` lignes, en rend `n` |
+| `ORDER BY nom ASC` | trie du plus petit au plus grand, `DESC` fait l'inverse ; sans lui, aucun ordre n'est garanti |
+| `LIMIT m` | ne rend que les `m` premières lignes |
+| `OFFSET n` | saute les `n` premières lignes |
+| `LIMIT m OFFSET n` | les deux ensemble, la pagination courante |
 
 ---
 
