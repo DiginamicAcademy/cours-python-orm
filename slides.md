@@ -331,7 +331,7 @@ ALTER TABLE reservation
 INSERT INTO salle VALUES (1, 'A101', 1, 12);
 INSERT INTO salle (id, nom, etage, places) VALUES
   (2, 'B204', 2, 8),
-  (3, 'C305', 3, 20);
+  (3, 'A102', 1, 6);
 ```
 
 - Sans la liste des colonnes, les valeurs suivent l'ordre du schéma, et rien ne le rappelle.
@@ -494,7 +494,7 @@ with Session(engine) as session:
 <tbody>
 <tr><td>1</td><td>A101</td><td>1</td><td>12</td></tr>
 <tr><td>2</td><td>B204</td><td>2</td><td>8</td></tr>
-<tr><td>3</td><td>C305</td><td>3</td><td>20</td></tr>
+<tr><td>3</td><td>A102</td><td>1</td><td>6</td></tr>
 </tbody>
 </table>
 </div>
@@ -704,7 +704,7 @@ LEFT JOIN reservation r ON r.salle_id = s.id;
 | 1 | A101 | 1 | 12 | 2 | 1 | 11:00 | 12:00 |
 | 1 | A101 | 1 | 12 | 3 | 1 | 14:00 | 15:00 |
 | 2 | B204 | 2 | 8 | `NULL` | `NULL` | `NULL` | `NULL` |
-| 3 | C305 | 3 | 20 | `NULL` | `NULL` | `NULL` | `NULL` |
+| 3 | A102 | 1 | 6 | `NULL` | `NULL` | `NULL` | `NULL` |
 
 ---
 
@@ -744,6 +744,9 @@ JOIN reservation AS r ON r.salle_id = s.id;
 
 ## I. LEFT et l'anti-jointure
 
+<div class="duo">
+<div>
+
 ```sql
 SELECT s.nom, r.id
 FROM salle AS s
@@ -756,7 +759,10 @@ LEFT JOIN reservation AS r ON r.salle_id = s.id;
 | A101 | 2 |
 | A101 | 3 |
 | B204 | `NULL` |
-| C305 | `NULL` |
+| A102 | `NULL` |
+
+</div>
+<div>
 
 ```sql
 SELECT s.nom
@@ -768,7 +774,12 @@ WHERE r.id IS NULL;
 | nom |
 | --- |
 | B204 |
-| C305 |
+| A102 |
+
+</div>
+</div>
+
+- `LEFT JOIN` garde toutes les lignes de gauche et remplit de `NULL` à droite ; `IS NULL` sur la droite fait l'anti-jointure.
 
 ---
 
@@ -797,7 +808,6 @@ WHERE etage <> 1;
 | nom | etage |
 | --- | --- |
 | B204 | 2 |
-| C305 | 3 |
 
 - `<> 1` écarte aussi les lignes dont la valeur est `NULL`.
 
@@ -840,7 +850,7 @@ FROM salle;
 
 | moyenne | MIN(places) | MAX(places) |
 | --- | --- | --- |
-| 13.3333 | 8 | 20 |
+| 8.6667 | 6 | 12 |
 
 ---
 
@@ -858,8 +868,7 @@ ORDER BY etage;
 
 | etage | salles | capacite |
 | --- | --- | --- |
-| 1 | 1 | 12 |
-| 3 | 1 | 20 |
+| 1 | 2 | 18 |
 
 ---
 
@@ -880,9 +889,8 @@ GROUP BY etage;
 
 | etage | nom | salles |
 | --- | --- | --- |
-| 1 | A101 | 1 |
+| 1 | A101 | 2 |
 | 2 | B204 | 1 |
-| 3 | C305 | 1 |
 
 </div>
 <div>
@@ -899,7 +907,7 @@ FROM salle;
 </div>
 </div>
 
-- `nom` n'est pas groupé : ici le hasard tombe juste, une seule salle par étage. Avec deux salles au même étage, la colonne mentirait sans rien signaler.
+- `nom` n'est pas groupé : l'étage 1 porte deux salles, la requête n'en nomme qu'une, prise au hasard. Rien ne le signale.
 - Sans `GROUP BY`, la base rend un étage au hasard et le compte de toute la table : trois salles attribuées au premier étage.
 - Avec `ONLY_FULL_GROUP_BY`, les deux requêtes sont refusées, erreur 1055.
 
