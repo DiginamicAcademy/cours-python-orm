@@ -3,86 +3,87 @@
   <title id="titre">Une table de quatre colonnes et quatre lignes porte seize valeurs ; deux index y ajoutent chacun quatre valeurs et quatre pointeurs, et chaque pointeur ramène à sa ligne, pour un total de trente-deux valeurs</title>
 
   <!-- La table : 4 colonnes x 4 lignes, avec les vraies salles -->
-  <rect x="20" y="50" width="380" height="170" rx="12" fill="#ffffff" stroke="#7c5ce6" stroke-width="2"/>
-  <rect x="24" y="56" width="372" height="30" rx="6" fill="#eceafa"/>
-  <text x="69" y="77" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" font-weight="700" fill="#7c5ce6" text-anchor="middle">id</text>
-  <text x="159" y="77" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" font-weight="700" fill="#7c5ce6" text-anchor="middle">nom</text>
-  <text x="249" y="77" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" font-weight="700" fill="#7c5ce6" text-anchor="middle">etage</text>
-  <text x="339" y="77" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" font-weight="700" fill="#7c5ce6" text-anchor="middle">places</text>
-  <rect x="26" y="94" width="86" height="30" rx="5" fill="#ffffff" stroke="#c9c9d6" stroke-width="1"/>
-  <text x="69" y="114" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle">1</text>
-  <rect x="116" y="94" width="86" height="30" rx="5" fill="#ffffff" stroke="#c9c9d6" stroke-width="1"/>
-  <text x="159" y="114" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle">A101</text>
-  <rect x="206" y="94" width="86" height="30" rx="5" fill="#ffffff" stroke="#c9c9d6" stroke-width="1"/>
-  <text x="249" y="114" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle">1</text>
-  <rect x="296" y="94" width="86" height="30" rx="5" fill="#ffffff" stroke="#c9c9d6" stroke-width="1"/>
-  <text x="339" y="114" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle">12</text>
-  <rect x="26" y="128" width="86" height="30" rx="5" fill="#ffffff" stroke="#c9c9d6" stroke-width="1"/>
-  <text x="69" y="148" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle">2</text>
-  <rect x="116" y="128" width="86" height="30" rx="5" fill="#ffffff" stroke="#c9c9d6" stroke-width="1"/>
-  <text x="159" y="148" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle">A102</text>
-  <rect x="206" y="128" width="86" height="30" rx="5" fill="#ffffff" stroke="#c9c9d6" stroke-width="1"/>
-  <text x="249" y="148" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle">1</text>
-  <rect x="296" y="128" width="86" height="30" rx="5" fill="#ffffff" stroke="#c9c9d6" stroke-width="1"/>
-  <text x="339" y="148" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle">6</text>
-  <rect x="26" y="162" width="86" height="30" rx="5" fill="#ffffff" stroke="#c9c9d6" stroke-width="1"/>
-  <text x="69" y="182" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle">3</text>
-  <rect x="116" y="162" width="86" height="30" rx="5" fill="#ffffff" stroke="#c9c9d6" stroke-width="1"/>
-  <text x="159" y="182" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle">B204</text>
-  <rect x="206" y="162" width="86" height="30" rx="5" fill="#ffffff" stroke="#c9c9d6" stroke-width="1"/>
-  <text x="249" y="182" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle">2</text>
-  <rect x="296" y="162" width="86" height="30" rx="5" fill="#ffffff" stroke="#c9c9d6" stroke-width="1"/>
-  <text x="339" y="182" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle">NULL</text>
-  <rect x="26" y="196" width="86" height="30" rx="5" fill="#ffffff" stroke="#c9c9d6" stroke-width="1"/>
-  <text x="69" y="216" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle">4</text>
-  <rect x="116" y="196" width="86" height="30" rx="5" fill="#ffffff" stroke="#c9c9d6" stroke-width="1"/>
-  <text x="159" y="216" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle">D406</text>
-  <rect x="206" y="196" width="86" height="30" rx="5" fill="#ffffff" stroke="#c9c9d6" stroke-width="1"/>
-  <text x="249" y="216" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle">4</text>
-  <rect x="296" y="196" width="86" height="30" rx="5" fill="#ffffff" stroke="#c9c9d6" stroke-width="1"/>
-  <text x="339" y="216" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle">6</text>
-  <text x="210" y="42" font-family="Segoe UI, Noto Sans, sans-serif" font-size="19" font-weight="700" fill="#7c5ce6" text-anchor="middle">la table</text>
+  <rect x="280" y="20" width="380" height="226" rx="12" fill="#ffffff" stroke="#7c5ce6" stroke-width="2"/>
+  <rect x="284" y="56" width="372" height="30" rx="6" fill="#eceafa"/>
+  <text x="329" y="77" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" font-weight="700" fill="#7c5ce6" text-anchor="middle">id</text>
+  <text x="419" y="77" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" font-weight="700" fill="#7c5ce6" text-anchor="middle">nom</text>
+  <text x="509" y="77" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" font-weight="700" fill="#7c5ce6" text-anchor="middle">etage</text>
+  <text x="599" y="77" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" font-weight="700" fill="#7c5ce6" text-anchor="middle">places</text>
+  <rect x="286" y="94" width="86" height="30" rx="5" fill="#ffffff" stroke="#c9c9d6" stroke-width="1"/>
+  <text x="329" y="114" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle">1</text>
+  <rect x="376" y="94" width="86" height="30" rx="5" fill="#ffffff" stroke="#c9c9d6" stroke-width="1"/>
+  <text x="419" y="114" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle">A101</text>
+  <rect x="466" y="94" width="86" height="30" rx="5" fill="#ffffff" stroke="#c9c9d6" stroke-width="1"/>
+  <text x="509" y="114" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle">1</text>
+  <rect x="556" y="94" width="86" height="30" rx="5" fill="#ffffff" stroke="#c9c9d6" stroke-width="1"/>
+  <text x="599" y="114" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle">12</text>
+  <rect x="286" y="128" width="86" height="30" rx="5" fill="#ffffff" stroke="#c9c9d6" stroke-width="1"/>
+  <text x="329" y="148" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle">2</text>
+  <rect x="376" y="128" width="86" height="30" rx="5" fill="#ffffff" stroke="#c9c9d6" stroke-width="1"/>
+  <text x="419" y="148" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle">A102</text>
+  <rect x="466" y="128" width="86" height="30" rx="5" fill="#ffffff" stroke="#c9c9d6" stroke-width="1"/>
+  <text x="509" y="148" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle">1</text>
+  <rect x="556" y="128" width="86" height="30" rx="5" fill="#ffffff" stroke="#c9c9d6" stroke-width="1"/>
+  <text x="599" y="148" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle">6</text>
+  <rect x="286" y="162" width="86" height="30" rx="5" fill="#ffffff" stroke="#c9c9d6" stroke-width="1"/>
+  <text x="329" y="182" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle">3</text>
+  <rect x="376" y="162" width="86" height="30" rx="5" fill="#ffffff" stroke="#c9c9d6" stroke-width="1"/>
+  <text x="419" y="182" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle">B204</text>
+  <rect x="466" y="162" width="86" height="30" rx="5" fill="#ffffff" stroke="#c9c9d6" stroke-width="1"/>
+  <text x="509" y="182" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle">2</text>
+  <rect x="556" y="162" width="86" height="30" rx="5" fill="#ffffff" stroke="#c9c9d6" stroke-width="1"/>
+  <text x="599" y="182" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle">NULL</text>
+  <rect x="286" y="196" width="86" height="30" rx="5" fill="#ffffff" stroke="#c9c9d6" stroke-width="1"/>
+  <text x="329" y="216" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle">4</text>
+  <rect x="376" y="196" width="86" height="30" rx="5" fill="#ffffff" stroke="#c9c9d6" stroke-width="1"/>
+  <text x="419" y="216" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle">D406</text>
+  <rect x="466" y="196" width="86" height="30" rx="5" fill="#ffffff" stroke="#c9c9d6" stroke-width="1"/>
+  <text x="509" y="216" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle">4</text>
+  <rect x="556" y="196" width="86" height="30" rx="5" fill="#ffffff" stroke="#c9c9d6" stroke-width="1"/>
+  <text x="599" y="216" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle">6</text>
+  <text x="470" y="42" font-family="Segoe UI, Noto Sans, sans-serif" font-size="19" font-weight="700" fill="#7c5ce6" text-anchor="middle">la table</text>
 
   <!-- Deux index : la colonne recopiee, plus le pointeur qui ramene a la ligne -->
-  <rect x="430" y="50" width="170" height="170" rx="12" fill="#ffffff" stroke="#1f5fa8" stroke-width="2"/>
-  <text x="482" y="77" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14" font-weight="700" fill="#1f5fa8" text-anchor="middle">valeur</text>
-  <text x="556" y="77" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14" font-weight="700" fill="#1f5fa8" text-anchor="middle">pointeur</text>
-  <rect x="440" y="94" width="84" height="30" rx="5" fill="#eaeff7" stroke="#1f5fa8" stroke-width="1"/>
-  <text x="482" y="114" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle">1</text>
-  <rect x="530" y="94" width="52" height="30" rx="5" fill="#f2f2f7" stroke="#1f5fa8" stroke-width="1" stroke-dasharray="3 2"/>
-  <rect x="440" y="128" width="84" height="30" rx="5" fill="#eaeff7" stroke="#1f5fa8" stroke-width="1"/>
-  <text x="482" y="148" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle">2</text>
-  <rect x="530" y="128" width="52" height="30" rx="5" fill="#1f5fa8" stroke="#1f5fa8" stroke-width="1" stroke-dasharray="none"/>
-  <rect x="440" y="162" width="84" height="30" rx="5" fill="#eaeff7" stroke="#1f5fa8" stroke-width="1"/>
-  <text x="482" y="182" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle">3</text>
-  <rect x="530" y="162" width="52" height="30" rx="5" fill="#f2f2f7" stroke="#1f5fa8" stroke-width="1" stroke-dasharray="3 2"/>
-  <rect x="440" y="196" width="84" height="30" rx="5" fill="#eaeff7" stroke="#1f5fa8" stroke-width="1"/>
-  <text x="482" y="216" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle">4</text>
-  <rect x="530" y="196" width="52" height="30" rx="5" fill="#f2f2f7" stroke="#1f5fa8" stroke-width="1" stroke-dasharray="3 2"/>
-  <path d="M426 143 L412 143" stroke="#1f5fa8" stroke-width="2"/>
-  <path d="M403 143 L415 137 L415 149 Z" fill="#1f5fa8"/>
-  <text x="515" y="42" font-family="Segoe UI, Noto Sans, sans-serif" font-size="19" font-weight="700" fill="#1f5fa8" text-anchor="middle">index sur id</text>
-  <rect x="660" y="50" width="170" height="170" rx="12" fill="#ffffff" stroke="#1f5fa8" stroke-width="2"/>
-  <text x="712" y="77" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14" font-weight="700" fill="#1f5fa8" text-anchor="middle">valeur</text>
-  <text x="786" y="77" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14" font-weight="700" fill="#1f5fa8" text-anchor="middle">pointeur</text>
-  <rect x="670" y="94" width="84" height="30" rx="5" fill="#eaeff7" stroke="#1f5fa8" stroke-width="1"/>
-  <text x="712" y="114" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle">A101</text>
-  <rect x="760" y="94" width="52" height="30" rx="5" fill="#f2f2f7" stroke="#1f5fa8" stroke-width="1" stroke-dasharray="3 2"/>
-  <rect x="670" y="128" width="84" height="30" rx="5" fill="#eaeff7" stroke="#1f5fa8" stroke-width="1"/>
-  <text x="712" y="148" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle">A102</text>
-  <rect x="760" y="128" width="52" height="30" rx="5" fill="#f2f2f7" stroke="#1f5fa8" stroke-width="1" stroke-dasharray="3 2"/>
-  <rect x="670" y="162" width="84" height="30" rx="5" fill="#eaeff7" stroke="#1f5fa8" stroke-width="1"/>
-  <text x="712" y="182" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle">B204</text>
-  <rect x="760" y="162" width="52" height="30" rx="5" fill="#1f5fa8" stroke="#1f5fa8" stroke-width="1" stroke-dasharray="none"/>
-  <rect x="670" y="196" width="84" height="30" rx="5" fill="#eaeff7" stroke="#1f5fa8" stroke-width="1"/>
-  <text x="712" y="216" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle">D406</text>
-  <rect x="760" y="196" width="52" height="30" rx="5" fill="#f2f2f7" stroke="#1f5fa8" stroke-width="1" stroke-dasharray="3 2"/>
-  <path d="M656 177 L412 177" stroke="#1f5fa8" stroke-width="2"/>
-  <path d="M403 177 L415 171 L415 183 Z" fill="#1f5fa8"/>
-  <text x="745" y="42" font-family="Segoe UI, Noto Sans, sans-serif" font-size="19" font-weight="700" fill="#1f5fa8" text-anchor="middle">index sur nom</text>
-  <text x="210" y="264" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" fill="#5a5666" text-anchor="middle">4 x 4 = 16 valeurs</text>
-  <text x="515" y="264" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" fill="#5a5666" text-anchor="middle">4 + 4 = 8</text>
-  <text x="745" y="264" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" fill="#5a5666" text-anchor="middle">4 + 4 = 8</text>
+  <rect x="20" y="20" width="170" height="226" rx="12" fill="#ffffff" stroke="#1f5fa8" stroke-width="2"/>
+  <text x="72" y="77" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14" font-weight="700" fill="#1f5fa8" text-anchor="middle">valeur</text>
+  <text x="146" y="77" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14" font-weight="700" fill="#1f5fa8" text-anchor="middle">pointeur</text>
+  <rect x="30" y="94" width="84" height="30" rx="5" fill="#eaeff7" stroke="#1f5fa8" stroke-width="1"/>
+  <text x="72" y="114" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle">1</text>
+  <rect x="120" y="94" width="52" height="30" rx="5" fill="#f2f2f7" stroke="#1f5fa8" stroke-width="1" stroke-dasharray="3 2"/>
+  <rect x="30" y="128" width="84" height="30" rx="5" fill="#eaeff7" stroke="#1f5fa8" stroke-width="1"/>
+  <text x="72" y="148" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle">2</text>
+  <rect x="120" y="128" width="52" height="30" rx="5" fill="#1f5fa8" stroke="#1f5fa8" stroke-width="1" stroke-dasharray="none"/>
+  <rect x="30" y="162" width="84" height="30" rx="5" fill="#eaeff7" stroke="#1f5fa8" stroke-width="1"/>
+  <text x="72" y="182" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle">3</text>
+  <rect x="120" y="162" width="52" height="30" rx="5" fill="#f2f2f7" stroke="#1f5fa8" stroke-width="1" stroke-dasharray="3 2"/>
+  <rect x="30" y="196" width="84" height="30" rx="5" fill="#eaeff7" stroke="#1f5fa8" stroke-width="1"/>
+  <text x="72" y="216" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle">4</text>
+  <rect x="120" y="196" width="52" height="30" rx="5" fill="#f2f2f7" stroke="#1f5fa8" stroke-width="1" stroke-dasharray="3 2"/>
+  <path d="M194 143 L274 143" stroke="#1f5fa8" stroke-width="2"/>
+  <path d="M276 143 L288 137 L288 149 Z" fill="#1f5fa8"/>
+  <text x="105" y="42" font-family="Segoe UI, Noto Sans, sans-serif" font-size="19" font-weight="700" fill="#1f5fa8" text-anchor="middle">index sur id</text>
+  <rect x="730" y="20" width="170" height="226" rx="12" fill="#ffffff" stroke="#1f5fa8" stroke-width="2"/>
+  <text x="782" y="77" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14" font-weight="700" fill="#1f5fa8" text-anchor="middle">valeur</text>
+  <text x="856" y="77" font-family="Segoe UI, Noto Sans, sans-serif" font-size="14" font-weight="700" fill="#1f5fa8" text-anchor="middle">pointeur</text>
+  <rect x="740" y="94" width="84" height="30" rx="5" fill="#eaeff7" stroke="#1f5fa8" stroke-width="1"/>
+  <text x="782" y="114" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle">A101</text>
+  <rect x="830" y="94" width="52" height="30" rx="5" fill="#f2f2f7" stroke="#1f5fa8" stroke-width="1" stroke-dasharray="3 2"/>
+  <rect x="740" y="128" width="84" height="30" rx="5" fill="#eaeff7" stroke="#1f5fa8" stroke-width="1"/>
+  <text x="782" y="148" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle">A102</text>
+  <rect x="830" y="128" width="52" height="30" rx="5" fill="#f2f2f7" stroke="#1f5fa8" stroke-width="1" stroke-dasharray="3 2"/>
+  <rect x="740" y="162" width="84" height="30" rx="5" fill="#eaeff7" stroke="#1f5fa8" stroke-width="1"/>
+  <text x="782" y="182" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle">B204</text>
+  <rect x="830" y="162" width="52" height="30" rx="5" fill="#1f5fa8" stroke="#1f5fa8" stroke-width="1" stroke-dasharray="none"/>
+  <rect x="740" y="196" width="84" height="30" rx="5" fill="#eaeff7" stroke="#1f5fa8" stroke-width="1"/>
+  <text x="782" y="216" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle">D406</text>
+  <rect x="830" y="196" width="52" height="30" rx="5" fill="#f2f2f7" stroke="#1f5fa8" stroke-width="1" stroke-dasharray="3 2"/>
+  <path d="M726 177 L666 177" stroke="#1f5fa8" stroke-width="2"/>
+  <path d="M664 177 L652 171 L652 183 Z" fill="#1f5fa8"/>
+  <text x="815" y="42" font-family="Segoe UI, Noto Sans, sans-serif" font-size="19" font-weight="700" fill="#1f5fa8" text-anchor="middle">index sur nom</text>
+  <text x="470" y="238" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" fill="#5a5666" text-anchor="middle">4 x 4 = 16 valeurs</text>
+  <text x="105" y="238" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" fill="#5a5666" text-anchor="middle">4 + 4 = 8</text>
+  <text x="815" y="238" font-family="Segoe UI, Noto Sans, sans-serif" font-size="17" fill="#5a5666" text-anchor="middle">4 + 4 = 8</text>
 
-  <text x="500" y="305" font-family="Segoe UI, Noto Sans, sans-serif" font-size="22" font-weight="700" fill="#1f2328" text-anchor="middle">16 + 8 + 8 = 32 valeurs, le double de la table</text>
+  <rect x="258" y="272" width="484" height="40" rx="10" fill="#f2f2f7"/>
+  <text x="500" y="299" font-family="Segoe UI, Noto Sans, sans-serif" font-size="22" font-weight="700" fill="#1f2328" text-anchor="middle">16 + 8 + 8 = 32 valeurs, le double de la table</text>
 </svg>
