@@ -484,6 +484,44 @@ with Session(engine) as session:
 
 ---
 
+## I. La forme d'une requête
+
+```sql
+SELECT   colonnes
+FROM     table
+WHERE    condition sur les lignes
+GROUP BY colonnes de regroupement
+HAVING   condition sur les groupes
+```
+
+| Mot | Ce qu'il fait |
+| --- | --- |
+| `SELECT` | choisit les colonnes rendues |
+| `FROM` | nomme la table lue |
+| `WHERE` | garde des lignes, avant tout regroupement |
+| `GROUP BY` | rassemble les lignes qui partagent une valeur |
+| `HAVING` | garde des groupes, après le regroupement |
+
+---
+
+## I. La forme d'une requête, complète
+
+```sql
+SELECT   colonnes
+FROM     table
+WHERE    condition sur les lignes
+GROUP BY colonnes de regroupement
+HAVING   condition sur les groupes
+ORDER BY colonnes de tri
+LIMIT    nombre de lignes
+```
+
+- `ORDER BY` trie le résultat ; sans lui, l'ordre n'est pas garanti.
+- `LIMIT` coupe après le tri, et `OFFSET` saute des lignes.
+- L'ordre d'exécution n'est pas celui de l'écriture : `FROM`, `WHERE`, `GROUP BY`, `HAVING`, `SELECT`, `ORDER BY`, `LIMIT`.
+
+---
+
 ## I. Sélectionner et filtrer
 
 ```sql
