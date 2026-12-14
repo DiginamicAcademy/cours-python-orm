@@ -377,8 +377,8 @@ INSERT INTO salle (nom, etage, places) VALUES ('D406', 4, 6);
 
 ![h:250](assets/deck/index.svg)
 
-- Une clé primaire est indexée : la base tient à part la liste triée de ses identifiants.
-- Chercher par `id` parcourt cette liste courte, pas les lignes de la table.
+- La clé primaire est indexée d'office ; un index peut aussi se poser sur une autre colonne, ici `nom`.
+- Chercher par `nom` parcourt cette liste courte, pas les lignes de la table.
 - La recherche est dichotomique : à chaque comparaison, la moitié des entrées restantes s'écarte.
 - Un `INT` se compare en un coup et pèse 4 octets ; un `VARCHAR(80)`, jusqu'à 80.
 - Chaque index coûte à l'écriture : il se met à jour à chaque `INSERT`, `UPDATE`, `DELETE`.
