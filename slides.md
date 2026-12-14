@@ -919,6 +919,26 @@ HAVING SUM(places) > 20
 
 ---
 
+<!-- _class: correction -->
+
+## Correction - Joindre, et garder ce qui n'a pas de correspondance
+
+```sql
+SELECT p.titre AS piste, a.titre AS album
+FROM piste AS p
+JOIN album AS a ON a.id = p.album_id;   -- 8 lignes
+
+SELECT a.titre, COUNT(p.id)
+FROM album AS a
+LEFT JOIN piste AS p ON p.album_id = a.id
+GROUP BY a.id, a.titre;                 -- 4 lignes, Giant Steps à 0
+```
+
+- La jointure interne perd Giant Steps : il n'a aucune ligne en face.
+- La jointure externe le garde, et `COUNT(p.id)` rend zéro là où `COUNT(*)` rendrait un.
+
+---
+
 <!-- _class: intercalaire -->
 <!-- header: "06 - Update and delete" -->
 <!-- _header: "" -->
