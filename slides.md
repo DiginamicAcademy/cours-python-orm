@@ -139,8 +139,6 @@ docker compose up -d
 | `utf8mb4_general_ci` | cassis, céleri, cerise, citron |
 | `utf8mb4_bin` | cassis, cerise, citron, céleri |
 
-> En `_bin`, `é` pèse deux octets, plus lourds que `r` : céleri passe après citron.
-
 ---
 
 ## II. La démonstration
