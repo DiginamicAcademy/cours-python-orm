@@ -507,17 +507,48 @@ HAVING          -- les groupes gardés
 
 ---
 
-## I. Sélectionner et filtrer
+## I. Lire toutes les colonnes
+
+```sql
+SELECT * FROM salle;
+```
+
+- `*` rend toutes les colonnes, dans l'ordre du schéma.
+
+---
+
+## I. Choisir les colonnes
+
+```sql
+SELECT nom, places FROM salle;
+```
+
+- La projection nomme les colonnes voulues, et l'ordre demandé est celui du résultat.
+
+---
+
+## I. Filtrer les lignes
 
 ```sql
 SELECT nom, places FROM salle WHERE places >= 10;
+```
+
+- `WHERE` écarte des lignes, avant tout le reste.
+- Sans `WHERE`, la requête rend toutes les lignes.
+
+---
+
+## I. Filtrer autrement
+
+```sql
 SELECT DISTINCT etage FROM salle;
-SELECT nom FROM salle WHERE etage IN (1, 2) AND places BETWEEN 5 AND 15;
+SELECT nom FROM salle WHERE etage IN (1, 2);
+SELECT nom FROM salle WHERE places BETWEEN 5 AND 15;
 SELECT nom FROM salle WHERE nom LIKE 'A%';
 ```
 
-- La projection choisit les colonnes, le `WHERE` choisit les lignes.
 - `DISTINCT` s'applique au résultat entier, pas à une colonne.
+- `IN` teste une liste, `BETWEEN` un intervalle, `LIKE` un motif.
 - Les alias rendent un calcul lisible : `SELECT SUM(places) AS total`.
 
 ---
