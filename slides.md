@@ -891,9 +891,6 @@ HAVING <span class="agregat">SUM(places)</span> &gt; 10;</pre>
 
 ![w:1000](assets/deck/ordre-execution-sql.png)
 
-- À gauche l'ordre dans lequel on écrit la requête, à droite celui dans lequel la base l'exécute.
-- On écrit `SELECT` en premier, la base l'exécute en cinquième position : un alias du `SELECT` n'est donc pas connu du `WHERE`.
-
 ---
 
 <!-- _class: serre -->
