@@ -968,11 +968,15 @@ WHERE etage = 2;
 ## I. Supprimer
 
 ```sql
-DELETE FROM reservation WHERE fin < '2026-12-01';
-DELETE FROM salle WHERE id = 12;   -- refusé si des réservations existent
+DELETE FROM reservation
+WHERE fin < '2026-12-01';
+
+DELETE FROM salle
+WHERE id = 12;   -- refusé si des réservations existent
+
+DELETE FROM reservation;   -- ⚠️ sans WHERE, la table est vidée
 ```
 
-- Sans `WHERE`, la table est vidée.
 - `DELETE` est idempotent : la seconde exécution supprime zéro ligne, et c'est normal.
 - `ON DELETE RESTRICT` transforme une suppression dangereuse en erreur.
 
