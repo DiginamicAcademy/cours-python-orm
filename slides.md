@@ -98,7 +98,7 @@ footer: "![height:20px](assets/Logo-diginamic-color-blk.png)"
 
 ### A. En SQL
 
-![h:330](assets/deck/schema-vocabulaire.svg)
+![h:250](assets/deck/schema-vocabulaire.svg)
 
 - Un SGBD est un serveur : il écoute, authentifie, sauvegarde.
 - Normalisation : données atomiques, sans dépendance partielle ni transitive.

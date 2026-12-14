@@ -1,58 +1,48 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" width="1000" height="300" role="img" aria-labelledby="titre">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 240" width="1000" height="240" role="img" aria-labelledby="titre">
   <title id="titre">Deux tables reliées : clé primaire en rouge, clé étrangère en vert, cardinalité en bleu</title>
 
   <!-- Table salle -->
-  <rect x="40" y="10" width="360" height="216" rx="12" fill="#f2f2f7" stroke="#7c5ce6" stroke-width="2"/>
-  <path d="M40 52 L400 52" stroke="#7c5ce6" stroke-width="2"/>
-  <text x="60" y="38" font-family="Segoe UI, Noto Sans, sans-serif" font-size="26" font-weight="700" fill="#1f2328">salle</text>
+  <rect x="40" y="8" width="360" height="216" rx="12" fill="#f2f2f7" stroke="#7c5ce6" stroke-width="2"/>
+  <path d="M40 50 L400 50" stroke="#7c5ce6" stroke-width="2"/>
+  <text x="60" y="36" font-family="Segoe UI, Noto Sans, sans-serif" font-size="26" font-weight="700" fill="#1f2328">salle</text>
 
-  <text x="60" y="83" font-family="Segoe UI, Noto Sans, sans-serif" font-size="21" font-weight="700" fill="#b3261e">id</text>
-  <text x="150" y="83" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" fill="#b3261e">clé primaire</text>
-  <text x="330" y="83" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" fill="#5a5666">INT</text>
+  <text x="60" y="81" font-family="Segoe UI, Noto Sans, sans-serif" font-size="21" font-weight="700" fill="#b3261e">id</text>
+  <text x="150" y="81" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" fill="#b3261e">clé primaire</text>
+  <text x="330" y="81" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" fill="#5a5666">INT</text>
 
-  <text x="60" y="127" font-family="Segoe UI, Noto Sans, sans-serif" font-size="21" fill="#1f2328">nom</text>
-  <text x="330" y="127" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" fill="#5a5666">VARCHAR</text>
+  <text x="60" y="125" font-family="Segoe UI, Noto Sans, sans-serif" font-size="21" fill="#1f2328">nom</text>
+  <text x="330" y="125" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" fill="#5a5666">VARCHAR</text>
 
-  <text x="60" y="171" font-family="Segoe UI, Noto Sans, sans-serif" font-size="21" fill="#1f2328">etage</text>
-  <text x="330" y="171" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" fill="#5a5666">INT</text>
+  <text x="60" y="169" font-family="Segoe UI, Noto Sans, sans-serif" font-size="21" fill="#1f2328">etage</text>
+  <text x="330" y="169" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" fill="#5a5666">INT</text>
 
-  <text x="60" y="215" font-family="Segoe UI, Noto Sans, sans-serif" font-size="21" fill="#1f2328">places</text>
-  <text x="330" y="215" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" fill="#5a5666">INT</text>
+  <text x="60" y="213" font-family="Segoe UI, Noto Sans, sans-serif" font-size="21" fill="#1f2328">places</text>
+  <text x="330" y="213" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" fill="#5a5666">INT</text>
 
   <!-- Table reservation -->
-  <rect x="600" y="10" width="360" height="216" rx="12" fill="#f2f2f7" stroke="#7c5ce6" stroke-width="2"/>
-  <path d="M600 52 L960 52" stroke="#7c5ce6" stroke-width="2"/>
-  <text x="620" y="38" font-family="Segoe UI, Noto Sans, sans-serif" font-size="26" font-weight="700" fill="#1f2328">reservation</text>
+  <rect x="600" y="8" width="360" height="216" rx="12" fill="#f2f2f7" stroke="#7c5ce6" stroke-width="2"/>
+  <path d="M600 50 L960 50" stroke="#7c5ce6" stroke-width="2"/>
+  <text x="620" y="36" font-family="Segoe UI, Noto Sans, sans-serif" font-size="26" font-weight="700" fill="#1f2328">reservation</text>
 
-  <text x="620" y="83" font-family="Segoe UI, Noto Sans, sans-serif" font-size="21" font-weight="700" fill="#b3261e">id</text>
-  <text x="720" y="83" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" fill="#b3261e">clé primaire</text>
-  <text x="890" y="83" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" fill="#5a5666">INT</text>
+  <text x="620" y="81" font-family="Segoe UI, Noto Sans, sans-serif" font-size="21" font-weight="700" fill="#b3261e">id</text>
+  <text x="720" y="81" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" fill="#b3261e">clé primaire</text>
+  <text x="890" y="81" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" fill="#5a5666">INT</text>
 
-  <text x="620" y="127" font-family="Segoe UI, Noto Sans, sans-serif" font-size="21" font-weight="700" fill="#1e7a46">salle_id</text>
-  <text x="760" y="127" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" fill="#1e7a46">clé étrangère</text>
-  <text x="890" y="127" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" fill="#5a5666">INT</text>
+  <text x="620" y="125" font-family="Segoe UI, Noto Sans, sans-serif" font-size="21" font-weight="700" fill="#1e7a46">salle_id</text>
+  <text x="760" y="125" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" fill="#1e7a46">clé étrangère</text>
+  <text x="890" y="125" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" fill="#5a5666">INT</text>
 
-  <text x="620" y="171" font-family="Segoe UI, Noto Sans, sans-serif" font-size="21" fill="#1f2328">debut</text>
-  <text x="880" y="171" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" fill="#5a5666">DATETIME</text>
+  <text x="620" y="169" font-family="Segoe UI, Noto Sans, sans-serif" font-size="21" fill="#1f2328">debut</text>
+  <text x="880" y="169" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" fill="#5a5666">DATETIME</text>
 
-  <text x="620" y="215" font-family="Segoe UI, Noto Sans, sans-serif" font-size="21" fill="#1f2328">fin</text>
-  <text x="880" y="215" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" fill="#5a5666">DATETIME</text>
+  <text x="620" y="213" font-family="Segoe UI, Noto Sans, sans-serif" font-size="21" fill="#1f2328">fin</text>
+  <text x="880" y="213" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" fill="#5a5666">DATETIME</text>
 
   <!-- Cardinalité : de reservation.salle_id vers salle.id -->
-  <path d="M600 119 L420 119" stroke="#1f5fa8" stroke-width="3" fill="none"/>
-  <path d="M420 119 L438 109 L438 129 Z" fill="#1f5fa8"/>
-  <text x="500" y="100" font-family="Segoe UI, Noto Sans, sans-serif" font-size="26" font-weight="700" fill="#1f5fa8">1</text>
-  <text x="560" y="100" font-family="Segoe UI, Noto Sans, sans-serif" font-size="26" font-weight="700" fill="#1f5fa8">N</text>
-  <text x="470" y="152" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" fill="#1f5fa8">cardinalité</text>
-
-  <!-- Légende -->
-  <rect x="40" y="258" width="18" height="18" rx="3" fill="#b3261e"/>
-  <text x="68" y="273" font-family="Segoe UI, Noto Sans, sans-serif" font-size="20" fill="#1f2328">clé primaire</text>
-  <rect x="230" y="258" width="18" height="18" rx="3" fill="#1e7a46"/>
-  <text x="258" y="273" font-family="Segoe UI, Noto Sans, sans-serif" font-size="20" fill="#1f2328">clé étrangère</text>
-  <rect x="430" y="258" width="18" height="18" rx="3" fill="#1f5fa8"/>
-  <text x="458" y="273" font-family="Segoe UI, Noto Sans, sans-serif" font-size="20" fill="#1f2328">cardinalité</text>
-  <rect x="620" y="258" width="18" height="18" rx="3" fill="#5a5666"/>
-  <text x="648" y="273" font-family="Segoe UI, Noto Sans, sans-serif" font-size="20" fill="#1f2328">type de colonne</text>
+  <path d="M600 117 L420 117" stroke="#1f5fa8" stroke-width="3" fill="none"/>
+  <path d="M420 117 L438 107 L438 127 Z" fill="#1f5fa8"/>
+  <text x="500" y="98" font-family="Segoe UI, Noto Sans, sans-serif" font-size="26" font-weight="700" fill="#1f5fa8">1</text>
+  <text x="560" y="98" font-family="Segoe UI, Noto Sans, sans-serif" font-size="26" font-weight="700" fill="#1f5fa8">N</text>
+  <text x="470" y="150" font-family="Segoe UI, Noto Sans, sans-serif" font-size="18" fill="#1f5fa8">cardinalité</text>
 </svg>
