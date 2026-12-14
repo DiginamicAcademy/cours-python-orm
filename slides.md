@@ -171,7 +171,7 @@ SELECT nom FROM salle WHERE nom = 'elodie';
 - Un compte applicatif, avec les seuls droits nécessaires.
 
 ```sql
-CREATE USER 'app_reservations'@'localhost' IDENTIFIED BY '...';
+CREATE USER 'app_reservations'@'localhost' IDENTIFIED BY '...';  -- remplacer '...' par le mot de passe
 GRANT SELECT, INSERT, UPDATE, DELETE
   ON reservations.* TO 'app_reservations'@'localhost';
 FLUSH PRIVILEGES;
