@@ -769,29 +769,6 @@ RIGHT JOIN reservation AS r ON r.salle_id = s.id;
 
 <!-- _class: serre -->
 
-## I. La ligne qui double
-
-Trois réservations dans la salle A101, une seule salle dans le résultat.
-
-```sql
-SELECT s.id, s.nom, r.id
-FROM salle AS s
-JOIN reservation AS r ON r.salle_id = s.id;
-```
-
-| s.id | s.nom | r.id |
-| --- | --- | --- |
-| 1 | A101 | 1 |
-| 1 | A101 | 2 |
-| 1 | A101 | 3 |
-
-- La jointure répète la ligne de gauche à chaque correspondance.
-- Le résultat compte des correspondances, pas des salles : `DISTINCT s.id, s.nom` les ramène une seule fois.
-
----
-
-<!-- _class: serre -->
-
 ## I. LEFT et l'anti-jointure
 
 <div class="duo">
