@@ -330,15 +330,15 @@ ALTER TABLE reservation
 
 ```sql
 INSERT INTO salle VALUES (1, 'A101', 1, 12);
-INSERT INTO salle (id, nom, etage) VALUES (3, 'B204', 2);
-INSERT INTO salle (nom, id, places, etage) VALUES ('A102', 2, 6, 1);
+INSERT INTO salle (id, nom, etage) VALUES (2, 'B204', 2);
+INSERT INTO salle (nom, id, places, etage) VALUES ('A102', 3, 6, 1);
 ```
 
 | id | nom | etage | places |
 | --- | --- | --- | --- |
 | 1 | A101 | 1 | 12 |
-| 2 | A102 | 1 | 6 |
-| 3 | B204 | 2 | `NULL` |
+| 2 | B204 | 2 | `NULL` |
+| 3 | A102 | 1 | 6 |
 
 - Sans la liste des colonnes, les valeurs suivent l'ordre du schéma, et rien ne le rappelle.
 - Nommer les colonnes permet de les écrire dans n'importe quel ordre : ici `nom` passe avant `id`.
@@ -516,8 +516,8 @@ with Session(engine) as session:
 <thead><tr><th>id</th><th>nom</th><th>etage</th><th>places</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>A101</td><td>1</td><td>12</td></tr>
-<tr><td>2</td><td>A102</td><td>1</td><td>6</td></tr>
-<tr><td>3</td><td>B204</td><td>2</td><td><code>NULL</code></td></tr>
+<tr><td>2</td><td>B204</td><td>2</td><td><code>NULL</code></td></tr>
+<tr><td>3</td><td>A102</td><td>1</td><td>6</td></tr>
 </tbody>
 </table>
 </div>
@@ -741,8 +741,8 @@ LEFT JOIN reservation r ON r.salle_id = s.id;
 | 1 | A101 | 1 | 12 | 1 | 1 | 09:00 | 10:00 |
 | 1 | A101 | 1 | 12 | 2 | 1 | 11:00 | 12:00 |
 | 1 | A101 | 1 | 12 | 3 | 1 | 14:00 | 15:00 |
-| 2 | A102 | 1 | 6 | `NULL` | `NULL` | `NULL` | `NULL` |
-| 3 | B204 | 2 | `NULL` | `NULL` | `NULL` | `NULL` | `NULL` |
+| 2 | B204 | 2 | `NULL` | `NULL` | `NULL` | `NULL` | `NULL` |
+| 3 | A102 | 1 | 6 | `NULL` | `NULL` | `NULL` | `NULL` |
 
 ---
 
@@ -796,8 +796,8 @@ LEFT JOIN reservation AS r ON r.salle_id = s.id;
 | A101 | 1 |
 | A101 | 2 |
 | A101 | 3 |
-| A102 | `NULL` |
 | B204 | `NULL` |
+| A102 | `NULL` |
 
 </div>
 <div>
@@ -811,8 +811,8 @@ WHERE r.id IS NULL;
 
 | nom |
 | --- |
-| A102 |
 | B204 |
+| A102 |
 
 </div>
 </div>
