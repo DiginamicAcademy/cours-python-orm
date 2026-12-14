@@ -479,7 +479,7 @@ with Session(engine) as session:
 
 ---
 
-## Trois chapitres pour lire
+## Trois chapitres pour SELECT
 
 - **03 Filtrer** : choisir les lignes et les colonnes.
 - **04 Joindre** : croiser deux tables.
