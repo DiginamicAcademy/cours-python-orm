@@ -126,6 +126,8 @@ docker compose up -d
 
 ![h:250](assets/deck/charsets.svg)
 
+- La table complète, caractère par caractère : [table ASCII](https://www.ascii-code.com/).
+
 ---
 
 ## II. La collation

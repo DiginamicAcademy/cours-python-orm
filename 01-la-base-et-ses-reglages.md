@@ -149,6 +149,9 @@ stocker et comment elle les encode.
 
 ![Quatre caractères et leur encodage dans les trois jeux](assets/deck/charsets.svg)
 
+La table complète, caractère par caractère et code par code, se consulte ici :
+[table ASCII](https://www.ascii-code.com/).
+
 Le symptôme d'un mauvais jeu de caractères est facile à reconnaître : des points
 d'interrogation à la place des lettres accentuées, ou un `Ã©` là où l'on
 attendait un `é`. Ce dernier cas est un texte encodé deux fois, et il n'est pas
