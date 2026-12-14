@@ -387,7 +387,7 @@ INSERT INTO salle (nom, etage, places) VALUES ('D406', 4, 6);
 
 ## II. Insérer, la recherche dichotomique
 
-![w:900](assets/deck/dichotomie.svg)
+![w:820](assets/deck/dichotomie.svg)
 
 - Chaque comparaison écarte la moitié des valeurs restantes.
 - Huit valeurs : 3 comparaisons au pire. Un million : 20.
