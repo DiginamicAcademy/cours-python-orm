@@ -20,7 +20,7 @@ Ce chapitre traite ce moment précis, et les quatre garanties qu'un serveur de b
 ## Sommaire
 
 - [I. La transaction](#08-i-la-transaction)
-- [I. ACID](#08-i-acid)
+- [II. ACID](#08-ii-acid)
 - [Le TD 07](#08-le-td-07)
 - [Correction - Une transaction, écrite en SQLModel](#08-correction-une-transaction-ecrite-en-sqlmodel)
 - [Ce qu'il faut retenir](#08-ce-qu-il-faut-retenir)
@@ -41,7 +41,7 @@ Une transaction est un bloc d'écritures que le serveur traite comme un tout, av
 `START TRANSACTION` ouvre le bloc. Le serveur cesse alors de valider chaque requête pour son propre compte : les deux `UPDATE` s'accumulent, invisibles des autres connexions, jusqu'au mot de la fin.
 
 - `COMMIT` valide : tout ce que le bloc a fait devient définitif et visible des autres connexions.
-- `ROLLBACK` annule : la base revient exactement à l'état d'avant `START TRANSACTION`, jusqu'aux identifiants, qui redeviennent libres.
+- `ROLLBACK` annule : la base revient à l'état d'avant `START TRANSACTION`, et aucune ligne n'a été écrite. Une chose n'est pourtant pas rendue : un identifiant `AUTO_INCREMENT` consommé pendant l'essai est perdu, et le suivant sera plus grand.
 
 Il n'y a pas de troisième sortie. Fermer la connexion sans avoir rien décidé vaut une annulation : le serveur défait ce qui était en attente, sans rien laisser derrière.
 
@@ -54,7 +54,11 @@ Le cas d'usage est un déplacement. Deux places passent d'une salle à une autre
     UPDATE salle SET places = places - 2 WHERE id = 1;
     UPDATE salle SET places = places + 2 WHERE id = 2;
 
-Si le programme s'interrompt entre les deux, la première écriture tient et la seconde n'a jamais lieu. Personne n'a rien refusé, aucune contrainte n'est violée, et la base est pourtant fausse : des places se sont évaporées et aucune autre ne les a reçues. Une transaction enferme les deux écritures pour que cet incident ne puisse pas laisser un demi-état.
+Si le programme s'interrompt entre les deux, la première écriture tient et
+la seconde n'a jamais lieu. Personne n'a rien refusé, aucune contrainte n'est
+violée, et la base est pourtant fausse : des places se sont évaporées et
+aucune autre ne les a reçues. Une transaction enferme les deux écritures pour
+que cet incident ne puisse pas laisser un demi-état.
 
 Ce qu'elle ne protège pas mérite d'être dit tout de suite, parce que le mot rassure plus qu'il ne devrait.
 
@@ -64,31 +68,39 @@ Ce qu'elle ne protège pas mérite d'être dit tout de suite, parce que le mot r
 
 > Une transaction ne rend pas le code juste. Elle garantit qu'une série d'écritures ne laisse pas la base à moitié faite quand quelque chose s'interrompt.
 
-<a id="08-i-acid"></a>
+<a id="08-ii-acid"></a>
 
-## I. ACID
+## II. ACID
 
-Le vocabulaire attache quatre noms à ces garanties. On les retient par l'incident que chacun empêche, et non en récitant un acronyme.
+Le sigle ACID attache quatre noms à ces garanties : Atomicité, Cohérence, Isolation, Durabilité. On les retient par l'incident que chacun empêche, et non en récitant l'acronyme.
 
-### C. Atomicité
+### A. Atomicité
 
 Le bloc est l'unité, et l'unité ne se coupe pas. Si l'une des écritures est refusée, celles qui la précèdent sont défaites avec elle : la base ne garde rien d'un travail interrompu, quel que soit le nombre de requêtes déjà passées.
 
 Dans l'exemple des deux salles, un refus sur le second `UPDATE` laisse le premier sans effet. C'est la garantie qui manque le plus visiblement quand on écrit une série de requêtes à la main, sans rien pour les tenir.
 
-### D. Cohérence
+### B. Cohérence
 
 Ce qui entre respecte les règles que le schéma déclare : clé étrangère existante, valeur unique, `NOT NULL` tenu, `CHECK` satisfait. Une transaction ne peut pas laisser une de ces règles violée dans les données.
 
-La portée exacte du mot compte, et c'est là qu'on se trompe. La cohérence porte sur les règles déclarées, pas sur le sens métier. Un album enregistré avec une seule piste alors qu'il en attend deux est parfaitement cohérent : aucune contrainte n'est violée, et pourtant les données sont fausses. Le TD 07 fabrique exactement ce cas, et il faut savoir le nommer.
+La portée exacte du mot compte, et c'est là qu'on se trompe. La cohérence
+porte sur les règles déclarées, pas sur le sens métier. Un album enregistré
+avec une seule piste alors qu'il en attend deux est parfaitement cohérent :
+aucune contrainte n'est violée, et pourtant les données sont fausses. Le TD 07
+fabrique exactement ce cas, et il faut savoir le nommer.
 
-### E. Isolation
+### C. Isolation
 
 Deux transactions simultanées ne se voient pas à moitié faites. Celle qui lit pendant que l'autre écrit travaille sur un état stable, et jamais sur le milieu d'un bloc en cours.
 
-Le niveau d'isolation décide de ce que la lecture tolère. Le défaut d'InnoDB, le moteur des tables MariaDB, est `REPEATABLE READ` : une transaction relit les mêmes lignes sans changer d'avis en cours de route. Descendre à `READ COMMITTED` accepte de voir les validations des autres au fil de la session, et se choisit en connaissance de cause.
+Le niveau d'isolation décide de ce que la lecture tolère. Le défaut d'InnoDB,
+le moteur des tables MariaDB, est `REPEATABLE READ` : une transaction relit
+les mêmes lignes sans changer d'avis en cours de route. Descendre à
+`READ COMMITTED` accepte de voir les validations des autres au fil de la
+session, et se choisit en connaissance de cause.
 
-### F. Durabilité
+### D. Durabilité
 
 Un `COMMIT` qui a répondu est écrit. Le serveur consigne le changement dans un journal avant de rendre la main, de sorte qu'une coupure survenue juste après ne le perde pas.
 

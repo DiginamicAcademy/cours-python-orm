@@ -316,7 +316,7 @@ with Session(engine) as session:
 
 La session se relit comme une conversation avec la base : `add` propose, `commit` écrit, `refresh` relit ce que la base a ajouté, l'identifiant compris. Sans le `refresh`, `album.id` serait resté vide, puisque c'est la base qui le décide.
 
-#### Ce que SQLModel apporte ici
+**Ce que SQLModel apporte ici**
 
 Un ORM, ou mapping objet-relationnel, traduit les objets du langage en lignes de la base, et l'inverse. SQLModel est celui de Python. Il n'ajoute pas un langage : il écrit le SQL à votre place, et la base ne reçoit jamais que du SQL.
 

@@ -2,7 +2,7 @@
 
 # TD-07 - Les transactions
 
-> **Nature :** atelier, en autonomie · **Code :** SQL puis Python · **Livrable :** un dossier `td06/` et deux fichiers
+> **Nature :** atelier, en autonomie · **Code :** SQL puis Python · **Livrable :** un dossier `td07/` et deux fichiers
 
 ## Objectifs
 
@@ -33,7 +33,7 @@ Ce TD écrit plusieurs lignes qui doivent tenir ensemble. Un album et ses pistes
 
 Même discothèque, mêmes tables. Vous allez y ajouter un album et ses pistes, trois fois de suite, de trois façons différentes : validée, annulée, puis interrompue en cours de route.
 
-**Ce que vous rendez**, dans un dossier `td06/` :
+**Ce que vous rendez**, dans un dossier `td07/` :
 
 - `transactions.sql`, avec les exercices 1 à 3 ;
 - `transactions.py`, avec l'exercice 4 ;

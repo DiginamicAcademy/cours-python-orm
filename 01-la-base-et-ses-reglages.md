@@ -96,6 +96,8 @@ désigne une ligne de `salle`, et elle n'a de sens que par rapport à elle.
 > Deux clés, deux rôles. Une colonne qui identifie sa propre table est primaire ;
 > une colonne qui désigne une ligne d'une autre table est étrangère.
 
+![Deux tables, leurs colonnes, la clé primaire de l'une et la clé étrangère de l'autre, et la cardinalité un-à-plusieurs](assets/deck/schema-vocabulaire.svg)
+
 ### D. Cardinalités
 
 La cardinalité décrit combien de lignes d'une table peuvent correspondre à une
@@ -103,7 +105,7 @@ ligne de l'autre. Elle se lit dans la phrase métier, pas dans le schéma.
 
 - Une salle accueille **plusieurs** réservations, une réservation porte sur
   **une** salle : c'est un **un-à-plusieurs**, et la clé étrangère se place du
-  côté « plusieurs », donc dans `reservation`.
+  côté "plusieurs", donc dans `reservation`.
 - Un utilisateur réserve plusieurs salles, une salle est réservée par plusieurs
   utilisateurs : c'est un **plusieurs-à-plusieurs**, et aucune des deux tables ne
   peut porter la clé étrangère. Il faut une troisième table.
@@ -131,8 +133,8 @@ endroit. Corriger un étage de salle demande alors une seule écriture, et non u
 chasse dans toutes les réservations.
 
 > La normalisation n'est pas un exercice théorique. C'est la réponse à la
-> question « combien d'endroits vais-je devoir corriger le jour où cette valeur
-> change ? ».
+> question "combien d'endroits vais-je devoir corriger le jour où cette valeur
+> change ?".
 
 <a id="01-ii-charset-et-interclassement"></a>
 
@@ -145,8 +147,9 @@ stocker et comment elle les encode.
 
 - `ascii` couvre l'alphabet latin non accentué et la ponctuation : 128
   caractères, et le `é` n'y existe pas.
-- `latin1` couvre l'Europe de l'Ouest, un octet par caractère. Il ne stocke ni
-  l'euro, ni le grec.
+- `latin1` couvre l'Europe de l'Ouest, un octet par caractère. Le `latin1` de
+  MariaDB est le cp1252 : l'euro y occupe l'octet `0x80`, une place que le
+  latin-1 standard laisse vide. Le grec, lui, n'y a aucune place.
 - `utf8mb4` code chaque caractère sur un à quatre octets, et couvre l'Unicode
   entier.
 
@@ -182,10 +185,10 @@ et dans quel ordre elles se trient. Elle appartient à un jeu de caractères.
 | `utf8mb4_general_ci` | cassis, céleri, cerise, citron |
 | `utf8mb4_bin` | cassis, cerise, citron, céleri |
 
-En `_bin`, `é` s'écrit sur deux octets, `0xC3` puis `0xA9`, et le premier vaut
-plus que le `r` de cerise. Le tri ne compare plus des lettres mais des octets :
-céleri passe derrière citron, là où un dictionnaire le place entre cassis et
-cerise.
+En `_bin`, `é` s'écrit sur deux octets, `0xC3` puis `0xA9`. La comparaison
+s'arrête au deuxième caractère : `0xC3` y vaut plus que le `e` de cerise
+(`0x65`) et que le `i` de citron (`0x69`). Le tri compare des octets : céleri
+passe derrière citron, là où un dictionnaire le place entre cassis et cerise.
 
     -- base en utf8mb4_general_ci
     SELECT nom FROM salle WHERE nom = 'elodie';   --  Élodie
@@ -208,7 +211,6 @@ La requête est identique, la donnée aussi. Le résultat change.
   avant de comparer.
 - Un classement `_bin` place tous les majuscules avant toutes les minuscules, ce
   qui surprend dans une liste alphabétique.
-- Un tri sur une collation `_general` classe parfois les accents après le `z`.
 - Changer de collation sur une colonne déjà remplie réécrit la colonne et son
   index : c'est une opération à planifier, pas un réglage anodin.
 
@@ -267,10 +269,12 @@ et de ce que la base refusera.
 | Documents | `JSON` | interrogeable, mais pas indexable comme une colonne |
 
 Pour de l'argent, `DECIMAL` et jamais `FLOAT` : `0.1 + 0.2` ne vaut pas `0.3` en
-virgule flottante, et un total de facture ne supporte pas l'approximation.
+virgule flottante, et un total de facture ne supporte pas l'approximation. Un
+`DECIMAL(7,2)` porte des montants exacts jusqu'à 99 999,99.
 
 Pour un texte long et libre, `TEXT`. Pour un texte court qu'on filtre, `VARCHAR`
-borné, qui permet de poser un index.
+borné, qui permet de poser un index. Un tri sur `TEXT` se paie cher, alors qu'un
+`VARCHAR` borné se trie sur une valeur courte et indexable.
 
 ### B. Les options de colonne
 
@@ -287,11 +291,16 @@ Le type ne dit pas tout. Trois options changent l'usage d'une colonne.
       CONSTRAINT places_positives CHECK (places >= 0)
     );
 
+Cet extrait ne montre que les colonnes de données : l'identifiant, sa clé primaire
+et la version réelle de la table arrivent au chapitre 02, où `places` accepte
+l'absence.
+
 L'absence de `NOT NULL` suffit à rendre une colonne nullable : écrire `NULL` après
-le type est redondant, puisque c'est le comportement par défaut. `etage` accepte
-donc l'absence sans qu'on ait rien déclaré, et c'est ce qu'on veut ici : tout le
-monde ne sait pas à quel étage se trouve une salle, et l'absence est ici une
-information légitime.
+le type est redondant, puisque c'est le comportement par défaut.
+
+`etage` accepte donc l'absence sans qu'on ait rien déclaré, et c'est ce qu'on veut
+ici : tout le monde ne sait pas à quel étage se trouve une salle, et l'absence est
+ici une information légitime.
 
 ### C. Ce que le type garantit
 
@@ -370,7 +379,7 @@ engine = create_engine(url)
 - Une base vit dans un serveur : le client envoie des requêtes, il ne touche pas
   les fichiers.
 - Une clé primaire identifie une ligne, une clé étrangère en désigne une autre.
-- La clé étrangère se place du côté « plusieurs », et cette décision se lit dans
+- La clé étrangère se place du côté "plusieurs", et cette décision se lit dans
   la phrase métier.
 - Les trois premières formes normales répondent à une seule question : combien
   d'endroits faudra-t-il corriger quand la valeur changera ?

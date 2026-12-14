@@ -28,7 +28,7 @@ comment lire le coût d'une requête en ordre de grandeur.
 
 - [I. L'index](#09-i-l-index)
 - [II. La complexité, ce que coûte une requête](#09-ii-la-complexite-ce-que-coute-une-requete)
-- [III. Joindre, avec et sans index](#09-iii-joindre-avec-et-sans-index)
+- [III. Joindre, avec ou sans index](#09-iii-joindre-avec-ou-sans-index)
 - [Ce qu'il faut retenir](#09-ce-qu-il-faut-retenir)
 
 <a id="09-i-l-index"></a>
@@ -90,7 +90,7 @@ La **complexité** dit comment le travail grandit avec le volume, non en combien
 secondes. Une durée dépend de la machine, du cache, du disque, de la charge ; la
 complexité ne dépend que de la taille.
 
-On l'écrit `O(...)`, qui se lit « de l'ordre de » : l'allure de la croissance, le
+On l'écrit `O(...)`, qui se lit "de l'ordre de" : l'allure de la croissance, le
 facteur constant mis de côté.
 
 | Coût | Ce que fait la base | Pour un million de lignes |
@@ -105,8 +105,8 @@ Une requête acceptable sur mille lignes devient donc inutilisable sur un millio
 que `O(log n)` reste à une vingtaine de pas quand la table est multipliée par
 mille.
 
-D'où une phrase à ne plus écrire seule : « deux secondes » ne dit rien. « Deux
-secondes pour un million de lignes » dit quelque chose.
+D'où une phrase à ne plus écrire seule : "deux secondes" ne dit rien. "Deux
+secondes pour un million de lignes" dit quelque chose.
 
 Une requête dont la colonne filtrée n'a pas d'index est lue en `O(n)`, par
 balayage complet, et rien ne le signale. C'est la cause la plus fréquente d'une
@@ -140,32 +140,35 @@ Rien de cela ne se devine depuis le code. `EXPLAIN`, placé devant une requête,
 affiche le plan retenu et le nombre de lignes attendu : c'est là qu'on vérifie si
 l'index existe et s'il sert.
 
-<a id="09-iii-joindre-avec-et-sans-index"></a>
+<a id="09-iii-joindre-avec-ou-sans-index"></a>
 
-## III. Joindre, avec et sans index
+## III. Joindre, avec ou sans index
 
 Joindre, c'est, pour chaque ligne d'une table, aller chercher la ligne
-correspondante dans l'autre. Sans index, cette recherche est un balayage complet
-de la seconde table, répété pour chaque ligne de la première.
+correspondante dans l'autre. Sans index sur `salle_id`, la base n'a aucun
+chemin direct entre une réservation et sa salle : elle confronte chaque
+réservation à chaque salle, faute de pouvoir les rapprocher par un index.
 
     SELECT r.debut, s.nom
     FROM reservation r
     JOIN salle s ON s.id = r.salle_id;
 
-Pour chaque réservation, la base doit trouver la salle dont l'`id` vaut
-`r.salle_id`. Deux façons de le faire, et un écart qui n'a rien de subtil.
+Pour chaque réservation, il faut trouver la salle dont l'`id` vaut
+`r.salle_id`. Ce côté ne demande rien : `salle.id` est une clé primaire, donc
+indexée d'office. C'est la clé étrangère qui décide du sens dans lequel la base
+travaille, et c'est `salle_id`, dans `reservation`, qui manque de son index.
 
-![Chaque réservation relit les mille salles quand la colonne jointe n'est pas indexée](assets/deck/jointure-sans-index.svg)
+![Le travail d'une jointure sans index sur `salle_id`](assets/deck/jointure-sans-index.svg)
 
 | Cas | Ce que fait la base | Pour 10 000 réservations et 1 000 salles |
 | --- | --- | --- |
-| colonne jointe sans index | chaque réservation relit les 1 000 salles | 10 000 000 de comparaisons |
-| colonne jointe indexée | chaque réservation descend l'index, une dizaine de pas | 100 000 comparaisons |
+| `salle_id` sans index | la base confronte chaque réservation à chaque salle, sans chemin direct entre les deux | 10 000 000 de comparaisons |
+| `salle_id` indexé | la base parcourt les 10 000 réservations et descend l'index de la clé primaire de `salle` | 100 000 comparaisons |
 
 Le résultat est identique au ligne près. Ce qui change est le travail fourni, donc
-la durée. Sur le jeu du cours, le rapport observé est de l'ordre de cent. Ce n'est
-pas une constante : c'est un écart mesuré entre deux plans, sur ce volume et ces
-données ; un autre volume le déplace.
+la durée. Le rapport entre les deux plans est de l'ordre de cent sur le
+volume du modèle du deck, 10 000 réservations pour 1 000 salles : ce n'est pas
+une constante, un autre volume le déplace.
 
 Deux conséquences.
 
@@ -193,7 +196,6 @@ cours sur cette base, `verifie.py` au vert.
   joint, jamais tout.
 - Une jointure sans index relit la table jointe pour chaque ligne ; avec index,
   elle y descend. L'écart est un ordre de grandeur.
-- `EXPLAIN` dit ce que la base a réellement fait : c'est là qu'on vérifie.
 
 ---
 

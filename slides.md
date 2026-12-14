@@ -309,7 +309,7 @@ CREATE TABLE reservation (
 );
 ```
 
-- Elle se place du côté « plusieurs » : une salle, plusieurs réservations.
+- Elle se place du côté "plusieurs" : une salle, plusieurs réservations.
 - `salle_id` ne contient pas la salle, seulement de quoi la retrouver : son identifiant.
 - La base refuse une réservation dont la salle n'existe pas.
 - Une contrainte se nomme, sinon la base en invente un illisible.
@@ -395,7 +395,7 @@ INSERT INTO salle (nom, etage, places) VALUES ('D406', 4, 6);
 | Ce qu'on essaie | Contrainte | Ce qui revient |
 | --- | --- | --- |
 | `INSERT INTO salle (id, nom) VALUES (5, 'A101')` | UNIQUE | `Duplicate entry 'A101' for key 'nom'` |
-| `INSERT INTO salle (id, nom, places) VALUES (6, 'D1', -3)` | CHECK | `Check constraint 'places_positives' is violated` |
+| `INSERT INTO salle (id, nom, places) VALUES (6, 'D1', -3)` | CHECK | `` ERROR 4025 (23000): CONSTRAINT `places_positives` failed for `reservations`.`salle` `` |
 | `INSERT INTO reservation (id, salle_id) VALUES (1, 99)` | FOREIGN KEY | la salle 99 n'existe pas |
 | `INSERT INTO salle (id, nom) VALUES (1, 'D1')` | PRIMARY KEY | `Duplicate entry '1' for key 'PRIMARY'` |
 
@@ -626,7 +626,7 @@ SELECT nom FROM salle ORDER BY id LIMIT 10 OFFSET 20;
 ```
 
 - Sans `ORDER BY`, l'ordre des lignes n'est pas garanti, même s'il paraît stable.
-- `LIMIT` sans `ORDER BY` ne rend pas « les dix premiers », il rend dix lignes.
+- `LIMIT` sans `ORDER BY` ne rend pas "les dix premiers", il rend dix lignes.
 - Une pagination stable se trie sur une colonne unique, l'identifiant.
 
 ---

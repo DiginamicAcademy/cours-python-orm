@@ -14,7 +14,7 @@ Une base MariaDB et phpMyAdmin, deux conteneurs, rien d'autre.
 
 ## Ce que vous obtenez
 
-- une base `reservations`, en `utf8mb4` et `utf8mb4_unicode_ci` ;
+- une base `reservations`, en `utf8mb4` et `utf8mb4_general_ci` ;
 - un compte applicatif `app_reservations`, qui n'a de droits que sur cette base ;
 - un compte `root`, qui sert à administrer et qu'on ne met jamais dans du code.
 

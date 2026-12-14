@@ -215,7 +215,9 @@ c'est lui qui limite à une, sans quoi la clé autoriserait plusieurs factures p
 la même réservation.
 
 Deux contraintes, deux travaux : `NOT NULL` exige une réservation, `UNIQUE`
-limite le nombre. Trois refus en découlent, et se vérifient en les provoquant.
+limite le nombre. Deux refus en découlent, et se vérifient en les provoquant ;
+s'y ajoute une variante de schéma, où le doublon devient impossible par
+construction, sans qu'aucun refus n'ait à se produire.
 
 - Une deuxième facture sur la même réservation, refusée par l'`UNIQUE`.
 - Une facture sans réservation, refusée par le `NOT NULL`.

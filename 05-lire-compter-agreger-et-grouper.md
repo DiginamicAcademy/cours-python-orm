@@ -49,12 +49,15 @@ SELECT COUNT(*) AS lignes
 FROM salle;
 ```
 
-La sortie de `COUNT(*)` n'a pas de nom : l'alias en donne un.
+Sans alias, l'en-tête de la colonne est l'expression elle-même, `COUNT(*)` ;
+l'alias lui donne un nom stable et lisible.
 
 ### B. Les agrégats
 
 Cinq fonctions prennent une colonne et rendent une valeur pour l'ensemble des
-lignes : `COUNT`, `SUM`, `AVG`, `MIN` et `MAX`. Ce sont les **agrégats**.
+lignes : `COUNT`, `SUM`, `AVG`, `MIN` et `MAX`. Ce sont les **agrégats**. Ce sont
+les cinq de ce cours : MariaDB en connaît d'autres, comme `GROUP_CONCAT`, qui
+réunit les valeurs d'un groupe en une seule chaîne.
 
 ```sql
 SELECT MIN(places), AVG(places) AS moyenne, MAX(places)
@@ -99,10 +102,14 @@ FROM salle
 GROUP BY etage;
 ```
 
-MariaDB laisse passer : `ONLY_FULL_GROUP_BY` existe chez elle, avec l'erreur 1055
-quand il est actif, mais n'est pas dans le `sql_mode` par défaut de la version
-11.4.2. La requête passe donc en développement et change de résultat après un
-changement de serveur.
+MariaDB laisse passer : `ONLY_FULL_GROUP_BY` existe chez elle, et refuse cette
+requête par l'erreur 1055 quand il est actif, mais il n'est pas dans le `sql_mode`
+par défaut de la version 11.4.2. La requête passe donc en développement et change
+de résultat après un changement de serveur.
+
+Les deux refus portent des numéros différents : `1055` pour une colonne libre à
+côté d'un `GROUP BY`, `1140` pour une colonne libre à côté d'un agrégat sans
+`GROUP BY`.
 
 <a id="05-ii-filtrer-les-groupes"></a>
 
@@ -138,7 +145,7 @@ tables vers la sortie.
 | 2 | `WHERE` | ces lignes | les lignes qui passent le filtre |
 | 3 | `GROUP BY` | ces lignes | un groupe par valeur |
 | 4 | `HAVING` | ces groupes | les groupes qui passent le filtre |
-| 5 | `SELECT` | ces groupes | une ligne de sortie par groupe |
+| 5 | `SELECT` | ces groupes | une ligne par groupe, une seule sans `GROUP BY` |
 | 6 | `DISTINCT` | ces lignes de sortie | les doublons retirés |
 | 7 | `ORDER BY` | ces lignes | les lignes triées |
 | 8 | `LIMIT`, `OFFSET` | ces lignes triées | la page demandée |
@@ -150,9 +157,6 @@ Deux conséquences :
   moteur, pas une règle de langage ;
 - `ORDER BY` s'applique après le regroupement : trier des groupes se fait sur la
   colonne groupée ou sur un agrégat.
-
-La pagination s'écrit `LIMIT` et `OFFSET` ; la clause `SKIP` n'existe pas en
-MariaDB.
 
 ### C. WHERE avant, HAVING après
 
@@ -185,9 +189,6 @@ demande, pour chaque album, son titre, le nombre de ses pistes et leur durée
 totale, albums sans piste compris. Il réunit les deux pièges du comptage :
 `COUNT(*)` compte la ligne que fabrique la jointure externe, `COUNT(p.id)` les
 identifiants présents.
-
-MariaDB ne connaît pas de `FULL OUTER JOIN` : une jointure externe s'écrit d'un
-côté ou de l'autre, `LEFT JOIN` ou `RIGHT JOIN`.
 
 <a id="05-correction-une-jointure-ecrite-en-sqlmodel"></a>
 
@@ -225,8 +226,9 @@ Le comptage de l'exercice 4 suit le même chemin, avec `func.count(Piste.id)` et
 - Sans `GROUP BY`, toute la table forme un seul groupe, et la requête rend une
   seule ligne.
 - Chaque colonne du `SELECT` est soit groupée, soit agrégée. `ONLY_FULL_GROUP_BY`
-  refuse le reste par l'erreur 1055, mais il n'est pas actif par défaut en
-  MariaDB 11.4.2 : le silence du moteur n'est pas une autorisation.
+  refuse le reste par l'erreur 1055, ou par l'erreur 1140 quand la requête agrège
+  sans `GROUP BY`, mais il n'est pas actif par défaut en MariaDB 11.4.2 : le
+  silence du moteur n'est pas une autorisation.
 - `WHERE` filtre les lignes avant le regroupement, `HAVING` filtre les groupes
   après : le même seuil ne répond pas à la même question.
 - L'exécution va de `FROM` à `LIMIT`, non de `SELECT` à `LIMIT` : d'où l'alias

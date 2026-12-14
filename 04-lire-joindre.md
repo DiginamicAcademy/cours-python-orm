@@ -30,7 +30,7 @@ deux pièges qui la font rendre un résultat faux sans afficher d'erreur.
 
 ## I. Les types de jointure
 
-### A. Les types de jointure
+### A. Les formes de jointure et ce qu'elles gardent
 
 Une jointure croise deux tables sur une condition. La question n'est jamais la
 condition, elle est toujours la même : que fait-on des lignes qui n'ont pas de
@@ -42,7 +42,10 @@ correspondance de l'autre côté ?
 - `LEFT` garde en plus les lignes de gauche sans correspondance, complétées par des
   `NULL` à droite : une absence de valeur, pas un zéro.
 - `RIGHT` fait le même travail avec les lignes de droite.
-- `ANTI LEFT` garde les lignes de gauche restées seules, `ANTI RIGHT` celles de droite.
+- `ANTI LEFT` garde les lignes de gauche restées seules : un `LEFT JOIN` dont le
+  `WHERE` ne retient que les lignes sans correspondance, `WHERE r.id IS NULL`.
+- `ANTI RIGHT` fait le même travail à droite : un `RIGHT JOIN` avec
+  `WHERE s.id IS NULL`.
 - `CROSS` combine chaque ligne d'une table avec chaque ligne de l'autre, sans
   condition : c'est le produit cartésien.
 
@@ -111,6 +114,9 @@ avec 6 places, et les trois réservations portent toutes sur la salle d'identifi
 donc sur A101. Deux salles n'ont jamais été réservées, et ce jeu minuscule suffit à
 voir la différence entre les types.
 
+Les tableaux de ce chapitre n'affichent que l'heure de `debut` et de `fin`, pour la
+lisibilité : ces colonnes sont des `DATETIME`, elles portent une date et une heure.
+
 ```sql
 SELECT *
 FROM salle AS s
@@ -152,9 +158,12 @@ RIGHT JOIN reservation AS r ON r.salle_id = s.id;
 
 Cinq lignes redeviennent trois : le `RIGHT` garde toutes les réservations et laisse
 tomber les salles sans réservation. Il ne fabrique ici aucune ligne, et ce n'est pas un
-hasard : la clé étrangère `salle_id` est obligatoire, donc une réservation sans salle
-ne peut pas exister. Un `RIGHT`, dans ce schéma, ne peut rien apporter de plus qu'un
-`INNER`.
+hasard : `salle_id` est obligatoire des deux côtés.
+
+Dans le modèle SQLModel, `salle_id: int` n'accepte pas `None`. En SQL, la colonne est
+`salle_id INT NOT NULL` depuis le `CREATE TABLE` du chapitre 02. Une réservation sans
+salle est donc refusée dans les deux cas, et un `RIGHT` ne peut rien apporter de plus
+qu'un `INNER` ici.
 
 D'où la règle d'écriture : `salle LEFT JOIN reservation` et `reservation RIGHT JOIN
 salle` sont deux façons de dire la même chose. On garde la table en premier et on
@@ -195,7 +204,7 @@ ajoute le filtre au `WHERE`.
 SELECT s.nom, r.id, r.debut
 FROM salle AS s
 LEFT JOIN reservation AS r ON r.salle_id = s.id
-WHERE r.debut < '11:00';
+WHERE r.debut < '2026-12-15 11:00:00';
 ```
 
 Ce que rend cette requête n'est pas ce qu'on croit. Le `WHERE` s'applique après la
@@ -212,7 +221,7 @@ survit.
 SELECT s.nom, r.id, r.debut
 FROM salle AS s
 LEFT JOIN reservation AS r
-  ON r.salle_id = s.id AND r.debut < '11:00';
+  ON r.salle_id = s.id AND r.debut < '2026-12-15 11:00:00';
 ```
 
 A101 apparaît alors avec sa seule réservation du matin, et B204 comme A102 restent

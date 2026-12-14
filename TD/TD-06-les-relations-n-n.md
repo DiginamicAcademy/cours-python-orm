@@ -2,7 +2,7 @@
 
 # TD-06 - Créer et interroger une relation N..N
 
-> **Nature :** atelier, en autonomie · **Code :** SQL puis Python · **Livrable :** un dossier `td07/` et deux fichiers
+> **Nature :** atelier, en autonomie · **Code :** SQL puis Python · **Livrable :** un dossier `td06/` et deux fichiers
 
 ## Objectifs
 
@@ -33,7 +33,7 @@ Le TD précédent ajoutait des lignes. Celui-ci ajoute une relation. Un album pe
 
 La discothèque devient crédible : on ne sait plus qui a fait quoi. `album` ne porte que son titre et son année, `piste` sa durée. L'artiste manque, et il ne rentre ni dans l'une ni dans l'autre.
 
-**Ce que vous rendez**, dans un dossier `td07/` :
+**Ce que vous rendez**, dans un dossier `td06/` :
 
 - `relations.sql`, avec les exercices 1 à 3 ;
 - `relations.py`, avec l'exercice 4 ;

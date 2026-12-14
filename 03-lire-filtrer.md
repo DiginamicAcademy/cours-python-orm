@@ -133,9 +133,10 @@ SELECT nom FROM salle WHERE etage IS NULL;   -- rend les salles sans étage
 
 `NULL` n'est pas une valeur, c'est l'absence de valeur : `NULL = NULL` ne vaut ni
 vrai ni faux, et la comparaison rend `NULL`, que le filtre traite comme non
-satisfait. Le test d'absence s'écrit `IS NULL`, son contraire `IS NOT NULL`. Le
-même piège attend `<>` : `etage <> 1` écarte en silence la ligne dont l'étage est
-inconnu.
+satisfait.
+
+Le test d'absence s'écrit `IS NULL`, son contraire `IS NOT NULL`. Le même piège
+attend `<>` : `etage <> 1` écarte en silence la ligne dont l'étage est inconnu.
 
 ### E. Filtrer sur plusieurs valeurs
 
@@ -189,10 +190,9 @@ saute ou répète des lignes.
 `ORDER BY` ne rend donc pas les dix premières lignes, il en rend dix, sans dire
 lesquelles. Une pagination stable se trie sur une colonne unique, l'identifiant.
 
-L'écriture des deux clauses n'est pas la même partout : MariaDB écrit
-`LIMIT n OFFSET m`, et SQLite accepte en plus `LIMIT m, n`, où l'ordre des deux
-nombres s'inverse. Recopier l'une dans l'autre base ne lève aucune erreur : la
-requête rend simplement d'autres lignes.
+MariaDB accepte les deux écritures, `LIMIT m, n` et `LIMIT n OFFSET m`, avec la
+même sémantique : dans `LIMIT m, n`, le premier nombre est le décalage, le second
+le nombre de lignes rendues.
 
 <a id="03-le-td-03"></a>
 

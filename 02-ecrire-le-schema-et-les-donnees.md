@@ -69,7 +69,7 @@ pas la salle, elle en garde l'identifiant.
 ```sql
 CREATE TABLE reservation (
   id       INT PRIMARY KEY,
-  salle_id INT,
+  salle_id INT NOT NULL,
   debut    DATETIME,
   fin      DATETIME,
   CONSTRAINT fk_reservation_salle
@@ -77,7 +77,7 @@ CREATE TABLE reservation (
 );
 ```
 
-- La clé se place du côté « plusieurs » : une salle accueille plusieurs
+- La clé se place du côté "plusieurs" : une salle accueille plusieurs
   réservations, chaque réservation désigne une salle.
 - `salle_id` ne contient pas la salle, seulement de quoi la retrouver.
 - La base refuse une réservation dont la salle n'existe pas.
@@ -165,7 +165,26 @@ INSERT INTO salle (nom, id, places, etage) VALUES ('A102', 3, 6, 1);
 - Une colonne omise prend sa valeur par défaut, ou `NULL` si elle l'accepte.
   `places` n'a pas de défaut, d'où le `NULL` de la ligne 2.
 
-### B. L'identifiant automatique
+### B. Les six lignes du jeu de données du cours
+
+Ces trois salles, puis les trois réservations qui suivent, forment le jeu de
+données du cours : tous les chapitres suivants s'appuient sur ces six lignes.
+
+```sql
+INSERT INTO reservation (id, salle_id, debut, fin) VALUES
+  (1, 1, '2026-12-15 09:00:00', '2026-12-15 10:00:00'),
+  (2, 1, '2026-12-15 11:00:00', '2026-12-15 12:00:00'),
+  (3, 1, '2026-12-15 14:00:00', '2026-12-15 15:00:00');
+```
+
+- Les trois réservations portent sur la salle d'identifiant 1, A101. Les deux
+  autres salles restent sans réservation, ce dont le chapitre 04 a besoin.
+- `debut` et `fin` sont des `DATETIME` : la valeur porte une date et une heure,
+  et s'écrit entre guillemets, `'2026-12-15 09:00:00'`.
+- Les trois tombent le même jour, le 15 décembre 2026 : de 09:00 à 10:00, de
+  11:00 à 12:00 et de 14:00 à 15:00.
+
+### C. L'identifiant automatique
 
 Attribuer l'identifiant soi-même se tente en SQL :
 
@@ -195,15 +214,17 @@ INSERT INTO salle (nom, etage, places) VALUES ('D406', 4, 6);
 - La clé primaire est indexée : la base retrouve une ligne par son identifiant
   sans parcourir la table (chapitre 09).
 
-### C. Ce que la base refuse
+### D. Ce que la base refuse
 
 Une contrainte ne se voit pas à la déclaration. Elle se voit à l'écriture, dans
 le message qui revient.
 
+![Les deux tables du cours et le lien que la clé étrangère protège : salle accueille plusieurs reservation](assets/deck/schema-erreurs.svg)
+
 | Ce qu'on essaie | Contrainte | Ce qui revient |
 | --- | --- | --- |
 | `INSERT INTO salle (id, nom) VALUES (5, 'A101')` | UNIQUE | `Duplicate entry 'A101' for key 'nom'` |
-| `INSERT INTO salle (id, nom, places) VALUES (6, 'D1', -3)` | CHECK | `Check constraint 'places_positives' is violated` |
+| `INSERT INTO salle (id, nom, places) VALUES (6, 'D1', -3)` | CHECK | `` ERROR 4025 (23000): CONSTRAINT `places_positives` failed for `reservations`.`salle` `` |
 | `INSERT INTO reservation (id, salle_id) VALUES (1, 99)` | FOREIGN KEY | la salle 99 n'existe pas |
 | `INSERT INTO salle (id, nom) VALUES (1, 'D1')` | PRIMARY KEY | `Duplicate entry '1' for key 'PRIMARY'` |
 
@@ -261,12 +282,6 @@ ALTER TABLE salle DROP COLUMN batiment;
 - Ce qui la lisait casse : le code, une vue, un export, ou le document que sert
   votre API.
 
-![Une table se traverse ou se visite : l'interface décide, pas le schéma](assets/deck/ch01-table-ressource.svg)
-
-Retirer une colonne d'une table exposée retire un champ du document rendu, donc
-une promesse. Sur une table que personne ne visite, la même instruction ne casse
-rien de visible.
-
 ### D. Ce qui ne se rattrape pas
 
 Trois gestes de cette section ne se défont pas d'un `ALTER` inverse : une colonne
@@ -284,10 +299,12 @@ Si une salle est à l'étage 6, cette ligne est refusée, et il faut corriger la
 donnée d'abord, donc savoir laquelle et par quelle valeur la remplacer.
 
 Reste le piège qui ne dit rien : `create_all` de SQLModel ne migre pas. Ajouter
-une colonne au modèle, relancer le script, et la table garde ses anciennes
-colonnes sans la moindre erreur ; la première lecture échoue alors sur
-`OperationalError: no such column: livre.annee`. Le silence est le problème, pas
-le message.
+un attribut au modèle `Salle`, relancer le script, et la table garde ses
+anciennes colonnes sans la moindre erreur.
+
+La première lecture échoue alors sur
+`ERROR 1054 (42S22): Unknown column 'salle.batiment' in 'field list'`, sur la
+table `salle` du cours. Le silence est le problème, pas le message.
 
 Le réflexe, avant un `ALTER` sérieux : une sauvegarde, une copie de la table, et
 un essai sur une base de test. La production n'est pas l'endroit où l'on découvre
@@ -388,16 +405,17 @@ with Session(engine) as session:
 - `create_all` complète ce qui manque et rien de plus. Sur des tables déjà
   créées en SQL, il ne fait rien.
 
-Un écart à regarder de près, celui que le TD fait chercher : `etage: int` rend
-la colonne obligatoire, alors que le `CREATE TABLE` de la section I la laissait
-ouverte. Deux schémas différents, produits par deux chemins qui se ressemblent.
+Un écart à regarder de près, celui que le TD fait chercher : `etage: int` et
+`places: int` rendent leurs colonnes obligatoires, alors que le `CREATE TABLE` de
+la section I les laissait ouvertes. Deux schémas différents, produits par deux
+chemins qui se ressemblent.
 
 <a id="02-ce-qu-il-faut-retenir"></a>
 
 ## Ce qu'il faut retenir
 
 - Un `CREATE TABLE` décide pour la vie de la table : types, clés, contraintes.
-- La clé étrangère va du côté « plusieurs », et elle se nomme.
+- La clé étrangère va du côté "plusieurs", et elle se nomme.
 - Une contrainte se vérifie à l'écriture : le message qui revient dit laquelle a
   parlé.
 - `AUTO_INCREMENT` remplace un calcul de maximum qui échoue dès que deux
