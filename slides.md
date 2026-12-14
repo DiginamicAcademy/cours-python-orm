@@ -96,14 +96,16 @@ docker compose up -d
 
 ---
 
+<!-- _class: serre -->
+
 ## Le programme
 
-| # | Chapitre |
-| --- | --- |
-| 01 | La base et ses réglages |
-| 02 | Écrire : le schéma et les données |
-| 03 | Lire : requêtes et agrégats |
-| 04 | Écrire, protéger, livrer |
+| # | Chapitre | # | Chapitre |
+| --- | --- | --- | --- |
+| 01 | La base et ses réglages | 05 | Lire : compter, agréger et grouper |
+| 02 | Écrire : le schéma et les données | 06 | Update and delete |
+| 03 | Lire : filtrer | 07 | Transactions |
+| 04 | Lire : joindre | 08 | Ce que la base fait pour aller vite |
 
 ---
 
@@ -379,54 +381,11 @@ INSERT INTO salle (nom, etage, places) VALUES ('D406', 4, 6);
 ```
 
 - La liste des colonnes devient obligatoire : `id` n'est jamais cité, la base l'attribue, et toutes les autres colonnes doivent donc être nommées.
+- La clé primaire est indexée : la base retrouve une ligne par son `id` sans parcourir la table (→ 08).
 
 ---
 
-## II. Insérer, l'index
-
-![h:250](assets/deck/index.svg)
-
-- La clé primaire est indexée d'office ; un index peut aussi se poser sur une autre colonne, ici `nom`.
-- Chercher par `nom` parcourt cette liste courte, pas les lignes de la table.
-- La recherche est dichotomique : à chaque comparaison, la moitié des entrées restantes s'écarte.
-- Un `INT` se compare en un coup et pèse 4 octets ; un `VARCHAR(80)`, jusqu'à 80.
-- Chaque index coûte à l'écriture : il se met à jour à chaque `INSERT`, `UPDATE`, `DELETE`.
-
----
-
-## II. Insérer, la recherche dichotomique
-
-![w:820](assets/deck/dichotomie.svg)
-
-- Chaque comparaison écarte la moitié des valeurs restantes.
-- Huit valeurs : 3 comparaisons au pire. Un million : 20.
-- Un balayage des mêmes lignes en demande un million.
-- Sur une liste non triée, la dichotomie ne peut pas conclure.
-
----
-
-## II. La complexité, ce que coûte une requête
-
-La complexité dit comment le travail grandit avec les données, pas en combien de secondes. On l'écrit `O(...)` : l'ordre de grandeur, le facteur constant mis de côté.
-
-| Coût | Ce que fait la base | Pour un million de lignes |
-| --- | --- | --- |
-| `O(1)` | une entrée trouvée d'un coup | 1 opération |
-| `O(log n)` | dichotomie sur une liste triée | 20 comparaisons |
-| `O(n)` | toute la table lue | 1 000 000 de lignes |
-| `O(n²)` | chaque ligne contre chaque ligne | 1 000 milliards de paires |
-
----
-
-## II. Les index ne sont pas gratuits
-
-![w:900](assets/deck/index-cout.svg)
-
-- Un index garde une copie triée de la colonne, avec le pointeur vers chaque ligne : la donnée est écrite deux fois.
-- Chaque `INSERT`, `UPDATE`, `DELETE` met à jour tous les index de la table.
-- On indexe ce qu'on filtre, trie ou joint, jamais tout : `salle_id` et `debut` sur `reservation`, et pas `id`, déjà clé primaire.
-
----
+<!-- _class: serre -->
 
 ## II. Ce que la base refuse
 
@@ -686,21 +645,6 @@ SELECT nom FROM salle ORDER BY id LIMIT 10 OFFSET 20;
 ![w:1000](assets/deck/jointures.svg)
 
 - Dans les contraintes, `s` et `r` sont les alias de `salle` et `reservation`.
-
----
-
-<!-- _class: serre -->
-
-## I. Joindre, avec ou sans index
-
-![w:780](assets/deck/jointure-sans-index.svg)
-
-| Cas | Ce que fait la base | Pour 10 000 réservations et 1 000 salles |
-| --- | --- | --- |
-| sans index sur `salle_id` | chaque réservation relit les 1 000 salles | 10 000 000 de comparaisons |
-| avec index sur `salle_id` | chaque réservation descend l'index, une dizaine de pas | 100 000 comparaisons |
-
-- Le résultat est identique au ligne près : c'est le travail fourni qui change d'ordre de grandeur, d'un facteur cent ici.
 
 ---
 
@@ -1042,6 +986,77 @@ COMMIT;   -- ou ROLLBACK;
 | Durabilité | un commit perdu au redémarrage |
 
 > Une transaction qui n'a pas `COMMIT` n'a rien écrit. Une qui a commité a écrit, même si le serveur tombe juste après.
+
+---
+
+<!-- _class: intercalaire -->
+<!-- header: "08 - Ce que la base fait pour aller vite" -->
+<!-- _header: "" -->
+
+# 08 - Ce que la base fait pour aller vite
+
+## Pourquoi une jointure peut prendre une seconde ou une heure
+
+---
+
+## I. L'index
+
+![h:250](assets/deck/index.svg)
+
+- La clé primaire est indexée d'office ; un index peut aussi se poser sur une autre colonne, ici `nom`.
+- Chercher par `nom` parcourt cette liste courte, pas les lignes de la table.
+- La recherche est dichotomique : à chaque comparaison, la moitié des entrées restantes s'écarte.
+- Un `INT` se compare en un coup et pèse 4 octets ; un `VARCHAR(80)`, jusqu'à 80.
+- Chaque index coûte à l'écriture : il se met à jour à chaque `INSERT`, `UPDATE`, `DELETE`.
+
+---
+
+## I. La recherche dichotomique
+
+![w:820](assets/deck/dichotomie.svg)
+
+- Chaque comparaison écarte la moitié des valeurs restantes.
+- Huit valeurs : 3 comparaisons au pire. Un million : 20.
+- Un balayage des mêmes lignes en demande un million.
+- Sur une liste non triée, la dichotomie ne peut pas conclure.
+
+---
+
+## II. La complexité, ce que coûte une requête
+
+La complexité dit comment le travail grandit avec les données, pas en combien de secondes. On l'écrit `O(...)` : l'ordre de grandeur, le facteur constant mis de côté.
+
+| Coût | Ce que fait la base | Pour un million de lignes |
+| --- | --- | --- |
+| `O(1)` | une entrée trouvée d'un coup | 1 opération |
+| `O(log n)` | dichotomie sur une liste triée | 20 comparaisons |
+| `O(n)` | toute la table lue | 1 000 000 de lignes |
+| `O(n²)` | chaque ligne contre chaque ligne | 1 000 milliards de paires |
+
+---
+
+## II. Les index ne sont pas gratuits
+
+![w:900](assets/deck/index-cout.svg)
+
+- Un index garde une copie triée de la colonne, avec le pointeur vers chaque ligne : la donnée est écrite deux fois.
+- Chaque `INSERT`, `UPDATE`, `DELETE` met à jour tous les index de la table.
+- On indexe ce qu'on filtre, trie ou joint, jamais tout : `salle_id` et `debut` sur `reservation`, et pas `id`, déjà clé primaire.
+
+---
+
+<!-- _class: serre -->
+
+## III. Joindre, avec ou sans index
+
+![w:780](assets/deck/jointure-sans-index.svg)
+
+| Cas | Ce que fait la base | Pour 10 000 réservations et 1 000 salles |
+| --- | --- | --- |
+| sans index sur `salle_id` | chaque réservation relit les 1 000 salles | 10 000 000 de comparaisons |
+| avec index sur `salle_id` | chaque réservation descend l'index, une dizaine de pas | 100 000 comparaisons |
+
+- Le résultat est identique au ligne près : c'est le travail fourni qui change d'ordre de grandeur, d'un facteur cent ici.
 
 ---
 
