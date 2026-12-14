@@ -1,4 +1,4 @@
-[← TD 03 - Lire, les premières requêtes](03-td-03-lire-les-premieres-requetes.md) · [Sommaire](Readme.md)
+[← Chapitre précédent](03-td-03-lire-les-premieres-requetes.md) · [Sommaire](Readme.md) · [Chapitre suivant →](A-Glossaire-et-ressources.md)
 
 # TD-04 - Les jointures
 
@@ -197,3 +197,7 @@ Cochez ce que vous avez réellement fait, sans complaisance. Une case non coché
 - [ ] J'ai trouvé l'album sans piste avec `IS NULL`, et non avec `= NULL`.
 - [ ] Mon compteur rend zéro pour Giant Steps, et je sais pourquoi `COUNT(*)` aurait rendu un.
 - [ ] Je sais expliquer pourquoi la durée totale de Giant Steps vaut `NULL` et non zéro.
+
+---
+
+[← Chapitre précédent](03-td-03-lire-les-premieres-requetes.md) · [Sommaire](Readme.md) · [Chapitre suivant →](A-Glossaire-et-ressources.md)

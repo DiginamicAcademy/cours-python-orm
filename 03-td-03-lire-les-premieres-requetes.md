@@ -1,4 +1,4 @@
-[← Chapitre précédent](03-persister-et-interroger.md) · [Sommaire](Readme.md) · [Chapitre suivant →](A-Glossaire-et-ressources.md)
+[← Chapitre précédent](03-persister-et-interroger.md) · [Sommaire](Readme.md) · [Chapitre suivant →](04-td-04-les-jointures.md)
 
 # TD-03 - Lire, les premières requêtes
 
@@ -244,4 +244,4 @@ Cochez ce que vous avez réellement fait, sans complaisance. Une case non coché
 
 ---
 
-[← Chapitre précédent](03-persister-et-interroger.md) · [Sommaire](Readme.md) · [Chapitre suivant →](A-Glossaire-et-ressources.md)
+[← Chapitre précédent](03-persister-et-interroger.md) · [Sommaire](Readme.md) · [Chapitre suivant →](04-td-04-les-jointures.md)
