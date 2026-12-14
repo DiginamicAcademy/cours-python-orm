@@ -120,7 +120,7 @@ docker compose up -d
 
 ## II. Le charset
 
-- `ascii` : 128 caractères, l'alphabet latin non accentué et la ponctuation. `é` n'y existe pas.
+- `ascii` : 128 caractères, sans accents. `é` n'y existe pas.
 - `latin1` : 256 caractères, l'Europe de l'Ouest, un octet par caractère.
 - `utf8mb4` : tout l'Unicode, de un à quatre octets par caractère.
 
@@ -252,14 +252,14 @@ CREATE TABLE reservation (
 
 - `salle_id` ne contient pas la salle, seulement de quoi la retrouver : son identifiant.
 - La base refuse une réservation dont la salle n'existe pas.
-- La clé se place du côté « plusieurs » : une salle a plusieurs réservations, une réservation n'a qu'une salle.
-- Le nom de la contrainte dit les deux tables, et c'est lui qu'on lit dans un message d'erreur.
+- Elle se place du côté « plusieurs » : une salle, plusieurs réservations.
+- Son nom dit les deux tables : `fk_reservation_salle`.
 
 ---
 
 ## I. Créer une table, les contraintes
 
-- Une contrainte se **nomme**, sinon la base en invente un nom que personne ne saura lire dans un message d'erreur.
+- Une contrainte se nomme, sinon la base en invente un illisible.
 - Elle se vérifie **à chaque écriture**, pas au moment de la déclaration.
 - `UNIQUE` crée un index : il accélère la recherche de ce nom.
 - Une contrainte se retire : `ALTER TABLE salle DROP INDEX nom;`
@@ -402,7 +402,7 @@ ORDER BY etage;
 
 - `GROUP BY` fabrique une ligne par groupe.
 - `HAVING` filtre les groupes, `WHERE` filtre les lignes, et l'ordre compte.
-- Une colonne du `SELECT` qui n'est ni groupée ni agrégée : la base choisit une valeur, ou refuse.
+- Hors agrégat, une colonne doit être groupée : sinon la base choisit, ou refuse.
 
 ---
 
@@ -545,7 +545,7 @@ curseur.execute(f"SELECT * FROM utilisateur WHERE email = '{email}'")
 curseur.execute("SELECT * FROM utilisateur WHERE email = %s", (email,))
 ```
 
-- La requête part au serveur avant les valeurs : la valeur ne peut pas changer la grammaire.
+- La requête part avant les valeurs : une valeur ne peut pas changer la grammaire.
 - Un paramètre lié, jamais un formatage, jamais une concaténation.
 - Le moindre privilège complète : le compte applicatif n'a que les droits nécessaires.
 
