@@ -247,7 +247,6 @@ CREATE TABLE reservation (
   fin      DATETIME NOT NULL,
   CONSTRAINT fk_reservation_salle
     FOREIGN KEY (salle_id) REFERENCES salle(id)
-    ON DELETE RESTRICT ON UPDATE CASCADE
 );
 ```
 
