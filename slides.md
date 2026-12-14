@@ -595,20 +595,6 @@ SELECT nom FROM salle WHERE nom LIKE 'A%';
 
 ---
 
-## I. Le piège de NULL
-
-```sql
-SELECT nom FROM salle WHERE etage = NULL;    -- jamais de ligne
-SELECT nom FROM salle WHERE etage IS NULL;   -- les salles sans étage
-SELECT nom FROM salle WHERE etage <> 1;      -- exclut aussi les NULL
-```
-
-- `NULL` n'est pas une valeur, c'est une absence : `= NULL` n'est jamais vrai.
-- Toute comparaison avec `NULL` vaut « inconnu », donc la ligne est écartée.
-- `NOT IN (1, NULL)` ne renvoie **rien** : un seul `NULL` dans la liste suffit.
-
----
-
 ## I. Trier et paginer
 
 ```sql
@@ -682,6 +668,20 @@ WHERE r.id IS NULL;
 - `LEFT JOIN` garde toutes les lignes de gauche, et remplit de `NULL` à droite.
 - Le test `IS NULL` sur la table de droite devient l'anti-jointure.
 - `INNER JOIN` aurait supprimé les salles sans réservation : le résultat est différent.
+
+---
+
+## I. Le piège de NULL
+
+```sql
+SELECT nom FROM salle WHERE etage = NULL;    -- jamais de ligne
+SELECT nom FROM salle WHERE etage IS NULL;   -- les salles sans étage
+SELECT nom FROM salle WHERE etage <> 1;      -- exclut aussi les NULL
+```
+
+- `NULL` n'est pas une valeur, c'est une absence : `= NULL` n'est jamais vrai.
+- Toute comparaison avec `NULL` vaut « inconnu », donc la ligne est écartée.
+- `NOT IN (1, NULL)` ne renvoie **rien** : un seul `NULL` dans la liste suffit.
 
 ---
 
