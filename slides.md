@@ -139,6 +139,10 @@ docker compose up -d
 | `utf8mb4_general_ci` | cassis, céleri, cerise, citron |
 | `utf8mb4_bin` | cassis, cerise, citron, céleri |
 
+- La collation ne trie pas seulement : elle décide aussi ce qu'une recherche trouve.
+- En `_general_ci`, chercher `elodie` trouve `Élodie`.
+- En `_bin`, la même recherche ne rend rien : sans l'accent, la chaîne n'est pas la même.
+
 ---
 
 ## II. La démonstration

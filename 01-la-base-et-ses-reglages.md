@@ -196,6 +196,8 @@ La requête est identique, la donnée aussi. Le résultat change.
 
 - Une recherche insensible à la casse en `_ci` trouve `Élodie` en tapant
   `elodie`, ce qui est le comportement attendu d'un moteur de recherche.
+- En `_bin`, la même recherche ne rend rien : `elodie` et `Élodie` n'ont pas les
+  mêmes octets, et la base ne devine pas l'intention.
 - Un classement `_bin` place tous les majuscules avant toutes les minuscules, ce
   qui surprend dans une liste alphabétique.
 - Un tri sur une collation `_general` classe parfois les accents après le `z`.
