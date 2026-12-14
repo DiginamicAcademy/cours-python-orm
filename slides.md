@@ -562,10 +562,14 @@ SELECT nom, places FROM salle WHERE places BETWEEN 10 AND 20;
 
 ```sql
 SELECT nom FROM salle WHERE etage = 1 OR etage = 2;
-SELECT nom FROM salle WHERE etage IN (1, 2);
 ```
 
 - `OR` garde la ligne dès qu'une des deux conditions est vraie.
+
+```sql
+SELECT nom FROM salle WHERE etage IN (1, 2);
+```
+
 - `IN (1, 2)` dit la même chose, en une seule comparaison.
 
 ---
