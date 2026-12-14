@@ -504,7 +504,6 @@ HAVING          -- les groupes gardés
 | `ORDER BY nom ASC` | trie du plus petit au plus grand, `DESC` fait l'inverse ; sans lui, aucun ordre n'est garanti |
 | `LIMIT m` | ne rend que les `m` premières lignes |
 | `OFFSET n` | saute les `n` premières lignes |
-| `LIMIT m OFFSET n` | les deux ensemble, la pagination courante |
 
 ---
 
