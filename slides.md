@@ -212,6 +212,27 @@ CREATE TABLE salle (
 
 ---
 
+<!-- _class: exercise -->
+
+## TD 01 - Connexion à la base
+
+```bash
+docker compose exec db mariadb -u app_reservations -p reservations
+```
+
+```sql
+SELECT USER(), DATABASE();
+SHOW DATABASES;
+SHOW TABLES;
+STATUS;
+```
+
+- Situer : quel serveur, quel compte, quelle base, quels droits.
+- La chaîne de connexion vit dans `.env`, que le dépôt ignore.
+- `python-dotenv` la charge, `create_engine` la reçoit, `SELECT 1` le prouve.
+
+---
+
 <!-- _class: intercalaire -->
 <!-- header: "02 - Écrire : le schéma et les données" -->
 <!-- _header: "" -->
