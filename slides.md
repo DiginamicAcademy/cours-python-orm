@@ -978,7 +978,54 @@ DELETE FROM salle WHERE id = 12;   -- refusé si des réservations existent
 
 ---
 
-## II. La transaction
+## II. Ce que le code protège
+
+```python
+email = "' OR '1'='1"
+curseur.execute(f"SELECT * FROM utilisateur WHERE email = '{email}'")
+#  la table entière sort
+```
+
+- La valeur saisie devient du code : elle ferme la chaîne et en ouvre une autre.
+- Ce n'est pas une question de nettoyage de chaîne, c'est une question de grammaire.
+- La même faille existe dans un `INSERT`, un `UPDATE`, un `DELETE`.
+
+---
+
+## II. La parade
+
+```python
+curseur.execute("SELECT * FROM utilisateur WHERE email = %s", (email,))
+```
+
+- La requête part avant les valeurs : une valeur ne peut pas changer la grammaire.
+- Un paramètre lié, jamais un formatage, jamais une concaténation.
+- Le moindre privilège complète : le compte applicatif n'a que les droits nécessaires.
+
+---
+
+## III. Le TP-00
+
+Le socle persistant du domaine, écrit à la main, sans framework ni test automatisé.
+
+- Le schéma complet, salles et réservations, avec ses contraintes.
+- L'amorçage des données.
+- Un script qui exécute les sept gestes du cours sur cette base.
+- `verifie.py` au vert.
+
+---
+
+<!-- _class: intercalaire -->
+<!-- header: "07 - Transactions" -->
+<!-- _header: "" -->
+
+# 07 - Transactions
+
+## Une seule unité, ou rien
+
+---
+
+## I. La transaction
 
 ```sql
 START TRANSACTION;
@@ -993,7 +1040,7 @@ COMMIT;   -- ou ROLLBACK;
 
 ---
 
-## II. ACID
+## I. ACID
 
 | Garantie | Ce qu'elle empêche |
 | --- | --- |
@@ -1006,48 +1053,9 @@ COMMIT;   -- ou ROLLBACK;
 
 ---
 
-## III. Ce que le code protège
-
-```python
-email = "' OR '1'='1"
-curseur.execute(f"SELECT * FROM utilisateur WHERE email = '{email}'")
-#  la table entière sort
-```
-
-- La valeur saisie devient du code : elle ferme la chaîne et en ouvre une autre.
-- Ce n'est pas une question de nettoyage de chaîne, c'est une question de grammaire.
-- La même faille existe dans un `INSERT`, un `UPDATE`, un `DELETE`.
-
----
-
-## III. La parade
-
-```python
-curseur.execute("SELECT * FROM utilisateur WHERE email = %s", (email,))
-```
-
-- La requête part avant les valeurs : une valeur ne peut pas changer la grammaire.
-- Un paramètre lié, jamais un formatage, jamais une concaténation.
-- Le moindre privilège complète : le compte applicatif n'a que les droits nécessaires.
-
----
-
-## IV. Le TP-00
-
-Le socle persistant du domaine, écrit à la main, sans framework ni test automatisé.
-
-- Le schéma complet, salles et réservations, avec ses contraintes.
-- L'amorçage des données.
-- Un script qui exécute les sept gestes du cours sur cette base.
-- `verifie.py` au vert.
-
----
-
 ## Ce qu'on emporte
 
 - Une base se règle avant d'être écrite : charset, collation, utilisateur, types.
 - Un schéma se décide en cardinalités.
 - Le SQL écrit, lit, joint, et il explique tout le reste.
 - Une contrainte qui n'a pas de nom ne protège personne.
-
----
