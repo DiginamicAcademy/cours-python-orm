@@ -1147,6 +1147,25 @@ DELETE FROM equipement WHERE id = 1;   -- 1 ligne, et les 2 liaisons
 
 ---
 
+## Aparté - le One to One
+
+```sql
+CREATE TABLE facture (
+  id             INT PRIMARY KEY,
+  montant        DECIMAL(8,2) NOT NULL,
+  reservation_id INT NOT NULL UNIQUE,
+  CONSTRAINT fk_facture_reservation
+    FOREIGN KEY (reservation_id) REFERENCES reservation(id)
+);
+```
+
+- Une réservation a au plus une facture, une facture appartient à une seule réservation.
+- Même mécanique que le 1..N, plus une contrainte `UNIQUE` sur la clé étrangère : c'est elle qui limite à un.
+- Sans `UNIQUE`, la clé étrangère autoriserait plusieurs factures pour la même réservation.
+- La clé étrangère peut elle-même devenir la clé primaire, et la colonne `id` disparaît.
+
+---
+
 <!-- _class: intercalaire -->
 <!-- header: "08 - Transactions" -->
 <!-- _header: "" -->
