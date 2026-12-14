@@ -617,17 +617,9 @@ SELECT nom FROM salle ORDER BY id LIMIT 10 OFFSET 20;
 
 ---
 
-## I. Les quatre jointures
+## I. Les types de jointure
 
-![h:205](assets/deck/jointures.svg)
-
-- `INNER JOIN` garde les lignes qui correspondent des deux côtés.
-- `LEFT JOIN` garde tout ce qui est à gauche, et complète à `NULL`.
-- `RIGHT JOIN` fait l'inverse : tout ce qui est à droite.
-- `FULL OUTER JOIN` garde les deux ensembles, et MariaDB ne l'accepte pas.
-- On l'obtient en réunissant un `LEFT JOIN` et un `RIGHT JOIN` avec `UNION`.
-- `CROSS JOIN` combine chaque ligne avec chaque ligne, sans condition.
-- `ANTI` n'est pas un mot-clé : c'est un `LEFT JOIN` dont on garde les `NULL`.
+![w:1050](assets/deck/jointures.svg)
 
 ---
 

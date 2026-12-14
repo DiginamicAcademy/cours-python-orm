@@ -1,45 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 210" role="img" aria-label="Les types de jointure, en deux ensembles">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 190" role="img" aria-label="Les types de jointure, en deux ensembles">
   <defs>
-    <clipPath id="lentille-inner"><circle cx="67" cy="95" r="40"/></clipPath>
-    <mask id="masque-anti">
-      <rect x="0" y="0" width="1000" height="210" fill="white"/>
-      <circle cx="763" cy="95" r="40" fill="black"/>
+    <clipPath id="lentille-inner"><circle cx="56" cy="90" r="34"/></clipPath>
+    <mask id="masque-anti-left">
+      <rect x="0" y="0" width="1000" height="190" fill="white"/>
+      <circle cx="658" cy="90" r="34" fill="black"/>
+    </mask>
+    <mask id="masque-anti-right">
+      <rect x="0" y="0" width="1000" height="190" fill="white"/>
+      <circle cx="771" cy="90" r="34" fill="black"/>
     </mask>
   </defs>
 
   <!-- INNER : l'intersection -->
-  <circle cx="67" cy="95" r="40" fill="#f2f2f7" stroke="#7c5ce6" stroke-width="3"/>
-  <circle cx="103" cy="95" r="40" fill="#f2f2f7" stroke="#7c5ce6" stroke-width="3"/>
-  <circle cx="103" cy="95" r="40" fill="#4a90d9" clip-path="url(#lentille-inner)"/>
-  <circle cx="103" cy="95" r="40" fill="none" stroke="#7c5ce6" stroke-width="3"/>
-  <text x="85" y="185" text-anchor="middle" font-family="sans-serif" font-size="19" fill="#f2f2f7">INNER</text>
+  <circle cx="56" cy="90" r="34" fill="#f2f2f7" stroke="#7c5ce6" stroke-width="3"/>
+  <circle cx="86" cy="90" r="34" fill="#f2f2f7" stroke="#7c5ce6" stroke-width="3"/>
+  <circle cx="86" cy="90" r="34" fill="#4a90d9" clip-path="url(#lentille-inner)"/>
+  <circle cx="86" cy="90" r="34" fill="none" stroke="#7c5ce6" stroke-width="3"/>
+  <text x="71" y="172" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#f2f2f7">INNER</text>
 
   <!-- LEFT : tout ce qui est a gauche -->
-  <circle cx="268" cy="95" r="40" fill="#f2f2f7" stroke="#7c5ce6" stroke-width="3"/>
-  <circle cx="232" cy="95" r="40" fill="#4a90d9" stroke="#7c5ce6" stroke-width="3"/>
-  <circle cx="268" cy="95" r="40" fill="none" stroke="#7c5ce6" stroke-width="3"/>
-  <text x="250" y="185" text-anchor="middle" font-family="sans-serif" font-size="19" fill="#f2f2f7">LEFT</text>
+  <circle cx="229" cy="90" r="34" fill="#f2f2f7" stroke="#7c5ce6" stroke-width="3"/>
+  <circle cx="199" cy="90" r="34" fill="#4a90d9" stroke="#7c5ce6" stroke-width="3"/>
+  <circle cx="229" cy="90" r="34" fill="none" stroke="#7c5ce6" stroke-width="3"/>
+  <text x="214" y="172" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#f2f2f7">LEFT</text>
 
   <!-- RIGHT : tout ce qui est a droite -->
-  <circle cx="397" cy="95" r="40" fill="#f2f2f7" stroke="#7c5ce6" stroke-width="3"/>
-  <circle cx="433" cy="95" r="40" fill="#4a90d9" stroke="#7c5ce6" stroke-width="3"/>
-  <circle cx="397" cy="95" r="40" fill="none" stroke="#7c5ce6" stroke-width="3"/>
-  <text x="415" y="185" text-anchor="middle" font-family="sans-serif" font-size="19" fill="#f2f2f7">RIGHT</text>
+  <circle cx="342" cy="90" r="34" fill="#f2f2f7" stroke="#7c5ce6" stroke-width="3"/>
+  <circle cx="372" cy="90" r="34" fill="#4a90d9" stroke="#7c5ce6" stroke-width="3"/>
+  <circle cx="342" cy="90" r="34" fill="none" stroke="#7c5ce6" stroke-width="3"/>
+  <text x="357" y="172" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#f2f2f7">RIGHT</text>
 
-  <!-- FULL : les deux ensembles -->
-  <circle cx="562" cy="95" r="40" fill="#4a90d9" stroke="#7c5ce6" stroke-width="3"/>
-  <circle cx="598" cy="95" r="40" fill="#4a90d9" stroke="#7c5ce6" stroke-width="3"/>
-  <text x="580" y="185" text-anchor="middle" font-family="sans-serif" font-size="19" fill="#f2f2f7">FULL OUTER</text>
+  <!-- FULL : les deux ensembles, sans trait interieur -->
+  <circle cx="485" cy="90" r="34" fill="#4a90d9"/>
+  <circle cx="515" cy="90" r="34" fill="#4a90d9"/>
+  <text x="500" y="172" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#f2f2f7">FULL OUTER</text>
 
-  <!-- ANTI : la gauche sans les correspondances -->
-  <circle cx="763" cy="95" r="40" fill="#f2f2f7" stroke="#7c5ce6" stroke-width="3"/>
-  <circle cx="727" cy="95" r="40" fill="#4a90d9" stroke="#7c5ce6" stroke-width="3" mask="url(#masque-anti)"/>
-  <circle cx="727" cy="95" r="40" fill="none" stroke="#7c5ce6" stroke-width="3"/>
-  <circle cx="763" cy="95" r="40" fill="none" stroke="#7c5ce6" stroke-width="3"/>
-  <text x="745" y="185" text-anchor="middle" font-family="sans-serif" font-size="19" fill="#f2f2f7">ANTI</text>
+  <!-- ANTI LEFT : la gauche sans les correspondances -->
+  <circle cx="658" cy="90" r="34" fill="#f2f2f7" stroke="#7c5ce6" stroke-width="3"/>
+  <circle cx="628" cy="90" r="34" fill="#4a90d9" stroke="#7c5ce6" stroke-width="3" mask="url(#masque-anti-left)"/>
+  <circle cx="628" cy="90" r="34" fill="none" stroke="#7c5ce6" stroke-width="3"/>
+  <circle cx="658" cy="90" r="34" fill="none" stroke="#7c5ce6" stroke-width="3"/>
+  <text x="643" y="172" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#f2f2f7">ANTI LEFT</text>
+
+  <!-- ANTI RIGHT : la droite sans les correspondances -->
+  <circle cx="771" cy="90" r="34" fill="#f2f2f7" stroke="#7c5ce6" stroke-width="3"/>
+  <circle cx="801" cy="90" r="34" fill="#4a90d9" stroke="#7c5ce6" stroke-width="3" mask="url(#masque-anti-right)"/>
+  <circle cx="771" cy="90" r="34" fill="none" stroke="#7c5ce6" stroke-width="3"/>
+  <circle cx="801" cy="90" r="34" fill="none" stroke="#7c5ce6" stroke-width="3"/>
+  <text x="786" y="172" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#f2f2f7">ANTI RIGHT</text>
 
   <!-- CROSS : chaque ligne avec chaque ligne -->
-  <circle cx="878" cy="95" r="38" fill="#4a90d9" stroke="#7c5ce6" stroke-width="3"/>
-  <circle cx="942" cy="95" r="38" fill="#4a90d9" stroke="#7c5ce6" stroke-width="3"/>
-  <text x="910" y="185" text-anchor="middle" font-family="sans-serif" font-size="19" fill="#f2f2f7">CROSS</text>
+  <circle cx="886" cy="90" r="30" fill="#4a90d9" stroke="#7c5ce6" stroke-width="3"/>
+  <circle cx="966" cy="90" r="30" fill="#4a90d9" stroke="#7c5ce6" stroke-width="3"/>
+  <text x="926" y="172" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#f2f2f7">CROSS</text>
 </svg>
