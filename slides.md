@@ -301,6 +301,7 @@ INSERT INTO salle_archive (nom, places)
 SELECT nom, places FROM salle WHERE etage = 3;
 ```
 
+- Pas de `VALUES` : `VALUES` et `SELECT` occupent la même place.
 - Utile pour archiver, dupliquer, ou amorcer une table de travail.
 - Ne jamais écrire `INSERT ... SELECT` sur la table qu'on lit.
 - Penser à `SELECT` d'abord : la requête de contrôle, c'est le même `WHERE`.
