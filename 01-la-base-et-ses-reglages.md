@@ -28,6 +28,9 @@ Ce chapitre traite ce travail de réglage, et le vocabulaire qui va avec.
 - [II. Charset et interclassement](#01-ii-charset-et-interclassement)
 - [III. L'utilisateur applicatif](#01-iii-l-utilisateur-applicatif)
 - [IV. Les types](#01-iv-les-types)
+- [Le TD 01](#01-le-td-01)
+- [Correction - Brancher Python sur la base](#01-correction-brancher-python-sur-la-base)
+- [Correction - Ce que SQLModel décide](#01-correction-ce-que-sqlmodel-decide)
 - [Ce qu'il faut retenir](#01-ce-qu-il-faut-retenir)
 
 <a id="01-i-ce-qu-est-une-base"></a>
@@ -287,10 +290,8 @@ Le type ne dit pas tout. Trois options changent l'usage d'une colonne.
 L'absence de `NOT NULL` suffit à rendre une colonne nullable : écrire `NULL` après
 le type est redondant, puisque c'est le comportement par défaut. `etage` accepte
 donc l'absence sans qu'on ait rien déclaré, et c'est ce qu'on veut ici : tout le
-monde ne sait pas à quel étage se trouve une salle.
-
-`etage` accepte `NULL` : tout le monde ne sait pas à quel étage se trouve une
-salle, et l'absence est ici une information légitime.
+monde ne sait pas à quel étage se trouve une salle, et l'absence est ici une
+information légitime.
 
 ### C. Ce que le type garantit
 
@@ -308,6 +309,60 @@ D'où une habitude : après avoir créé une table, écrire une ligne fausse et
 regarder ce que la base répond. Le message d'erreur dit exactement ce qui est
 protégé.
 
+<a id="01-le-td-01"></a>
+
+## Le TD 01
+
+Ce TD ne demande pas encore de SQL utile : vous montez l'environnement, vous
+entrez dans le serveur avec le compte applicatif, et vous situez la session
+avant d'écrire la moindre requête.
+
+Vous sortez ensuite la chaîne de connexion du code vers `.env`, vous construisez
+un moteur avec `create_engine`, et vous prouvez qu'il atteint réellement la base.
+
+[TD 01 - Connexion à la base](TD/TD-01-connexion-a-la-base.md)
+
+<a id="01-correction-brancher-python-sur-la-base"></a>
+
+## Correction - Brancher Python sur la base
+
+Les quatre valeurs vivent dans `.env`. Le code ne les recopie pas : il assemble
+l'adresse à partir de ce que l'environnement contient.
+
+```python
+from dotenv import load_dotenv
+import os
+from sqlmodel import create_engine
+
+load_dotenv()
+url = (
+    f"mysql+pymysql://{os.environ['DB_USER']}:{os.environ['DB_PASSWORD']}"
+    f"@{os.environ['DB_HOST']}:{os.environ['DB_PORT']}/{os.environ['DB_NAME']}"
+)
+engine = create_engine(url)
+```
+
+- L'adresse nomme son pilote : `mysql+pymysql`, le paquet qui parle au serveur.
+- Le code ne connaît ni l'hôte, ni le compte, ni le mot de passe : il les lit
+  dans l'environnement.
+- `.env` reste hors du dépôt, et `.env.example` publie les mêmes clés sans les
+  valeurs.
+
+<a id="01-correction-ce-que-sqlmodel-decide"></a>
+
+## Correction - Ce que SQLModel décide
+
+- `create_engine` ne se connecte pas : il ouvre au premier usage, puis garde la
+  connexion.
+- La preuve est donc une requête : `SELECT 1` rend `1`, un `print` ne prouve
+  rien.
+- `load_dotenv()` remplit l'environnement, et `os.environ` le relit.
+- SQLModel ne lit pas `.env` : la séparation est volontaire, un serveur reçoit
+  ses variables autrement.
+- Une variable absente rend `KeyError` ; un mot de passe faux rend
+  `1045 Access denied`.
+- L'adresse affichée masque le mot de passe : un journal recopié est une fuite.
+
 <a id="01-ce-qu-il-faut-retenir"></a>
 
 ## Ce qu'il faut retenir
@@ -319,8 +374,9 @@ protégé.
   la phrase métier.
 - Les trois premières formes normales répondent à une seule question : combien
   d'endroits faudra-t-il corriger quand la valeur changera ?
-- `utf8mb4` et une collation `_unicode_ci` sont le choix par défaut. Le reste se
-  paie en caractères perdus.
+- `utf8mb4` se choisit à la création de la base, avec une collation `_ci` : c'est
+  elle qui décide ce qu'une recherche trouve et dans quel ordre les noms sortent.
+  Le reste se paie en caractères perdus ou en tris surprenants.
 - L'application se connecte avec un compte à elle, limité à sa base et à quatre
   droits.
 - Un type garantit ce que le moteur en fait. Le vérifier une fois vaut mieux que
