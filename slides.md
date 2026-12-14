@@ -1169,6 +1169,34 @@ CREATE TABLE facture (
 
 ---
 
+<!-- _class: exercise -->
+
+## [TD 07 - Créer et interroger une relation N..N](07-td-07-les-relations-n-n.md)
+
+---
+
+<!-- _class: correction -->
+
+## Correction - Une liaison, écrite en SQLModel
+
+```python
+class AlbumArtiste(SQLModel, table=True):
+    album_id: int = Field(foreign_key="album.id", primary_key=True)
+    artiste_id: int = Field(foreign_key="artiste.id", primary_key=True)
+```
+
+```python
+select(Album, Artiste)
+    .join(AlbumArtiste, AlbumArtiste.album_id == Album.id)
+    .join(Artiste, Artiste.id == AlbumArtiste.artiste_id)
+```
+
+- Deux `primary_key=True` font la clé composée, comme le `PRIMARY KEY (a, b)` du SQL.
+- La liaison se joint deux fois : `select(Album, Artiste)` demande deux objets par ligne.
+- Un `.join` par saut, la condition du `ON` comprise dans le second argument.
+
+---
+
 <!-- _class: intercalaire -->
 <!-- header: "08 - Transactions" -->
 <!-- _header: "" -->
@@ -1305,7 +1333,7 @@ La complexité dit comment le travail grandit avec les données, pas en combien 
 
 <!-- header: "" -->
 
-## Le TP-00
+## Le TP-01
 
 Le socle persistant du domaine, écrit à la main, sans framework ni test automatisé.
 
