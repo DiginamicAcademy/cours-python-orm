@@ -1,0 +1,43 @@
+# Environnement de travail du cours.
+# MariaDB pour le serveur, phpMyAdmin pour regarder dedans.
+# Les mots de passe viennent de .env ; ce fichier-ci est versionné, .env ne l'est pas.
+
+services:
+  db:
+    image: mariadb:11.4.2
+    container_name: cours-sql-mariadb
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?definir dans .env}
+      MARIADB_DATABASE: ${DB_NAME:-reservations}
+      MARIADB_USER: ${DB_USER:-app_reservations}
+      MARIADB_PASSWORD: ${DB_PASSWORD:?definir dans .env}
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "127.0.0.1:${DB_PORT:-3306}:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  phpmyadmin:
+    image: phpmyadmin:5.2.1
+    container_name: cours-sql-phpmyadmin
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+      UPLOAD_LIMIT: 64M
+    ports:
+      - "127.0.0.1:${PMA_PORT:-8080}:80"
+
+volumes:
+  db_data:

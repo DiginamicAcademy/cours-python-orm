@@ -66,6 +66,22 @@ footer: "![height:20px](assets/Logo-diginamic-color-blk.png)"
 
 ---
 
+## L'environnement du cours
+
+```bash
+cd environnement
+cp .env.example .env      # renseigner les deux mots de passe
+docker compose up -d
+```
+
+- phpMyAdmin : `http://localhost:8080` pour voir et manipuler la base.
+- MariaDB : `localhost:3306`, base `reservations`, compte applicatif `app_reservations`.
+- Les mots de passe vivent dans `.env`, qui n'est jamais versionné.
+- Les ports n'écoutent que sur votre machine, pas sur le réseau de la salle.
+- `docker compose down -v` remet la base à zéro.
+
+---
+
 ## Le programme
 
 | # | Chapitre |
