@@ -165,4 +165,4 @@ Supprimer suit le même chemin, avec un décalage de calendrier. Le refus d'une 
 
 ---
 
-[Sommaire](Readme.md) · [Chapitre suivant →](07-les-relations-n-n.md)
+[← Chapitre précédent](05-lire-compter-agreger-et-grouper.md) · [Sommaire](Readme.md) · [Chapitre suivant →](07-les-relations-n-n.md)

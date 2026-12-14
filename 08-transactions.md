@@ -136,4 +136,4 @@ La session est la transaction. Elle s'ouvre à l'entrée du bloc, et c'est le se
 
 ---
 
-[Sommaire](Readme.md) · [Chapitre suivant →](09-indexes.md)
+[← Chapitre précédent](07-les-relations-n-n.md) · [Sommaire](Readme.md) · [Chapitre suivant →](09-indexes.md)

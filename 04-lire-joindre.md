@@ -244,4 +244,4 @@ tout le travail des jointures externes précédentes.
 
 ---
 
-[Sommaire](Readme.md) · [Chapitre suivant →](05-lire-compter-agreger-et-grouper.md)
+[← Chapitre précédent](03-lire-filtrer.md) · [Sommaire](Readme.md) · [Chapitre suivant →](05-lire-compter-agreger-et-grouper.md)

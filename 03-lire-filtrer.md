@@ -256,4 +256,4 @@ rien, et un attribut non chargé lève `DetachedInstanceError`.
 
 ---
 
-[Sommaire](Readme.md) · [Chapitre suivant →](04-lire-joindre.md)
+[← Chapitre précédent](02-ecrire-le-schema-et-les-donnees.md) · [Sommaire](Readme.md) · [Chapitre suivant →](04-lire-joindre.md)

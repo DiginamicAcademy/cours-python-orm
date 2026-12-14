@@ -287,4 +287,4 @@ la version ci-dessus reste celle qui montre le SQL produit.
 
 ---
 
-[Sommaire](Readme.md) · [Chapitre suivant →](08-transactions.md)
+[← Chapitre précédent](06-update-and-delete.md) · [Sommaire](Readme.md) · [Chapitre suivant →](08-transactions.md)

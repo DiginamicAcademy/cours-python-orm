@@ -410,4 +410,4 @@ ouverte. Deux schémas différents, produits par deux chemins qui se ressemblent
 
 ---
 
-[Sommaire](Readme.md) · [Chapitre suivant →](03-lire-filtrer.md)
+[← Chapitre précédent](01-la-base-et-ses-reglages.md) · [Sommaire](Readme.md) · [Chapitre suivant →](03-lire-filtrer.md)

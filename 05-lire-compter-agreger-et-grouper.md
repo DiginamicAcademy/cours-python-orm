@@ -234,4 +234,4 @@ Le comptage de l'exercice 4 suit le même chemin, avec `func.count(Piste.id)` et
 
 ---
 
-[Sommaire](Readme.md) · [Chapitre suivant →](06-update-and-delete.md)
+[← Chapitre précédent](04-lire-joindre.md) · [Sommaire](Readme.md) · [Chapitre suivant →](06-update-and-delete.md)

@@ -197,4 +197,4 @@ cours sur cette base, `verifie.py` au vert.
 
 ---
 
-[Sommaire](Readme.md) · [Chapitre suivant →](A-Glossaire-et-ressources.md)
+[← Chapitre précédent](08-transactions.md) · [Sommaire](Readme.md) · [Chapitre suivant →](A-Glossaire-et-ressources.md)
