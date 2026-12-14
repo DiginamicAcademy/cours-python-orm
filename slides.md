@@ -293,7 +293,7 @@ INSERT INTO salle (id, nom, etage, places) VALUES (4, 'D406', 4, 6);
 ```sql
 -- avec AUTO_INCREMENT : la base attribue
 CREATE TABLE salle (
-  id     INT PRIMARY KEY AUTO_INCREMENT,
+  id     INT PRIMARY KEY AUTO_INCREMENT,  -- INT : l'index compare des nombres
   nom    VARCHAR(80),
   etage  INT,
   places INT
@@ -302,7 +302,16 @@ INSERT INTO salle (nom, etage, places) VALUES ('D406', 4, 6);
 ```
 
 - `LAST_INSERT_ID()` rend l'identifiant que la base vient d'attribuer.
-- Un identifiant sans signification ne change jamais, contrairement au nom.
+
+---
+
+## I. Créer une table, l'index
+
+- Une clé primaire est indexée : la base tient à part un ordre trié, qui évite de lire la table entière.
+- Chercher dans un index sur `INT`, c'est comparer des nombres ; sur un `VARCHAR`, des chaînes, caractère par caractère.
+- Un `INT` occupe 4 octets, un `VARCHAR(80)` jusqu'à 80 : l'index est plus petit, donc plus court à parcourir.
+- Chaque index coûte à l'écriture : il se met à jour à chaque `INSERT`, `UPDATE` et `DELETE`.
+- `salle_id` est un `INT` pour la même raison : la clé étrangère cherche dans l'index de `salle.id`.
 
 ---
 
