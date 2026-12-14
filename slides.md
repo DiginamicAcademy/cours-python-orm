@@ -396,6 +396,23 @@ INSERT INTO salle (nom, etage, places) VALUES ('D406', 4, 6);
 
 ---
 
+## II. La complexité, ce que coûte une requête
+
+La complexité ne dit pas combien de secondes une requête prend, mais comment son travail grandit quand les données grandissent. On l'écrit `O(...)` : l'ordre de grandeur, le facteur constant mis de côté.
+
+| Coût | Ce que fait la base | Pour un million de lignes |
+| --- | --- | --- |
+| `O(1)` | une entrée trouvée d'un coup | 1 opération |
+| `O(log n)` | dichotomie sur une liste triée | 20 comparaisons |
+| `O(n)` | toute la table lue | 1 000 000 de lignes |
+| `O(n²)` | chaque ligne contre chaque ligne | 1 000 milliards de paires |
+
+- Huit lignes ou un million, une recherche par index coûte presque la même chose.
+- Multiplier les lignes par dix ajoute trois comparaisons en `O(log n)`, dix fois plus en `O(n)`.
+- Un index déplace une requête de `O(n)` vers `O(log n)` : c'est tout son intérêt.
+
+---
+
 ## II. Ce que la base refuse
 
 ![h:155](assets/deck/schema-erreurs.svg)
