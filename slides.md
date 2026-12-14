@@ -102,10 +102,11 @@ docker compose up -d
 
 | # | Chapitre | # | Chapitre |
 | --- | --- | --- | --- |
-| 01 | La base et ses réglages | 05 | Lire : compter, agréger et grouper |
-| 02 | Écrire : le schéma et les données | 06 | Update and delete |
-| 03 | Lire : filtrer | 07 | Transactions |
-| 04 | Lire : joindre | 08 | Ce que la base fait pour aller vite |
+| 01 | La base et ses réglages | 06 | Update and delete |
+| 02 | Écrire : le schéma et les données | 07 | Les relations N..N |
+| 03 | Lire : filtrer | 08 | Transactions |
+| 04 | Lire : joindre | 09 | Ce que la base fait pour aller vite |
+| 05 | Lire : compter, agréger et grouper | | |
 
 ---
 
@@ -381,7 +382,7 @@ INSERT INTO salle (nom, etage, places) VALUES ('D406', 4, 6);
 ```
 
 - La liste des colonnes devient obligatoire : `id` n'est jamais cité, la base l'attribue, et toutes les autres colonnes doivent donc être nommées.
-- La clé primaire est indexée : la base retrouve une ligne par son `id` sans parcourir la table (→ 08).
+- La clé primaire est indexée : la base retrouve une ligne par son `id` sans parcourir la table (→ 09).
 
 ---
 
@@ -1033,10 +1034,124 @@ session.commit()
 ---
 
 <!-- _class: intercalaire -->
-<!-- header: "07 - Transactions" -->
+<!-- header: "07 - Les relations N..N" -->
 <!-- _header: "" -->
 
-# 07 - Transactions
+# 07 - Les relations N..N
+
+## Deux tables, et une troisième pour les relier
+
+---
+
+## I. Pourquoi une troisième table
+
+```sql
+-- une seule valeur par colonne : voilà le problème
+CREATE TABLE salle (
+  ...
+  equipements VARCHAR(200)   -- 'projecteur, tableau blanc'
+);
+```
+
+- Une salle porte plusieurs équipements, un équipement est dans plusieurs salles : aucune des deux ne peut porter la référence de l'autre.
+- Une liste dans une colonne ne se joint pas, ne se filtre pas, ne se compte pas.
+- Dupliquer la salle pour chaque équipement la ferait exister plusieurs fois, avec plusieurs identifiants.
+
+---
+
+<!-- _class: serre -->
+
+## I. La table de liaison
+
+```sql
+CREATE TABLE equipement (
+  id  INT PRIMARY KEY,
+  nom VARCHAR(80) NOT NULL
+);
+
+CREATE TABLE salle_equipement (
+  salle_id      INT NOT NULL,
+  equipement_id INT NOT NULL,
+  PRIMARY KEY (salle_id, equipement_id),
+  CONSTRAINT fk_se_salle
+    FOREIGN KEY (salle_id) REFERENCES salle(id),
+  CONSTRAINT fk_se_equipement
+    FOREIGN KEY (equipement_id) REFERENCES equipement(id)
+);
+```
+
+- Deux clés étrangères, une par table reliée.
+- La clé primaire est composée des deux colonnes : une même paire ne peut exister deux fois.
+- La table ne porte que la liaison, aucune donnée propre.
+
+---
+
+## II. Remplir la liaison
+
+```sql
+INSERT INTO equipement (id, nom) VALUES
+  (1, 'projecteur'), (2, 'tableau blanc'), (3, 'visioconférence');
+
+INSERT INTO salle_equipement (salle_id, equipement_id) VALUES
+  (1, 1), (1, 2), (2, 1), (3, 3);
+```
+
+- Une ligne de liaison est une paire, pas une entité : elle n'a ni nom ni durée.
+- Le projecteur porte le numéro 1 dans deux salles : c'est le N de chaque côté.
+- Réinsérer la même paire est refusé, la clé primaire la garde.
+
+---
+
+<!-- _class: serre -->
+
+## II. Lire à travers la liaison
+
+```sql
+SELECT s.nom AS salle, e.nom AS equipement
+FROM salle AS s
+JOIN salle_equipement AS se ON se.salle_id = s.id
+JOIN equipement AS e ON e.id = se.equipement_id
+ORDER BY s.nom;
+```
+
+| salle | equipement |
+| --- | --- |
+| A101 | projecteur |
+| A101 | tableau blanc |
+| A102 | visioconférence |
+| B204 | projecteur |
+
+- Deux jointures, une par saut : salle vers la liaison, liaison vers l'équipement.
+- Le résultat porte plus de lignes que de salles, et c'est normal : une ligne par paire.
+
+---
+
+## III. Ce que la liaison entraîne
+
+```sql
+DELETE FROM equipement WHERE id = 1;   -- refusé : deux salles le portent
+
+ALTER TABLE salle_equipement DROP FOREIGN KEY fk_se_equipement;
+
+ALTER TABLE salle_equipement
+  ADD CONSTRAINT fk_se_equipement
+  FOREIGN KEY (equipement_id) REFERENCES equipement(id)
+  ON DELETE CASCADE;
+
+DELETE FROM equipement WHERE id = 1;   -- 1 ligne, et les 2 liaisons
+```
+
+- La liaison est ce qui retient : un équipement ne part pas tant qu'une salle le porte.
+- En cascade, les lignes de liaison partent et les salles restent.
+- La cascade se pose des deux côtés, sinon la moitié du graphe bloque l'autre.
+
+---
+
+<!-- _class: intercalaire -->
+<!-- header: "08 - Transactions" -->
+<!-- _header: "" -->
+
+# 08 - Transactions
 
 ## Une seule unité, ou rien
 
@@ -1096,10 +1211,10 @@ with Session(engine) as session:
 ---
 
 <!-- _class: intercalaire -->
-<!-- header: "08 - Ce que la base fait pour aller vite" -->
+<!-- header: "09 - Ce que la base fait pour aller vite" -->
 <!-- _header: "" -->
 
-# 08 - Ce que la base fait pour aller vite
+# 09 - Ce que la base fait pour aller vite
 
 ## Pourquoi une jointure peut prendre une seconde ou une heure
 
