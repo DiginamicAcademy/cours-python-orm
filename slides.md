@@ -262,7 +262,13 @@ CREATE TABLE reservation (
 - Une contrainte se nomme, sinon la base en invente un illisible.
 - Elle se vérifie **à chaque écriture**, pas au moment de la déclaration.
 - `UNIQUE` crée un index : il accélère la recherche de ce nom.
-- Une contrainte se retire : `ALTER TABLE salle DROP INDEX nom;`
+
+```sql
+ALTER TABLE salle
+  ADD CONSTRAINT places_positives CHECK (places >= 0);
+
+ALTER TABLE salle DROP INDEX nom;
+```
 
 > Une contrainte qui n'a pas de nom s'appelle `salle_chk_1`, et personne ne sait ce qu'elle protège.
 
