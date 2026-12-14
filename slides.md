@@ -512,10 +512,12 @@ HAVING          -- les groupes gardés
 ```sql
 SELECT * FROM salle;
 SELECT nom, places FROM salle;
+SELECT nom, places FROM salle WHERE places >= 10;
 ```
 
 - `*` rend toutes les colonnes, dans l'ordre du schéma.
 - Nommer les colonnes restreint le résultat ; l'ordre de la liste est celui des colonnes rendues.
+- Sans `WHERE`, la requête rend toutes les lignes.
 
 ---
 
@@ -528,7 +530,6 @@ SELECT nom, places FROM salle WHERE places >= 10 AND places <= 20;
 
 - `WHERE` écarte des lignes, avant tout le reste.
 - Deux conditions se combinent avec `AND` : ici, au moins 10 et au plus 20.
-- Sans `WHERE`, la requête rend toutes les lignes.
 
 ```sql
 SELECT nom, places FROM salle WHERE places BETWEEN 10 AND 20;
