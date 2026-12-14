@@ -479,16 +479,6 @@ with Session(engine) as session:
 
 ---
 
-<!-- _class: intercalaire -->
-<!-- header: "03 - Lire : filtrer" -->
-<!-- _header: "" -->
-
-# 03 - Lire : filtrer
-
-## Choisir les lignes et les colonnes
-
----
-
 ## Trois chapitres pour lire
 
 - **03 Filtrer** : choisir les lignes et les colonnes.
@@ -521,6 +511,16 @@ with Session(engine) as session:
 </table>
 </div>
 </div>
+
+---
+
+<!-- _class: intercalaire -->
+<!-- header: "03 - Lire : filtrer" -->
+<!-- _header: "" -->
+
+# 03 - Lire : filtrer
+
+## Choisir les lignes et les colonnes
 
 ---
 
