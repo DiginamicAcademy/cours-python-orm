@@ -769,49 +769,6 @@ RIGHT JOIN reservation AS r ON r.salle_id = s.id;
 
 <!-- _class: serre -->
 
-## I. LEFT et l'anti-jointure
-
-<div class="duo">
-<div>
-
-```sql
-SELECT s.nom, r.id
-FROM salle AS s
-LEFT JOIN reservation AS r ON r.salle_id = s.id;
-```
-
-| nom | r.id |
-| --- | --- |
-| A101 | 1 |
-| A101 | 2 |
-| A101 | 3 |
-| B204 | `NULL` |
-| A102 | `NULL` |
-
-</div>
-<div>
-
-```sql
-SELECT s.nom
-FROM salle AS s
-LEFT JOIN reservation AS r ON r.salle_id = s.id
-WHERE r.id IS NULL;
-```
-
-| nom |
-| --- |
-| B204 |
-| A102 |
-
-</div>
-</div>
-
-- `LEFT JOIN` garde toutes les lignes de gauche et remplit de `NULL` à droite ; `IS NULL` sur la droite fait l'anti-jointure.
-
----
-
-<!-- _class: serre -->
-
 ## I. Le piège de NULL
 
 ```sql
