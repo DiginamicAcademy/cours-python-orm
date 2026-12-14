@@ -889,14 +889,9 @@ HAVING <span class="agregat">SUM(places)</span> &gt; 10;</pre>
 
 ## II. L'ordre des étapes
 
-1. `FROM` : la table, ou les tables jointes.
-2. `WHERE` : on découpe des lignes.
-3. `GROUP BY` : on forme les groupes.
-4. `HAVING` : on écarte des groupes entiers.
-5. `SELECT` : on choisit les colonnes et on calcule les agrégats.
-6. `ORDER BY` : on trie le résultat.
-7. `LIMIT` et `OFFSET` : on garde une tranche.
+![w:1000](assets/deck/ordre-execution-sql.png)
 
+- À gauche l'ordre dans lequel on écrit la requête, à droite celui dans lequel la base l'exécute.
 - On écrit `SELECT` en premier, la base l'exécute en cinquième position : un alias du `SELECT` n'est donc pas connu du `WHERE`.
 
 ---
