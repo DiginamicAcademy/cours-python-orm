@@ -800,7 +800,6 @@ WHERE etage <> 1;
 | C305 | 3 |
 
 - `<> 1` écarte aussi les lignes dont la valeur est `NULL`.
-- `NOT IN (1, NULL)` ne renvoie **rien** : un seul `NULL` dans la liste suffit.
 
 ---
 
