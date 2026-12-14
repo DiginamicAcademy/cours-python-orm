@@ -850,21 +850,12 @@ FROM salle;
 FROM salle
 GROUP BY <span class="juste">etage</span>;</pre>
 
-- La colonne groupée et les agrégats s'accordent : une ligne par étage.
-- L'étage 2 n'a pas de capacité connue : la somme vaut `NULL`.
-
----
-
-<!-- _class: serre -->
-
-## I. Les regroupements faux
-
-<pre class="sql">SELECT <span class="faux">etage, nom</span>, COUNT(*) AS salles
+<pre class="sql">SELECT <span class="faux">etage, nom</span>, COUNT(*)
 FROM salle GROUP BY <span class="faux">etage</span>;</pre>
 
 - `nom` n'est ni groupé ni agrégé : la base prend une des deux salles de l'étage 1, sans le signaler.
 
-<pre class="sql">SELECT <span class="faux">etage</span>, COUNT(*) AS salles
+<pre class="sql">SELECT <span class="faux">etage</span>, COUNT(*)
 FROM salle;  <span class="faux">-- aucun GROUP BY</span></pre>
 
 - Avec `ONLY_FULL_GROUP_BY`, les deux requêtes sont refusées, erreur 1055.
