@@ -118,22 +118,30 @@ docker compose up -d
 
 ---
 
-## II. Charset et interclassement
+## II. Le charset
 
-- `utf8mb4` encode tout l'Unicode. `latin1` ne sait pas écrire `Élodie`.
-- La collation décide comment on compare et comment on trie.
+- `ascii` : 128 caractères, l'alphabet latin non accentué et la ponctuation. `é` n'y existe pas.
+- `latin1` : 256 caractères, l'Europe de l'Ouest, un octet par caractère.
+- `utf8mb4` : tout l'Unicode, de un à quatre octets par caractère.
+
+![h:250](assets/deck/charsets.svg)
+
+---
+
+## II. La collation
+
+- La collation décide comment deux chaînes se comparent et dans quel ordre elles se trient.
 
 | Collation | L'ordre obtenu |
 | --- | --- |
 | `utf8mb4_general_ci` | cassis, céleri, cerise, citron |
-| `utf8mb4_unicode_ci` | cassis, céleri, cerise, citron |
 | `utf8mb4_bin` | cassis, cerise, citron, céleri |
 
 > En `_bin`, `é` pèse deux octets, plus lourds que `r` : céleri passe après citron.
 
 ---
 
-## II. Charset et interclassement, la démonstration
+## II. La démonstration
 
 ```sql
 CREATE DATABASE reservations

@@ -140,10 +140,14 @@ chasse dans toutes les réservations.
 Le **charset**, ou jeu de caractères, décide quels caractères la base sait
 stocker et comment elle les encode.
 
-- `latin1` couvre l'Europe de l'Ouest. Il ne stocke ni l'euro, ni le grec, ni un
-  emoji.
+- `ascii` couvre l'alphabet latin non accentué et la ponctuation : 128
+  caractères, et le `é` n'y existe pas.
+- `latin1` couvre l'Europe de l'Ouest, un octet par caractère. Il ne stocke ni
+  l'euro, ni le grec.
 - `utf8mb4` code chaque caractère sur un à quatre octets, et couvre l'Unicode
-  entier, emoji compris.
+  entier.
+
+![Quatre caractères et leur encodage dans les trois jeux](assets/deck/charsets.svg)
 
 Le symptôme d'un mauvais jeu de caractères est facile à reconnaître : des points
 d'interrogation à la place des lettres accentuées, ou un `Ã©` là où l'on
@@ -165,7 +169,6 @@ et dans quel ordre elles se trient. Elle appartient à un jeu de caractères.
 | Collation | L'ordre obtenu sur quatre mots |
 | --- | --- |
 | `utf8mb4_general_ci` | cassis, céleri, cerise, citron |
-| `utf8mb4_unicode_ci` | cassis, céleri, cerise, citron |
 | `utf8mb4_bin` | cassis, cerise, citron, céleri |
 
 En `_bin`, `é` s'écrit sur deux octets, `0xC3` puis `0xA9`, et le premier vaut
