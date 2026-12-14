@@ -105,7 +105,7 @@ docker compose up -d
 | 01 | La base et ses réglages | 06 | Update and delete |
 | 02 | Écrire : le schéma et les données | 07 | Les relations N..N |
 | 03 | Lire : filtrer | 08 | Transactions |
-| 04 | Lire : joindre | 09 | Ce que la base fait pour aller vite |
+| 04 | Lire : joindre | 09 | Indexes |
 | 05 | Lire : compter, agréger et grouper | | |
 
 ---
@@ -1043,6 +1043,16 @@ session.commit()
 
 ---
 
+## Le schéma que l'on met en place
+
+![h:360](assets/deck/schema-nn.svg)
+
+- Une salle accueille plusieurs réservations, une réservation ne vise qu'une salle : le 1..N est déjà là.
+- Une salle porte plusieurs équipements, un équipement est dans plusieurs salles : c'est le N..N.
+- `salle_equipement` ne porte aucune donnée propre, seulement ses deux références.
+
+---
+
 ## I. Pourquoi une troisième table
 
 ```sql
@@ -1230,10 +1240,10 @@ with Session(engine) as session:
 ---
 
 <!-- _class: intercalaire -->
-<!-- header: "09 - Ce que la base fait pour aller vite" -->
+<!-- header: "09 - Indexes" -->
 <!-- _header: "" -->
 
-# 09 - Ce que la base fait pour aller vite
+# 09 - Indexes
 
 ## Pourquoi une jointure peut prendre une seconde ou une heure
 
