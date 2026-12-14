@@ -489,7 +489,11 @@ with Session(engine) as session:
 
 ---
 
-## Les données du cours
+## Trois chapitres pour lire
+
+- **03 Filtrer** : choisir les lignes et les colonnes.
+- **04 Joindre** : croiser deux tables.
+- **05 Agréger** : compter, grouper, résumer.
 
 <div class="duo">
 <div>
@@ -517,14 +521,6 @@ with Session(engine) as session:
 </table>
 </div>
 </div>
-
----
-
-## Trois chapitres pour lire
-
-- **03 Filtrer** : choisir les lignes et les colonnes.
-- **04 Joindre** : croiser deux tables.
-- **05 Agréger** : compter, grouper, résumer.
 
 ---
 
