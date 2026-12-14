@@ -420,7 +420,7 @@ ALTER TABLE salle ADD CONSTRAINT etage_borne CHECK (etage BETWEEN 0 AND 5);
 
 <!-- _class: exercise -->
 
-## TD 02 - Créer deux tables et les remplir
+## [TD 02 - Créer deux tables et les remplir](02-td-02-creer-deux-tables-et-les-remplir.md)
 
 ---
 
