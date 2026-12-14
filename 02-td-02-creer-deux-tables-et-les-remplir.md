@@ -316,6 +316,14 @@ with Session(engine) as session:
 
 La session se relit comme une conversation avec la base : `add` propose, `commit` écrit, `refresh` relit ce que la base a ajouté, l'identifiant compris. Sans le `refresh`, `album.id` serait resté vide, puisque c'est la base qui le décide.
 
+## Ce que SQLModel apporte ici
+
+Un ORM, ou mapping objet-relationnel, traduit les objets du langage en lignes de la base, et l'inverse. SQLModel est celui de Python. Il n'ajoute pas un langage : il écrit le SQL à votre place, et la base ne reçoit jamais que du SQL.
+
+- `table=True` est ce qui fait la table. Sans lui, la classe reste un schéma de données : elle valide, elle ne crée rien, et `create_all` ne la voit pas.
+- Le type Python donne le type SQL, sans table de correspondance à tenir : `int` devient `INT`, `str` devient `VARCHAR`.
+- `foreign_key="album.id"` remplace la clause `REFERENCES` : la table en minuscules, la colonne après le point.
+- `create_all` compare avant d'agir : il crée ce qui manque, ne touche pas à ce qui existe, et ne supprime rien.
 
 </details>
 
