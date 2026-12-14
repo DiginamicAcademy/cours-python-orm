@@ -250,9 +250,10 @@ CREATE TABLE reservation (
 );
 ```
 
-- `RESTRICT` : impossible de supprimer une salle qui a des réservations.
-- `CASCADE` : si l'identifiant d'une salle change, la réservation suit.
-- `SET NULL` : la réservation perd sa salle, et devient orpheline volontaire.
+- `salle_id` ne contient pas la salle, seulement de quoi la retrouver : son identifiant.
+- La base refuse une réservation dont la salle n'existe pas.
+- La clé se place du côté « plusieurs » : une salle a plusieurs réservations, une réservation n'a qu'une salle.
+- Le nom de la contrainte dit les deux tables, et c'est lui qu'on lit dans un message d'erreur.
 
 ---
 
