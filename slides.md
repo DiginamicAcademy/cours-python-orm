@@ -627,14 +627,20 @@ SELECT nom FROM salle ORDER BY id LIMIT 10 OFFSET 20;
 
 ```sql
 SELECT r.id, s.nom, r.debut
-FROM reservation AS r
-JOIN salle AS s ON s.id = r.salle_id
-WHERE r.debut >= '2027-01-06';
+FROM reservation AS r, salle AS s
+WHERE s.id = r.salle_id;
 ```
 
-- `JOIN` croise deux tables sur une égalité, déclarée dans `ON`.
-- L'alias de table évite d'écrire deux fois le nom complet.
-- Sans `ON`, la requête rend le produit des deux tables.
+- La virgule du `FROM` joint les tables, et la correspondance tombe dans le `WHERE`, mêlée aux filtres.
+
+```sql
+SELECT r.id, s.nom, r.debut
+FROM reservation AS r
+JOIN salle AS s ON s.id = r.salle_id;
+```
+
+- Chaque mot-clé garde son rôle: `FROM` nomme les tables, `ON` porte la correspondance, `WHERE` filtre.
+- C'est la forme à préférer: elle se lit mieux, et elle s'étend à `LEFT` et `RIGHT` sans réécrire la requête.
 
 ---
 
