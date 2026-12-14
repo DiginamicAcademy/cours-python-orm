@@ -621,6 +621,8 @@ SELECT nom FROM salle ORDER BY id LIMIT 10 OFFSET 20;
 
 ![w:1000](assets/deck/jointures.svg)
 
+- Dans les contraintes, `s` et `r` sont les alias de `salle` et `reservation`.
+
 ---
 
 ## I. Joindre
