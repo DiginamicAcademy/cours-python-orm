@@ -155,6 +155,9 @@ SELECT nom FROM salle WHERE nom = 'elodie';
 -- la même base en utf8mb4_bin ne rend aucune ligne
 ```
 
+- `utf8` seul n'est pas `utf8mb4` : sur MariaDB il vaut `utf8mb3`, trois octets au maximum, et refuse tout caractère qui en demande quatre.
+- `utf8mb4` va jusqu'à quatre octets. C'est celui qu'on écrit, toujours.
+
 > La requête n'a pas changé, la donnée non plus. Le résultat, si.
 
 ---

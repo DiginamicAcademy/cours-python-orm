@@ -152,6 +152,11 @@ stocker et comment elle les encode.
 La table complète, caractère par caractère et code par code, se consulte ici :
 [table ASCII](https://www.ascii-code.com/).
 
+Attention à un piège de nommage : `utf8` seul n'est pas `utf8mb4`. Sur MariaDB,
+`utf8` est l'alias de `utf8mb3`, qui plafonne à trois octets et refuse tout
+caractère qui en demande quatre. C'est `utf8mb4` qu'on écrit, toujours, même
+quand aucune donnée ne l'exige encore.
+
 Le symptôme d'un mauvais jeu de caractères est facile à reconnaître : des points
 d'interrogation à la place des lettres accentuées, ou un `Ã©` là où l'on
 attendait un `é`. Ce dernier cas est un texte encodé deux fois, et il n'est pas
