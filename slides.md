@@ -921,21 +921,21 @@ HAVING SUM(places) > 20
 
 <!-- _class: correction -->
 
-## Correction - Joindre, et garder ce qui n'a pas de correspondance
+## Correction - Une jointure, écrite en SQLModel
 
-```sql
-SELECT p.titre AS piste, a.titre AS album
-FROM piste AS p
-JOIN album AS a ON a.id = p.album_id;   -- 8 lignes
+```python
+from sqlmodel import select
 
-SELECT a.titre, COUNT(p.id)
-FROM album AS a
-LEFT JOIN piste AS p ON p.album_id = a.id
-GROUP BY a.id, a.titre;                 -- 4 lignes, Giant Steps à 0
+jointure = select(Piste, Album).join(Album, Piste.album_id == Album.id)
+
+with Session(engine) as session:
+    for piste, album in session.exec(jointure):
+        print(piste.titre, album.titre)
 ```
 
-- La jointure interne perd Giant Steps : il n'a aucune ligne en face.
-- La jointure externe le garde, et `COUNT(p.id)` rend zéro là où `COUNT(*)` rendrait un.
+- `select(Piste, Album)` demande deux objets par ligne : la boucle les déballe dans l'ordre.
+- `.join(Album, ...)` remplace le `JOIN ... ON ...` du SQL, condition comprise.
+- `isouter=True` donne la jointure externe : Giant Steps apparaît, avec `None` en face.
 
 ---
 
@@ -1007,6 +1007,28 @@ ALTER TABLE reservation
 <!-- _class: exercise -->
 
 ## [TD 05 - Modifier et supprimer](05-td-05-modifier-et-supprimer.md)
+
+---
+
+<!-- _class: correction -->
+
+## Correction - Une écriture, écrite en SQLModel
+
+```python
+piste = session.get(Piste, 3)
+piste.duree += 10
+session.commit()
+```
+
+```python
+session.exec(
+    update(Piste).where(Piste.album_id == 1).values(duree=Piste.duree + 100)
+)
+session.commit()
+```
+
+- Pas d'`UPDATE` à écrire : on lit l'objet, on le modifie, le `commit` écrit la différence.
+- En masse, `update(...).values(...)` envoie une seule requête, sans rien lire.
 
 ---
 
