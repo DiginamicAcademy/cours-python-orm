@@ -177,32 +177,13 @@ def activer_cles_etrangeres(dbapi_connection, _record) -> None:
 ```
 
 Côté service web, la session s'ouvre au début de la requête et se ferme à la fin.
-Une dépendance FastAPI écrit ce branchement en huit lignes, et c'est le seul
-endroit du chapitre qui nomme un cadriciel :
+Ce branchement n'est pas traité ici : il appartient au cours qui construit les
+routes, et il n'est pas repris deux fois.
 
-```python
-from collections.abc import Iterator
-from typing import Annotated
-
-from fastapi import Depends
-
-
-def get_session() -> Iterator[Session]:
-    """Ouvre une session pour une requête, et la referme quoi qu'il arrive."""
-    with Session(engine) as session:
-        yield session
-
-
-SessionDep = Annotated[Session, Depends(get_session)]
-```
-
-`SessionDep` est le nom que le cours suivant réutilise partout : une route écrit
-`session: SessionDep` et n'a plus à répéter la dépendance.
-
-`check_same_thread=False` est propre à SQLite : FastAPI exécute une route
-ordinaire dans un fil d'exécution différent de celui qui a ouvert la connexion, et
-SQLite refuse ce transfert par défaut. C'est un réglage propre au moteur, à ne
-recopier tel quel sur aucun autre.
+`check_same_thread=False` est propre à SQLite : une connexion ouverte dans un fil
+ne se prête pas à un autre, et ce réglage lève le refus. Un script d'un seul fil
+n'en a pas besoin ; on le pose maintenant parce que le socle sera servi par une
+application qui, elle, en aura besoin.
 
 > ⚠️ SQLite n'applique pas les clés étrangères par défaut. Sans le `PRAGMA`
 > ci-dessus, une réservation peut désigner une salle inexistante : mesuré, la
