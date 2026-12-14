@@ -123,11 +123,11 @@ docker compose up -d
 - `utf8mb4` encode tout l'Unicode. `latin1` ne sait pas écrire `Élodie`.
 - La collation décide comment on compare et comment on trie.
 
-| Collation | Ce qu'elle compare | L'ordre obtenu |
-| --- | --- | --- |
-| `utf8mb4_general_ci` | casse ignorée, accents approximatifs | rapide, des accents mal placés |
-| `utf8mb4_unicode_ci` | casse ignorée, règles de langue | cassis, céleri, cerise, citron |
-| `utf8mb4_bin` | octet par octet, casse et accents comptent | cassis, cerise, citron, céleri |
+| Collation | L'ordre obtenu |
+| --- | --- |
+| `utf8mb4_general_ci` | cassis, céleri, cerise, citron |
+| `utf8mb4_unicode_ci` | cassis, céleri, cerise, citron |
+| `utf8mb4_bin` | cassis, cerise, citron, céleri |
 
 > En `_bin`, `é` pèse deux octets, plus lourds que `r` : céleri passe après citron.
 
