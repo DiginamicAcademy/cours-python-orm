@@ -532,17 +532,28 @@ SELECT nom, places FROM salle WHERE places >= 10 AND places <= 20;
 
 ---
 
+## I. Filtrer sur plusieurs valeurs
+
+```sql
+SELECT nom FROM salle WHERE etage = 1 OR etage = 2;
+SELECT nom FROM salle WHERE etage IN (1, 2);
+```
+
+- `OR` garde la ligne dès qu'une des deux conditions est vraie.
+- `IN (1, 2)` dit la même chose, en une seule comparaison.
+
+---
+
 ## I. Filtrer autrement
 
 ```sql
 SELECT DISTINCT etage FROM salle;
-SELECT nom FROM salle WHERE etage IN (1, 2);
 SELECT nom FROM salle WHERE places BETWEEN 5 AND 15;
 SELECT nom FROM salle WHERE nom LIKE 'A%';
 ```
 
 - `DISTINCT` s'applique au résultat entier, pas à une colonne.
-- `IN` teste une liste, `BETWEEN` un intervalle, `LIKE` un motif.
+- `BETWEEN` teste un intervalle, `LIKE` un motif.
 - Les alias rendent un calcul lisible : `SELECT SUM(places) AS total`.
 
 ---
