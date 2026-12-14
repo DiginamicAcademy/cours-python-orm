@@ -912,13 +912,12 @@ FROM salle
 | 3 | A102 | 1 | 6 |
 
 ```sql
-WHERE places > 5
+WHERE places > 10
 ```
 
 | id | nom | etage | places |
 | --- | --- | --- | --- |
 | 1 | A101 | 1 | 12 |
-| 3 | A102 | 1 | 6 |
 
 </div>
 <div>
@@ -929,7 +928,7 @@ GROUP BY etage
 
 | etage | COUNT(*) | SUM(places) |
 | --- | --- | --- |
-| 1 | 2 | 18 |
+| 1 | 1 | 12 |
 
 ```sql
 HAVING SUM(places) > 20
