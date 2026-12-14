@@ -889,7 +889,7 @@ HAVING <span class="agregat">SUM(places)</span> &gt; 10;</pre>
 
 ## II. L'ordre des étapes
 
-![w:1000](assets/deck/ordre-execution-sql.png)
+![h:360](assets/deck/ordre-execution-sql.png)
 
 ---
 
