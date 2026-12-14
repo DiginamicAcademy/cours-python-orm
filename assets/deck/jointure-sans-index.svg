@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 320" width="1000" height="320" role="img" aria-labelledby="titre">
+  <title id="titre">Sans index, chaque réservation compare sa clé à chacune des quatre salles : trois réservations font douze comparaisons pour un résultat qui n'en demande que trois</title>
+
+  <!-- Le maillage : un trait par paire, dessine avant les panneaux -->
+  <path d="M290 77 L710 77" stroke="#c9c9d6" stroke-width="1.2" opacity="0.55" fill="none"/>
+  <path d="M290 77 L710 123" stroke="#c9c9d6" stroke-width="1.2" opacity="0.55" fill="none"/>
+  <path d="M290 77 L710 169" stroke="#c9c9d6" stroke-width="1.2" opacity="0.55" fill="none"/>
+  <path d="M290 77 L710 215" stroke="#c9c9d6" stroke-width="1.2" opacity="0.55" fill="none"/>
+  <path d="M290 123 L710 77" stroke="#c9c9d6" stroke-width="1.2" opacity="0.55" fill="none"/>
+  <path d="M290 123 L710 123" stroke="#c9c9d6" stroke-width="1.2" opacity="0.55" fill="none"/>
+  <path d="M290 123 L710 169" stroke="#c9c9d6" stroke-width="1.2" opacity="0.55" fill="none"/>
+  <path d="M290 123 L710 215" stroke="#c9c9d6" stroke-width="1.2" opacity="0.55" fill="none"/>
+  <path d="M290 169 L710 77" stroke="#c9c9d6" stroke-width="1.2" opacity="0.55" fill="none"/>
+  <path d="M290 169 L710 123" stroke="#c9c9d6" stroke-width="1.2" opacity="0.55" fill="none"/>
+  <path d="M290 169 L710 169" stroke="#c9c9d6" stroke-width="1.2" opacity="0.55" fill="none"/>
+  <path d="M290 169 L710 215" stroke="#c9c9d6" stroke-width="1.2" opacity="0.55" fill="none"/>
+
+  <!-- Les deux tables -->
+  <rect x="30" y="10" width="260" height="245" rx="12" fill="#ffffff" stroke="#7c5ce6" stroke-width="2"/>
+  <text x="160" y="38" font-family="Segoe UI, Noto Sans, sans-serif" font-size="19" font-weight="700" fill="#7c5ce6" text-anchor="middle">reservation</text>
+  <rect x="42" y="58" width="236" height="38" rx="6" fill="#f2f2f7" stroke="#c9c9d6" stroke-width="1"/>
+  <text x="160" y="83" font-family="Segoe UI, Noto Sans, sans-serif" font-size="16" fill="#1f2328" text-anchor="middle">r1</text>
+  <rect x="42" y="104" width="236" height="38" rx="6" fill="#f2f2f7" stroke="#c9c9d6" stroke-width="1"/>
+  <text x="160" y="129" font-family="Segoe UI, Noto Sans, sans-serif" font-size="16" fill="#1f2328" text-anchor="middle">r2</text>
+  <rect x="42" y="150" width="236" height="38" rx="6" fill="#f2f2f7" stroke="#c9c9d6" stroke-width="1"/>
+  <text x="160" y="175" font-family="Segoe UI, Noto Sans, sans-serif" font-size="16" fill="#1f2328" text-anchor="middle">r3</text>
+  <rect x="710" y="10" width="260" height="245" rx="12" fill="#ffffff" stroke="#1f5fa8" stroke-width="2"/>
+  <text x="840" y="38" font-family="Segoe UI, Noto Sans, sans-serif" font-size="19" font-weight="700" fill="#1f5fa8" text-anchor="middle">salle</text>
+  <rect x="722" y="58" width="236" height="38" rx="6" fill="#f2f2f7" stroke="#c9c9d6" stroke-width="1"/>
+  <text x="840" y="83" font-family="Segoe UI, Noto Sans, sans-serif" font-size="16" fill="#1f2328" text-anchor="middle">A101</text>
+  <rect x="722" y="104" width="236" height="38" rx="6" fill="#f2f2f7" stroke="#c9c9d6" stroke-width="1"/>
+  <text x="840" y="129" font-family="Segoe UI, Noto Sans, sans-serif" font-size="16" fill="#1f2328" text-anchor="middle">A102</text>
+  <rect x="722" y="150" width="236" height="38" rx="6" fill="#f2f2f7" stroke="#c9c9d6" stroke-width="1"/>
+  <text x="840" y="175" font-family="Segoe UI, Noto Sans, sans-serif" font-size="16" fill="#1f2328" text-anchor="middle">B204</text>
+  <rect x="722" y="196" width="236" height="38" rx="6" fill="#f2f2f7" stroke="#c9c9d6" stroke-width="1"/>
+  <text x="840" y="221" font-family="Segoe UI, Noto Sans, sans-serif" font-size="16" fill="#1f2328" text-anchor="middle">D406</text>
+
+  <rect x="248" y="270" width="504" height="38" rx="10" fill="#f2f2f7"/>
+  <text x="500" y="295" font-family="Segoe UI, Noto Sans, sans-serif" font-size="20" font-weight="700" fill="#1f2328" text-anchor="middle">3 reservations x 4 salles = 12 comparaisons</text>
+</svg>

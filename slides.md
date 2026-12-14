@@ -684,13 +684,13 @@ SELECT nom FROM salle ORDER BY id LIMIT 10 OFFSET 20;
 
 ## I. Joindre, avec ou sans index
 
+![w:780](assets/deck/jointure-sans-index.svg)
+
 | Cas | Ce que fait la base | Pour 10 000 réservations et 1 000 salles |
 | --- | --- | --- |
 | sans index sur `salle_id` | chaque réservation relit les 1 000 salles | 10 000 000 de comparaisons |
 | avec index sur `salle_id` | chaque réservation descend l'index, une dizaine de pas | 100 000 comparaisons |
 
-- Une jointure compare les lignes de deux tables ; sans index, chaque ligne de gauche relit toute la table de droite.
-- L'index sur la colonne jointe remplace ce parcours par une descente logarithmique.
 - Le résultat est identique au ligne près : c'est le travail fourni qui change d'ordre de grandeur, d'un facteur cent ici.
 
 ---
