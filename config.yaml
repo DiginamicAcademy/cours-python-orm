@@ -7,7 +7,7 @@
 # - credits : qui signe le cours, et avec quels comptes GitHub. Reprise
 #   par le support de cours, elle reste dans ce dépôt.
 course:
-  name: "Python et les bases de données"
+  name: "SQL et SQLModel"
   RNCP:     ## liste des titres RNCP dans lesquels ce cours entre
     - RNCP37873
   RNCPBloc: ## liste éventuelle des blocs optionnels visés, titre suivi du bloc (exemple EISI-devpops : RNCP40573BC06)

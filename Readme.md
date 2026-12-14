@@ -1,10 +1,10 @@
-# Python et les bases de données
+# SQL et SQLModel
 
 Un programme Python qui garde ses données dans des dictionnaires les perd au
 premier redémarrage. Ce cours apprend à les ranger dans une base, à écrire le
 schéma qui les tient, et à interroger cette base depuis Python avec SQLModel.
 
-Deux journées, trois chapitres, un exercice par chapitre avec son corrigé. Aucune
+Deux journées, neuf chapitres au support de présentation, sept TD et un TP. Aucune
 installation de serveur de base de données n'est nécessaire : le cours travaille
 sur SQLite, une base qui tient dans un fichier.
 
@@ -43,22 +43,31 @@ en dit.
 
 ## Les deux journées
 
-**Journée 1 : le modèle et sa traduction.** Le chapitre 01 décide le schéma :
-tables, clés, cardinalités, contraintes, nullabilité, et ce que l'application
-devra savoir répondre. Le chapitre 02 fait passer ce schéma dans du code, avec
-SQLModel : modèles de table, moteur, session, relations, cycle de vie d'une
-session.
+**Journée 1 : la base, puis l'écriture.** Le chapitre 01 règle la base elle-même
+(charset, collation, types, utilisateur applicatif). Le chapitre 02 crée les
+tables, insère, et modifie un schéma qui existe déjà. Le chapitre 03 lit : forme
+d'une requête, colonnes choisies, filtres, tri et pagination.
 
-**Journée 2 : l'usage.** Le chapitre 03 branche les opérations sur la base :
-créer, lire, modifier, supprimer, filtrer, trier, paginer, et traiter les trois
-cas qui séparent une démonstration d'une application : la ligne absente, la ligne
-en double, la collection vide.
+**Journée 2 : croiser, compter, écrire, transiger.** Le chapitre 04 joint deux
+tables et montre le piège de `NULL`. Le chapitre 05 compte, groupe et filtre les
+groupes. Le chapitre 06 met à jour et supprime, avec ce que la clé étrangère
+décide. Le chapitre 07 relie deux tables en N..N, avec son aparté sur le One to
+One. Le chapitre 08 ouvre les transactions, le chapitre 09 explique ce que la
+base fait pour aller vite : index et complexité.
+
+Chaque chapitre se termine par un TD, qui porte sur la discothèque du cours et
+s'écrit autant en SQL qu'en SQLModel.
 
 ## Le contenu du cours
 
-- [01 - Modéliser une base](01-modeliser-une-base.md)
-- [02 - SQLModel : tables et relations](02-sqlmodel-tables-et-relations.md)
-- [03 - Persister et interroger](03-persister-et-interroger.md)
+- [01 - La base et ses réglages](01-la-base-et-ses-reglages.md)
+- [TD 01 - Connexion à la base](01-td-01-connexion-a-la-base.md)
+- [TD 02 - Créer deux tables et les remplir](02-td-02-creer-deux-tables-et-les-remplir.md)
+- [TD 03 - Lire : les premières requêtes](03-td-03-lire-les-premieres-requetes.md)
+- [TD 04 - Les jointures](04-td-04-les-jointures.md)
+- [TD 05 - Modifier et supprimer](05-td-05-modifier-et-supprimer.md)
+- [TD 06 - Créer et interroger une relation N..N](06-td-06-les-relations-n-n.md)
+- [TD 07 - Les transactions](07-td-07-les-transactions.md)
 - [A - Glossaire et ressources](A-Glossaire-et-ressources.md)
 
 ## La pile employée
