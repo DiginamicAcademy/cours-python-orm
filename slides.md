@@ -50,7 +50,6 @@ style: |
   .duo { display: flex; gap: 56px; justify-content: center; align-items: flex-start; }
   section.duo-large .duo { width: 100%; }
   section.duo-large .duo > div { flex: 1 1 0; min-width: 0; }
-  section.duo-large pre { font-size: 1.15em; }
   .duo p { margin: 0 0 4px; }
   .duo table { margin: 0; }
   .hljs-keyword, .hljs-built_in { color: #8261f1; }
