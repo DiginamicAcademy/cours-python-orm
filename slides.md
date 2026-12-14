@@ -162,7 +162,7 @@ docker compose up -d
 
 ---
 
-## II. La démonstration
+## II. Le même SELECT, deux collations
 
 ```sql
 CREATE DATABASE reservations
@@ -892,7 +892,7 @@ HAVING SUM(places) > 20
 
 # 06 - Update and delete
 
-## Modifier, transiger, se défendre, rendre
+## Changer une ligne, et ce que ça entraîne
 
 ---
 
@@ -1060,7 +1060,7 @@ La complexité dit comment le travail grandit avec les données, pas en combien 
 
 ---
 
-<!-- header: "06 - Update and delete" -->
+<!-- header: "" -->
 
 ## Le TP-00
 
