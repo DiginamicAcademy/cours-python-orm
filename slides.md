@@ -591,7 +591,6 @@ SELECT nom FROM salle WHERE nom LIKE 'A%';
 
 - `DISTINCT` s'applique au résultat entier, pas à une colonne.
 - `LIKE` compare un motif : `%` remplace une suite de caractères, `_` un seul.
-- Les alias rendent un calcul lisible : `SELECT SUM(places) AS total`.
 
 ---
 
