@@ -517,6 +517,21 @@ SELECT nom, places FROM salle;
 - `*` rend toutes les colonnes, dans l'ordre du schéma.
 - Nommer les colonnes restreint le résultat ; l'ordre de la liste est celui des colonnes rendues.
 
+---
+
+## I. Les opérateurs et les mots-clés
+
+| Opérateur | Ce qu'il fait |
+| --- | --- |
+| `=` | égal à |
+| `<>` | différent de |
+| `>` `<` `>=` `<=` | plus grand, plus petit, et leurs égalités |
+| `AND` | les deux conditions doivent être vraies |
+| `OR` | une seule suffit |
+| `NOT` | inverse la condition |
+| `IN` | la valeur est dans une liste |
+| `BETWEEN` | la valeur est dans un intervalle, bornes comprises |
+
 ```sql
 SELECT nom, places FROM salle WHERE places >= 10;
 ```
