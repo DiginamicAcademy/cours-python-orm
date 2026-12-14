@@ -657,26 +657,6 @@ with Session(engine) as session:
 
 ---
 
-<!-- _class: exercise -->
-
-## Exercice d'application, les mêmes lectures en SQLModel
-
-```python
-# les pistes de plus de 500 secondes
-longues = ...
-
-# les albums parus avant 1960
-anciens = ...
-
-# les pistes de l'album 1 qui durent moins de 400 secondes
-courtes = ...
-```
-
-- Les trois requêtes de l'exercice 2 du TD, traduites une à une.
-- Même résultat attendu, dans le même ordre : c'est la comparaison qui prouve la traduction.
-
----
-
 <!-- _class: intercalaire -->
 <!-- header: "04 - Lire : joindre" -->
 <!-- _header: "" -->
