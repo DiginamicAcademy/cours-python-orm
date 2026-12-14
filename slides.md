@@ -871,9 +871,9 @@ FROM salle;   <span class="faux">-- aucun GROUP BY</span></pre>
 
 ## II. Filtrer les groupes
 
-<pre class="sql">SELECT etage, COUNT(*), <span class="agregat">SUM(places)</span>
+<pre class="sql">SELECT <span class="juste">etage</span>, COUNT(*), <span class="agregat">SUM(places)</span>
 FROM salle
-GROUP BY etage
+GROUP BY <span class="juste">etage</span>
 HAVING <span class="agregat">SUM(places)</span> &gt; 10;</pre>
 
 | etage | COUNT(*) | SUM(places) |
