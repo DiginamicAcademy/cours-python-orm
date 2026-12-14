@@ -323,13 +323,14 @@ ALTER TABLE reservation
 ## II. Insérer
 
 ```sql
-INSERT INTO salle (id, nom, etage, places) VALUES (1, 'A101', 1, 12);
+INSERT INTO salle VALUES (1, 'A101', 1, 12);
 INSERT INTO salle (id, nom, etage, places) VALUES
   (2, 'B204', 2, 8),
   (3, 'C305', 3, 20);
 ```
 
-- Les colonnes sont nommées : l'ordre du schéma peut changer, l'insertion reste juste.
+- Sans la liste des colonnes, les valeurs suivent l'ordre du schéma, et rien ne le rappelle.
+- Nommer les colonnes reste préférable : l'ordre du schéma peut changer, l'insertion tient.
 - L'identifiant s'écrit à la main : la base ne l'invente pas.
 - Une colonne omise prend sa valeur par défaut, ou `NULL` si elle l'accepte.
 
