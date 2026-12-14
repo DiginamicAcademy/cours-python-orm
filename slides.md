@@ -745,7 +745,8 @@ JOIN reservation AS r ON r.salle_id = s.id;
 ## I. LEFT et l'anti-jointure
 
 ```sql
-SELECT s.nom, r.id FROM salle AS s
+SELECT s.nom, r.id
+FROM salle AS s
 LEFT JOIN reservation AS r ON r.salle_id = s.id;
 ```
 
@@ -758,7 +759,8 @@ LEFT JOIN reservation AS r ON r.salle_id = s.id;
 | C305 | `NULL` |
 
 ```sql
-SELECT s.nom FROM salle AS s
+SELECT s.nom
+FROM salle AS s
 LEFT JOIN reservation AS r ON r.salle_id = s.id
 WHERE r.id IS NULL;
 ```
@@ -767,8 +769,6 @@ WHERE r.id IS NULL;
 | --- |
 | B204 |
 | C305 |
-
-- `LEFT JOIN` garde toutes les lignes de gauche, et remplit de `NULL` à droite ; `IS NULL` sur la droite fait l'anti-jointure.
 
 ---
 
@@ -871,10 +871,13 @@ Deux requêtes que la base accepte quand même:
 
 ```sql
 -- nom n'est pas groupé
-SELECT etage, nom, COUNT(*) AS salles FROM salle GROUP BY etage;
+SELECT etage, nom, COUNT(*) AS salles
+FROM salle
+GROUP BY etage;
 
 -- agrégat sans GROUP BY
-SELECT etage, COUNT(*) AS salles FROM salle;
+SELECT etage, COUNT(*) AS salles
+FROM salle;
 ```
 
 - Hors agrégat, une colonne doit figurer dans le `GROUP BY` : sinon la base rend une valeur au hasard.
