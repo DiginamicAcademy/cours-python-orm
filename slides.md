@@ -280,6 +280,7 @@ CREATE TABLE salle (
 ```
 
 - `PRIMARY KEY` : l'identifiant de la ligne, unique et non nul.
+- Grâce à `id`, deux salles peuvent porter le même nom à des étages différents : c'est l'identifiant qui distingue les lignes, pas le nom.
 
 ---
 
