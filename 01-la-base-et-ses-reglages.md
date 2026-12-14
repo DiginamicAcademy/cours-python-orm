@@ -159,7 +159,7 @@ propage aux tables qui n'en déclarent pas d'autre.
 
     CREATE DATABASE reservations
       CHARACTER SET utf8mb4
-      COLLATE utf8mb4_unicode_ci;
+      COLLATE utf8mb4_general_ci;
 
 ### B. La collation
 
@@ -176,7 +176,7 @@ plus que le `r` de cerise. Le tri ne compare plus des lettres mais des octets :
 céleri passe derrière citron, là où un dictionnaire le place entre cassis et
 cerise.
 
-    -- base en utf8mb4_unicode_ci
+    -- base en utf8mb4_general_ci
     SELECT nom FROM salle WHERE nom = 'elodie';   --  Élodie
 
     -- même base en utf8mb4_bin
