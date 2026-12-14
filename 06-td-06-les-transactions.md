@@ -1,4 +1,4 @@
-[← TD 05 - Modifier et supprimer](05-td-05-modifier-et-supprimer.md) · [Sommaire](Readme.md)
+[← Chapitre précédent](05-td-05-modifier-et-supprimer.md) · [Sommaire](Readme.md) · [Chapitre suivant →](A-Glossaire-et-ressources.md)
 
 # TD-06 - Les transactions
 
@@ -218,3 +218,7 @@ Cochez ce que vous avez réellement fait, sans complaisance. Une case non coché
 - [ ] J'ai sorti une session sans `commit`, et j'ai constaté que rien n'avait été écrit.
 - [ ] Je peux expliquer pourquoi l'album de la troisième écriture reste et la piste non.
 - [ ] Je sais dire ce que `flush` fait, et ce qu'il ne fait pas.
+
+---
+
+[← Chapitre précédent](05-td-05-modifier-et-supprimer.md) · [Sommaire](Readme.md) · [Chapitre suivant →](A-Glossaire-et-ressources.md)
