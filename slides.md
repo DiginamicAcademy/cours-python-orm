@@ -507,23 +507,15 @@ HAVING          -- les groupes gardés
 
 ---
 
-## I. Lire toutes les colonnes
-
-```sql
-SELECT * FROM salle;
-```
-
-- `*` rend toutes les colonnes, dans l'ordre du schéma.
-
----
-
 ## I. Choisir les colonnes
 
 ```sql
+SELECT * FROM salle;
 SELECT nom, places FROM salle;
 ```
 
-- La projection nomme les colonnes voulues, et l'ordre demandé est celui du résultat.
+- `*` rend toutes les colonnes, dans l'ordre du schéma.
+- Nommer les colonnes restreint le résultat ; l'ordre de la liste est celui des colonnes rendues.
 
 ---
 
