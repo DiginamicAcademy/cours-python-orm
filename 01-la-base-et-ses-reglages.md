@@ -1,0 +1,303 @@
+[Sommaire](Readme.md)
+
+# 01 - La base et ses réglages
+
+## Objectifs
+
+Une base de données ne se règle pas après coup. Le jeu de caractères, la
+collation, le compte qui s'y connecte et les types des colonnes se décident
+avant la première table, et se corrigent mal une fois les données écrites.
+
+Ce chapitre traite ce travail de réglage, et le vocabulaire qui va avec.
+
+À l'issue de ce chapitre, vous serez capable de :
+
+- distinguer une base d'un serveur de bases de données, et dire qui écoute ;
+- lire un schéma par ses tables, ses clés et ses cardinalités ;
+- reconnaître une donnée mal rangée et nommer la forme normale qu'elle viole ;
+- choisir un jeu de caractères et une collation, et savoir ce qui casse sinon ;
+- créer un compte applicatif avec les seuls droits dont l'application a besoin ;
+- choisir un type de colonne en connaissant ce qu'il garantit et ce qu'il ne
+  garantit pas.
+
+> 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
+
+## Sommaire
+
+- [I. Ce qu'est une base](#01-i-ce-qu-est-une-base)
+- [II. Charset et interclassement](#01-ii-charset-et-interclassement)
+- [III. L'utilisateur applicatif](#01-iii-l-utilisateur-applicatif)
+- [IV. Les types](#01-iv-les-types)
+- [Ce qu'il faut retenir](#01-ce-qu-il-faut-retenir)
+
+<a id="01-i-ce-qu-est-une-base"></a>
+
+## I. Ce qu'est une base
+
+### A. Un serveur, pas un fichier
+
+Un fichier de données s'ouvre. Un serveur de bases de données, lui, écoute sur un
+port, vérifie qui se présente, et répond à des requêtes.
+
+Cette distinction commande tout le reste du cours.
+
+- Le serveur garde les données, applique les contraintes et gère les accès
+  concurrents.
+- Le client, lui, ne touche jamais les fichiers : il envoie du texte et reçoit
+  un résultat.
+- Le compte utilisé par le client décide de ce qu'il peut lire et écrire.
+
+La base du cours est une **MariaDB**, fournie avec l'environnement de travail.
+Deux conséquences pratiques : les données survivent à l'arrêt du programme qui
+les manipule, et deux personnes peuvent travailler sur la même base en même
+temps.
+
+> Un fichier qu'on ouvre à deux se corrompt. Un serveur qui reçoit deux requêtes
+> les sérialise. C'est la raison d'être du serveur.
+
+### B. Table, ligne, colonne
+
+Une table range des lignes de même forme : toutes décrivent la même chose, avec
+les mêmes attributs.
+
+- Une **table** : un type d'objet que l'application connaît. `salle`,
+  `reservation`, `utilisateur`.
+- Une **ligne** : un objet précis de ce type. La salle A101, la réservation de
+  mardi.
+- Une **colonne** : un attribut commun à toutes les lignes, avec un type. Le nom
+  de la salle, son étage, sa capacité.
+
+Le vocabulaire de la théorie relationnelle ajoute un mot : la colonne s'appelle
+aussi un attribut, et la ligne un tuple. Les deux vocabulaires désignent la même
+chose, le cours emploie celui des développeurs.
+
+### C. Clé primaire et clé étrangère
+
+Une table a besoin d'un moyen sûr de désigner une de ses lignes. C'est la **clé
+primaire** : une colonne, ou un groupe de colonnes, dont la valeur identifie une
+ligne et une seule.
+
+- Elle est unique : deux lignes ne peuvent pas la partager.
+- Elle n'est jamais nulle : une ligne sans identité n'existe pas.
+- Elle ne change pas : tout ce qui la référence suivrait le changement.
+
+La **clé étrangère** est l'autre rôle. Elle est une colonne d'une table qui
+contient la clé primaire d'une autre table, et qui exprime ainsi un lien.
+
+    salle(id, nom, etage, places)
+    reservation(id, salle_id, debut, fin)
+
+Dans `reservation`, `id` est la clé primaire, `salle_id` la clé étrangère. Elle
+désigne une ligne de `salle`, et elle n'a de sens que par rapport à elle.
+
+> Deux clés, deux rôles. Une colonne qui identifie sa propre table est primaire ;
+> une colonne qui désigne une ligne d'une autre table est étrangère.
+
+### D. Cardinalités
+
+La cardinalité décrit combien de lignes d'une table peuvent correspondre à une
+ligne de l'autre. Elle se lit dans la phrase métier, pas dans le schéma.
+
+- Une salle accueille **plusieurs** réservations, une réservation porte sur
+  **une** salle : c'est un **un-à-plusieurs**, et la clé étrangère se place du
+  côté « plusieurs », donc dans `reservation`.
+- Un utilisateur réserve plusieurs salles, une salle est réservée par plusieurs
+  utilisateurs : c'est un **plusieurs-à-plusieurs**, et aucune des deux tables ne
+  peut porter la clé étrangère. Il faut une troisième table.
+
+La règle de placement est mécanique : la clé étrangère va toujours du côté où il
+y a plusieurs. Se tromper de côté ne se voit pas à la création, cela se voit à
+la première requête qui ne peut pas répondre.
+
+### E. Les formes normales
+
+Ranger une base, c'est éliminer les répétitions et les dépendances qui font
+qu'une même information vit à deux endroits. Les **formes normales** (FN)
+numérotent ces étapes.
+
+- **Première forme normale (1FN)** : une case, une valeur. Une colonne ne
+  contient pas de liste. `salles_utilisees = 'A101, B204'` viole la 1FN.
+- **Deuxième forme normale (2FN)** : chaque colonne dépend de **toute** la clé,
+  pas d'une partie. Vrai seulement quand la clé est composée.
+- **Troisième forme normale (3FN)** : aucune colonne ne dépend d'une autre
+  colonne qui n'est pas la clé. Si `reservation` porte `salle_nom` et
+  `salle_etage`, l'étage dépend de la salle et non de la réservation.
+
+Une base en 3FN a une propriété utile : une information n'existe qu'à un seul
+endroit. Corriger un étage de salle demande alors une seule écriture, et non une
+chasse dans toutes les réservations.
+
+> La normalisation n'est pas un exercice théorique. C'est la réponse à la
+> question « combien d'endroits vais-je devoir corriger le jour où cette valeur
+> change ? ».
+
+<a id="01-ii-charset-et-interclassement"></a>
+
+## II. Charset et interclassement
+
+### A. Le jeu de caractères
+
+Le **charset**, ou jeu de caractères, décide quels caractères la base sait
+stocker et comment elle les encode.
+
+- `latin1` couvre l'Europe de l'Ouest. Il ne stocke ni l'euro, ni le grec, ni un
+  emoji.
+- `utf8mb4` code chaque caractère sur un à quatre octets, et couvre l'Unicode
+  entier, emoji compris.
+
+Le symptôme d'un mauvais jeu de caractères est facile à reconnaître : des points
+d'interrogation à la place des lettres accentuées, ou un `Ã©` là où l'on
+attendait un `é`. Ce dernier cas est un texte encodé deux fois, et il n'est pas
+toujours réparable.
+
+Sur MariaDB, le jeu de caractères se fixe à la création de la base et se
+propage aux tables qui n'en déclarent pas d'autre.
+
+    CREATE DATABASE reservations
+      CHARACTER SET utf8mb4
+      COLLATE utf8mb4_unicode_ci;
+
+### B. La collation
+
+La **collation**, ou interclassement, décide comment deux chaînes se comparent
+et dans quel ordre elles se trient. Elle appartient à un jeu de caractères, et se
+lit en deux morceaux.
+
+- `_ci` pour case insensitive : `Élodie` et `elodie` sont égales.
+- `_bin` pour binaire : la comparaison porte sur les octets, et la casse compte.
+- `_general` va vite et compare approximativement.
+- `_unicode` applique les règles linguistiques, accents et ligatures compris.
+
+La différence n'est pas cosmétique.
+
+    -- base en utf8mb4_unicode_ci
+    SELECT nom FROM salle WHERE nom = 'elodie';   --  Élodie
+
+    -- même base en utf8mb4_bin
+    SELECT nom FROM salle WHERE nom = 'elodie';   --  aucune ligne
+
+La requête est identique, la donnée aussi. Le résultat change.
+
+### C. Ce que ça change en pratique
+
+- Une recherche insensible à la casse en `_ci` trouve `Élodie` en tapant
+  `elodie`, ce qui est le comportement attendu d'un moteur de recherche.
+- Un classement `_bin` place tous les majuscules avant toutes les minuscules, ce
+  qui surprend dans une liste alphabétique.
+- Un tri sur une collation `_general` classe parfois les accents après le `z`.
+- Changer de collation sur une colonne déjà remplie réécrit la colonne et son
+  index : c'est une opération à planifier, pas un réglage anodin.
+
+<a id="01-iii-l-utilisateur-applicatif"></a>
+
+## III. L'utilisateur applicatif
+
+### A. Pourquoi pas root
+
+Le compte `root` administre le serveur : il crée les bases, gère les comptes,
+arrête le service. Il n'a rien à faire dans le code d'une application.
+
+- Un identifiant `root` dans un fichier de configuration finit dans un dépôt, une
+  capture d'écran ou un ticket.
+- Une faille applicative qui s'exécute avec les droits de `root` atteint toutes
+  les bases du serveur, pas seulement la sienne.
+- Un compte dédié peut être révoqué, renommé, limité, sans toucher à
+  l'administration.
+
+C'est le principe du moindre privilège : chaque compte reçoit ce dont il a
+besoin, et rien de plus.
+
+### B. Créer un compte et ses droits
+
+    CREATE USER 'app_reservations'@'localhost' IDENTIFIED BY 'un mot de passe';
+    GRANT SELECT, INSERT, UPDATE, DELETE
+      ON reservations.* TO 'app_reservations'@'localhost';
+    FLUSH PRIVILEGES;
+
+Trois choses à lire dans ces trois lignes.
+
+- `@'localhost'` limite l'origine de la connexion à la machine elle-même.
+- `ON reservations.*` limite la portée au schéma de l'application, et à lui seul.
+- La liste des droits ne contient ni `DROP`, ni `CREATE`, ni `GRANT` :
+  l'application lit et écrit, elle ne modifie pas la structure.
+
+Le mot de passe ne s'écrit jamais dans le code. Il vit dans un fichier local,
+`.env`, qui n'est pas versionné, et une bibliothèque le charge au démarrage.
+
+<a id="01-iv-les-types"></a>
+
+## IV. Les types
+
+### A. Les familles de types
+
+Le type d'une colonne décide de ce qu'elle accepte, de la place qu'elle occupe,
+et de ce que la base refusera.
+
+| Famille | Types | À savoir |
+| --- | --- | --- |
+| Entiers | `TINYINT`, `INT`, `BIGINT` | `INT` s'arrête à 2,1 milliards |
+| Chaînes | `VARCHAR(n)`, `TEXT` | `VARCHAR` est borné, `TEXT` ne l'est pas |
+| Décimaux | `DECIMAL(p,s)`, `FLOAT` | `DECIMAL` est exact, `FLOAT` arrondit |
+| Dates | `DATE`, `DATETIME`, `TIMESTAMP` | `TIMESTAMP` porte un fuseau, pas `DATETIME` |
+| Booléens | `BOOLEAN` | c'est un `TINYINT(1)` |
+| Documents | `JSON` | interrogeable, mais pas indexable comme une colonne |
+
+Pour de l'argent, `DECIMAL` et jamais `FLOAT` : `0.1 + 0.2` ne vaut pas `0.3` en
+virgule flottante, et un total de facture ne supporte pas l'approximation.
+
+Pour un texte long et libre, `TEXT`. Pour un texte court qu'on filtre, `VARCHAR`
+borné, qui permet de poser un index.
+
+### B. Les options de colonne
+
+Le type ne dit pas tout. Quatre options changent l'usage d'une colonne.
+
+- `AUTO_INCREMENT` : la base attribue elle-même la valeur, à chaque insertion.
+- `NOT NULL` : la colonne doit recevoir une valeur, toujours.
+- `DEFAULT` : une valeur de repli s'applique quand on n'en donne pas.
+- `CHECK` : une condition que toute valeur doit satisfaire.
+
+    CREATE TABLE salle (
+      id      INT AUTO_INCREMENT PRIMARY KEY,
+      nom     VARCHAR(80) NOT NULL UNIQUE,
+      etage   INT NULL,
+      places  INT NOT NULL DEFAULT 0,
+      CONSTRAINT places_positives CHECK (places >= 0)
+    );
+
+`etage` accepte `NULL` : tout le monde ne sait pas à quel étage se trouve une
+salle, et l'absence est ici une information légitime.
+
+### C. Ce que le type garantit
+
+Un type garantit ce que **le moteur** en fait. La nuance compte.
+
+- Sur un serveur MariaDB, écrire `'douze'` dans une colonne entière échoue, et le
+  refus est net.
+- Sur une base embarquée plus permissive, la même écriture peut passer sans un
+  mot, et la valeur se retrouver convertie en `0`.
+- Une contrainte `CHECK` est vérifiée à l'écriture, pas à la déclaration.
+- Une longueur `VARCHAR(80)` se contrôle à l'insertion, et ne rallonge pas la
+  colonne.
+
+D'où une habitude : après avoir créé une table, écrire une ligne fausse et
+regarder ce que la base répond. Le message d'erreur dit exactement ce qui est
+protégé.
+
+<a id="01-ce-qu-il-faut-retenir"></a>
+
+## Ce qu'il faut retenir
+
+- Une base vit dans un serveur : le client envoie des requêtes, il ne touche pas
+  les fichiers.
+- Une clé primaire identifie une ligne, une clé étrangère en désigne une autre.
+- La clé étrangère se place du côté « plusieurs », et cette décision se lit dans
+  la phrase métier.
+- Les trois premières formes normales répondent à une seule question : combien
+  d'endroits faudra-t-il corriger quand la valeur changera ?
+- `utf8mb4` et une collation `_unicode_ci` sont le choix par défaut. Le reste se
+  paie en caractères perdus.
+- L'application se connecte avec un compte à elle, limité à sa base et à quatre
+  droits.
+- Un type garantit ce que le moteur en fait. Le vérifier une fois vaut mieux que
+  le supposer.
