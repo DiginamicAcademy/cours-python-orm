@@ -857,7 +857,8 @@ GROUP BY <span class="juste">etage</span>;</pre>
 
 <pre class="sql"><span class="note">-- deux mauvaises façons</span>
 SELECT <span class="faux">etage, nom</span>, <span class="agregat">COUNT(*)</span>   <span class="note">-- nom n'est ni groupé ni agrégé</span>
-FROM salle GROUP BY <span class="faux">etage</span>;
+FROM salle
+GROUP BY <span class="faux">etage</span>;
 
 SELECT <span class="faux">etage</span>, <span class="agregat">COUNT(*)</span>
 FROM salle;   <span class="faux">-- aucun GROUP BY</span></pre>
