@@ -1,4 +1,4 @@
-[← TD 04 - Les jointures](04-td-04-les-jointures.md) · [Sommaire](Readme.md)
+[← Chapitre précédent](04-td-04-les-jointures.md) · [Sommaire](Readme.md) · [Chapitre suivant →](A-Glossaire-et-ressources.md)
 
 # TD-05 - Modifier et supprimer
 
@@ -263,3 +263,7 @@ Cochez ce que vous avez réellement fait, sans complaisance. Une case non coché
 - [ ] Mon `DELETE` en cascade n'a annoncé qu'une ligne, et je sais pourquoi.
 - [ ] J'ai modifié par l'objet en SQLModel, sans écrire d'`UPDATE`.
 - [ ] J'ai écrit une modification en masse, et je peux dire ce qu'elle ne fait pas par rapport à la première.
+
+---
+
+[← Chapitre précédent](04-td-04-les-jointures.md) · [Sommaire](Readme.md) · [Chapitre suivant →](A-Glossaire-et-ressources.md)

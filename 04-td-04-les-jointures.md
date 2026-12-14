@@ -1,4 +1,4 @@
-[← Chapitre précédent](03-td-03-lire-les-premieres-requetes.md) · [Sommaire](Readme.md) · [Chapitre suivant →](A-Glossaire-et-ressources.md)
+[← Chapitre précédent](03-td-03-lire-les-premieres-requetes.md) · [Sommaire](Readme.md) · [Chapitre suivant →](05-td-05-modifier-et-supprimer.md)
 
 # TD-04 - Les jointures
 
@@ -200,4 +200,4 @@ Cochez ce que vous avez réellement fait, sans complaisance. Une case non coché
 
 ---
 
-[← Chapitre précédent](03-td-03-lire-les-premieres-requetes.md) · [Sommaire](Readme.md) · [Chapitre suivant →](A-Glossaire-et-ressources.md)
+[← Chapitre précédent](03-td-03-lire-les-premieres-requetes.md) · [Sommaire](Readme.md) · [Chapitre suivant →](05-td-05-modifier-et-supprimer.md)

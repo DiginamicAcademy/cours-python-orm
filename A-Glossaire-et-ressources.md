@@ -1,4 +1,4 @@
-[← Chapitre précédent](04-td-04-les-jointures.md) · [Sommaire](Readme.md)
+[← Chapitre précédent](05-td-05-modifier-et-supprimer.md) · [Sommaire](Readme.md)
 
 # A - Glossaire et ressources
 
@@ -69,4 +69,4 @@ entre parenthèses est celui qui les travaille.
 
 ---
 
-[← Chapitre précédent](04-td-04-les-jointures.md) · [Sommaire](Readme.md)
+[← Chapitre précédent](05-td-05-modifier-et-supprimer.md) · [Sommaire](Readme.md)
