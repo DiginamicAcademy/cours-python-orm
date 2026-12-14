@@ -521,6 +521,12 @@ SELECT nom, places FROM salle;
 
 ## I. Les opérateurs et les mots-clés
 
+```sql
+SELECT nom, places FROM salle WHERE places >= 10;
+```
+
+- Sans `WHERE`, la requête rend toutes les lignes.
+
 | Opérateur | Ce qu'il fait |
 | --- | --- |
 | `=` | égal à |
@@ -531,12 +537,7 @@ SELECT nom, places FROM salle;
 | `NOT` | inverse la condition |
 | `IN` | la valeur est dans une liste |
 | `BETWEEN` | la valeur est dans un intervalle, bornes comprises |
-
-```sql
-SELECT nom, places FROM salle WHERE places >= 10;
-```
-
-- Sans `WHERE`, la requête rend toutes les lignes.
+| `LIKE` | la valeur suit un motif, `%` pour plusieurs caractères, `_` pour un seul |
 
 ---
 
