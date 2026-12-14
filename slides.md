@@ -226,18 +226,14 @@ CREATE TABLE salle (
 
 ```sql
 CREATE TABLE salle (
-  id      INT AUTO_INCREMENT PRIMARY KEY,
-  nom     VARCHAR(80) NOT NULL UNIQUE,
-  etage   INT NULL,
-  places  INT NOT NULL DEFAULT 0,
-  CONSTRAINT places_positives CHECK (places >= 0)
-) ENGINE=InnoDB;
+  id      INT PRIMARY KEY,
+  nom     VARCHAR(80),
+  etage   INT,
+  places  INT
+);
 ```
 
-- `PRIMARY KEY` : l'identifiant, unique et non nul.
-- `NOT NULL` : la colonne doit recevoir une valeur.
-- `UNIQUE` : deux salles ne peuvent pas porter le même nom.
-- `CHECK` : la base refuse une valeur hors bornes.
+- `PRIMARY KEY` : l'identifiant de la ligne, unique et non nul.
 
 ---
 
