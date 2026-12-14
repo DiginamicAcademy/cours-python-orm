@@ -644,6 +644,25 @@ JOIN salle AS s ON s.id = r.salle_id;
 
 ---
 
+## I. LEFT, avec les données
+
+```sql
+SELECT s.nom, r.id
+FROM salle AS s
+JOIN reservation AS r ON r.salle_id = s.id;
+
+SELECT s.nom, r.id
+FROM salle AS s
+LEFT JOIN reservation AS r ON r.salle_id = s.id;
+```
+
+- Trois salles: A101, B204, C305. Trois réservations, toutes sur A101.
+- Le `JOIN` rend trois lignes, toutes pour A101: les salles sans réservation disparaissent.
+- Le `LEFT JOIN` en rend cinq: les trois réservations, plus B204 et C305 avec `NULL` à droite.
+- La première demande « qui a des réservations », la seconde « toutes les salles, réservées ou non ».
+
+---
+
 ## I. La ligne qui double
 
 Trois réservations dans la salle A101, une requête naïve, et le compte qui ment.
