@@ -867,6 +867,34 @@ FROM salle;   <span class="faux">-- aucun GROUP BY</span></pre>
 
 ---
 
+<!-- _class: serre -->
+
+## II. Filtrer les groupes
+
+```sql
+SELECT etage, COUNT(*), SUM(places)
+FROM salle
+GROUP BY etage
+HAVING SUM(places) > 10;
+```
+
+| etage | COUNT(*) | SUM(places) |
+| --- | --- | --- |
+| 1 | 2 | 18 |
+
+```sql
+SELECT etage, COUNT(*), SUM(places)
+FROM salle
+WHERE places > 5
+GROUP BY etage
+HAVING SUM(places) > 10;
+```
+
+- `WHERE` filtre les lignes avant le regroupement, `HAVING` filtre les groupes après : les deux ne s'échangent pas.
+- L'étage 2 tombe dans les deux cas : sa somme vaut `NULL`, et `NULL > 10` n'est ni vrai ni faux.
+
+---
+
 <!-- _class: intercalaire -->
 <!-- header: "06 - Écrire, protéger, livrer" -->
 <!-- _header: "" -->
