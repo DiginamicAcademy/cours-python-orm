@@ -197,13 +197,13 @@ FLUSH PRIVILEGES;
 ## IV. Les types, et leurs options
 
 - `NOT NULL` : la colonne doit recevoir une valeur.
-- `NULL` : l'absence est autorisée, et devra être traitée partout.
+- Sans `NOT NULL`, l'absence est permise : `NULL` est le défaut, pas une option à déclarer.
 - `DEFAULT` : la valeur existe quand on ne la donne pas.
 
 ```sql
 CREATE TABLE salle (
   nom     VARCHAR(80) NOT NULL UNIQUE,
-  etage   INT NULL,
+  etage   INT,
   places  INT NOT NULL DEFAULT 0,
   CONSTRAINT places_positives CHECK (places >= 0)
 );

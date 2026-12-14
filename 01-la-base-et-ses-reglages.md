@@ -279,10 +279,15 @@ Le type ne dit pas tout. Trois options changent l'usage d'une colonne.
 
     CREATE TABLE salle (
       nom     VARCHAR(80) NOT NULL UNIQUE,
-      etage   INT NULL,
+      etage   INT,
       places  INT NOT NULL DEFAULT 0,
       CONSTRAINT places_positives CHECK (places >= 0)
     );
+
+L'absence de `NOT NULL` suffit à rendre une colonne nullable : écrire `NULL` après
+le type est redondant, puisque c'est le comportement par défaut. `etage` accepte
+donc l'absence sans qu'on ait rien déclaré, et c'est ce qu'on veut ici : tout le
+monde ne sait pas à quel étage se trouve une salle.
 
 `etage` accepte `NULL` : tout le monde ne sait pas à quel étage se trouve une
 salle, et l'absence est ici une information légitime.
