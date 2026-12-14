@@ -1176,3 +1176,13 @@ Le socle persistant du domaine, écrit à la main, sans framework ni test automa
 - L'amorçage des données.
 - Un script qui exécute les sept gestes du cours sur cette base.
 - `verifie.py` au vert.
+
+---
+
+<!-- _class: lead -->
+<!-- _header: "" -->
+<!-- _paginate: false -->
+
+# Fin
+
+## Merci de votre attention
