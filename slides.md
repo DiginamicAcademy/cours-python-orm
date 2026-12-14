@@ -726,24 +726,9 @@ JOIN salle AS s ON s.id = r.salle_id;
 
 <!-- _class: serre -->
 
-## I. LEFT, avec les données
+## I. LEFT et RIGHT, avec les données
 
 <div class="duo">
-<div>
-
-```sql
-SELECT r.id, s.nom, r.debut
-FROM salle AS s
-JOIN reservation AS r ON r.salle_id = s.id;
-```
-
-| r.id | s.nom | r.debut |
-| --- | --- | --- |
-| 1 | A101 | 09:00 |
-| 2 | A101 | 11:00 |
-| 3 | A101 | 14:00 |
-
-</div>
 <div>
 
 ```sql
@@ -761,7 +746,24 @@ LEFT JOIN reservation AS r ON r.salle_id = s.id;
 | **`NULL`** | A102 | **`NULL`** |
 
 </div>
+<div>
+
+```sql
+SELECT r.id, s.nom, r.debut
+FROM salle AS s
+RIGHT JOIN reservation AS r ON r.salle_id = s.id;
+```
+
+| r.id | s.nom | r.debut |
+| --- | --- | --- |
+| 1 | A101 | 09:00 |
+| 2 | A101 | 11:00 |
+| 3 | A101 | 14:00 |
+
 </div>
+</div>
+
+- `LEFT` garde toutes les lignes de gauche, `RIGHT` toutes celles de droite : ici B204 et A102, sans réservation, disparaissent du côté droit.
 
 ---
 
