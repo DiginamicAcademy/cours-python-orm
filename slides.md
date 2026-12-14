@@ -867,19 +867,11 @@ ORDER BY etage;</pre>
 <pre class="sql">SELECT <span class="faux">etage, nom</span>, COUNT(*) AS salles
 FROM salle GROUP BY <span class="faux">etage</span>;</pre>
 
-| etage | nom | salles |
-| --- | --- | --- |
-| 1 | A101 | 2 |
-| 2 | B204 | 1 |
+- `nom` n'est ni groupé ni agrégé : la base prend une des deux salles de l'étage 1, sans le signaler.
 
 <pre class="sql">SELECT <span class="faux">etage</span>, COUNT(*) AS salles
 FROM salle;  <span class="faux">-- aucun GROUP BY</span></pre>
 
-| etage | salles |
-| --- | --- |
-| 1 | 3 |
-
-- `nom` n'est ni groupé ni agrégé : la base prend une des deux salles de l'étage 1, sans le signaler.
 - Avec `ONLY_FULL_GROUP_BY`, les deux requêtes sont refusées, erreur 1055.
 
 ---
