@@ -605,11 +605,38 @@ SELECT nom FROM salle WHERE etage IN (1, 2);
 
 ---
 
+## I. Filtrer autrement
+
+```sql
+SELECT DISTINCT etage FROM salle;
+SELECT nom FROM salle WHERE nom LIKE 'A%';
+```
+
+- `DISTINCT` s'applique au résultat entier, pas à une colonne.
+- `LIKE` compare un motif : `%` remplace une suite de caractères, `_` un seul.
+
+---
+
+## I. Trier et paginer
+
+```sql
+SELECT nom, places FROM salle ORDER BY places DESC, nom ASC;
+SELECT nom FROM salle ORDER BY id LIMIT 10 OFFSET 20;
+```
+
+- Sans `ORDER BY`, l'ordre des lignes n'est pas garanti, même s'il paraît stable.
+- `LIMIT` sans `ORDER BY` ne rend pas « les dix premiers », il rend dix lignes.
+- Une pagination stable se trie sur une colonne unique, l'identifiant.
+
+---
+
 <!-- _class: exercise -->
 
 ## [TD 03 - Lire, les premières requêtes](03-td-03-lire-les-premieres-requetes.md)
 
 ---
+
+<!-- _class: correction -->
 
 ## Ce que devient un SELECT en SQLModel
 
@@ -647,31 +674,6 @@ courtes = ...
 
 - Les trois requêtes de l'exercice 2 du TD, traduites une à une.
 - Même résultat attendu, dans le même ordre : c'est la comparaison qui prouve la traduction.
-
----
-
-## I. Filtrer autrement
-
-```sql
-SELECT DISTINCT etage FROM salle;
-SELECT nom FROM salle WHERE nom LIKE 'A%';
-```
-
-- `DISTINCT` s'applique au résultat entier, pas à une colonne.
-- `LIKE` compare un motif : `%` remplace une suite de caractères, `_` un seul.
-
----
-
-## I. Trier et paginer
-
-```sql
-SELECT nom, places FROM salle ORDER BY places DESC, nom ASC;
-SELECT nom FROM salle ORDER BY id LIMIT 10 OFFSET 20;
-```
-
-- Sans `ORDER BY`, l'ordre des lignes n'est pas garanti, même s'il paraît stable.
-- `LIMIT` sans `ORDER BY` ne rend pas « les dix premiers », il rend dix lignes.
-- Une pagination stable se trie sur une colonne unique, l'identifiant.
 
 ---
 
