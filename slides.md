@@ -1070,6 +1070,31 @@ COMMIT;   -- ou ROLLBACK;
 
 ---
 
+<!-- _class: exercise -->
+
+## [TD 06 - Les transactions](06-td-06-les-transactions.md)
+
+---
+
+<!-- _class: correction -->
+
+## Correction - Une transaction, écrite en SQLModel
+
+```python
+with Session(engine) as session:
+    album = Album(titre="Time Out", annee=1959)
+    session.add(album)
+    session.flush()
+    session.add(Piste(titre="Take Five", duree=324, album_id=album.id))
+    session.commit()
+```
+
+- La session **est** la transaction : il n'y a pas de `START TRANSACTION` à écrire.
+- Sortir du `with` sans `commit` annule : le `rollback` est implicite.
+- Chaque `commit` en referme une et en ouvre une autre, ce qui suit n'est plus dans la même.
+
+---
+
 <!-- _class: intercalaire -->
 <!-- header: "08 - Ce que la base fait pour aller vite" -->
 <!-- _header: "" -->
