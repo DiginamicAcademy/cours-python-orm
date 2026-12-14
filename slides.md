@@ -98,11 +98,9 @@ footer: "![height:20px](assets/Logo-diginamic-color-blk.png)"
 
 ### A. En SQL
 
+![h:330](assets/deck/schema-vocabulaire.svg)
+
 - Un SGBD est un serveur : il écoute, authentifie, sauvegarde.
-- Table, ligne, colonne.
-- Clé primaire : elle identifie une ligne.
-- Clé étrangère : elle en désigne une dans une autre table.
-- La cardinalité se lit dans la phrase métier.
 - Normalisation : données atomiques, sans dépendance partielle ni transitive.
 
 ---
