@@ -330,9 +330,8 @@ ALTER TABLE reservation
 
 ```sql
 INSERT INTO salle VALUES (1, 'A101', 1, 12);
-INSERT INTO salle (id, nom, etage, places) VALUES
-  (2, 'A102', 1, 6),
-  (3, 'B204', 2, 8);
+INSERT INTO salle (id, nom, etage, places) VALUES (2, 'A102', 1, 6);
+INSERT INTO salle (id, nom, etage) VALUES (3, 'B204', 2);
 ```
 
 - Sans la liste des colonnes, les valeurs suivent l'ordre du schéma, et rien ne le rappelle.
@@ -495,7 +494,7 @@ with Session(engine) as session:
 <tbody>
 <tr><td>1</td><td>A101</td><td>1</td><td>12</td></tr>
 <tr><td>2</td><td>A102</td><td>1</td><td>6</td></tr>
-<tr><td>3</td><td>B204</td><td>2</td><td>8</td></tr>
+<tr><td>3</td><td>B204</td><td>2</td><td><code>NULL</code></td></tr>
 </tbody>
 </table>
 </div>
@@ -705,7 +704,7 @@ LEFT JOIN reservation r ON r.salle_id = s.id;
 | 1 | A101 | 1 | 12 | 2 | 1 | 11:00 | 12:00 |
 | 1 | A101 | 1 | 12 | 3 | 1 | 14:00 | 15:00 |
 | 2 | A102 | 1 | 6 | `NULL` | `NULL` | `NULL` | `NULL` |
-| 3 | B204 | 2 | 8 | `NULL` | `NULL` | `NULL` | `NULL` |
+| 3 | B204 | 2 | `NULL` | `NULL` | `NULL` | `NULL` | `NULL` |
 
 ---
 
@@ -851,7 +850,7 @@ FROM salle;
 
 | moyenne | MIN(places) | MAX(places) |
 | --- | --- | --- |
-| 8.6667 | 6 | 12 |
+| 9.0000 | 6 | 12 |
 
 ---
 
