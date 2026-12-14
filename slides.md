@@ -293,7 +293,7 @@ INSERT INTO salle (id, nom, etage, places) VALUES (4, 'D406', 4, 6);
 ```sql
 -- avec AUTO_INCREMENT : la base attribue
 CREATE TABLE salle (
-  id     INT PRIMARY KEY AUTO_INCREMENT,  -- INT : l'index compare des nombres
+  id     INT PRIMARY KEY AUTO_INCREMENT,
   nom    VARCHAR(80),
   etage  INT,
   places INT
@@ -315,6 +315,22 @@ INSERT INTO salle (nom, etage, places) VALUES ('D406', 4, 6);
 - L'arbre B+ porte cette dichotomie sans liste plate : le coût reste logarithmique.
 - Un `INT` se compare en un coup et pèse 4 octets ; un `VARCHAR(80)`, jusqu'à 80.
 - Chaque index coûte à l'écriture : il se met à jour à chaque `INSERT`, `UPDATE`, `DELETE`.
+
+---
+
+## I. Créer une table, la recherche dichotomique
+
+Chercher `6` dans `1 2 3 4 5 6 7 8` :
+
+| Étape | Ce qu'on compare | Ce qui reste |
+| --- | --- | --- |
+| 1 | le milieu, `4` | `5 6 7 8` |
+| 2 | le milieu, `6` | trouvé |
+
+- Chaque comparaison écarte la moitié des valeurs restantes.
+- Huit valeurs : 3 comparaisons au pire. Un million : 20.
+- Un balayage des mêmes lignes en demande un million.
+- Sur une liste non triée, la dichotomie ne peut pas conclure.
 
 ---
 
