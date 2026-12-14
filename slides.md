@@ -415,6 +415,15 @@ La complexité dit comment le travail grandit avec les données, pas en combien 
 - Chaque `INSERT`, `UPDATE`, `DELETE` met à jour tous les index de la table.
 - On indexe ce qu'on filtre, trie ou joint, jamais tout : `salle_id` et `debut` sur `reservation`, et pas `id`, déjà clé primaire.
 
+| Ce qui est stocké | Détail | Valeurs |
+| --- | --- | --- |
+| la table | 4 colonnes × 10 lignes | 40 |
+| premier index | 10 valeurs + 10 pointeurs | 20 |
+| second index | 10 valeurs + 10 pointeurs | 20 |
+| total | table et index | 80 |
+
+Une table de quatre colonnes et dix lignes, avec deux index : 80 valeurs au lieu de 40, le double.
+
 ---
 
 ## II. Ce que la base refuse
