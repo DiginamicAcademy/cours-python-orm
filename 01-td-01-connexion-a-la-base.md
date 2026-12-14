@@ -1,4 +1,4 @@
-[← Chapitre précédent](01-la-base-et-ses-reglages.md) · [Sommaire](Readme.md)
+[← Chapitre précédent](01-modeliser-une-base.md) · [Sommaire](Readme.md) · [Chapitre suivant →](02-sqlmodel-tables-et-relations.md)
 
 # TD-01 - Connexion à la base
 
@@ -283,4 +283,4 @@ Enfin, l'adresse construite n'est jamais affichée avec le mot de passe. Un jour
 
 ---
 
-[← Chapitre précédent](01-la-base-et-ses-reglages.md) · [Sommaire](Readme.md)
+[← Chapitre précédent](01-modeliser-une-base.md) · [Sommaire](Readme.md) · [Chapitre suivant →](02-sqlmodel-tables-et-relations.md)

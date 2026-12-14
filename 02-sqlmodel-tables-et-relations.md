@@ -1,4 +1,4 @@
-[← Chapitre précédent](01-modeliser-une-base.md) · [Sommaire](Readme.md) · [Chapitre suivant →](03-persister-et-interroger.md)
+[← Chapitre précédent](01-td-01-connexion-a-la-base.md) · [Sommaire](Readme.md) · [Chapitre suivant →](03-persister-et-interroger.md)
 
 # 02 - SQLModel : tables et relations
 
@@ -1013,4 +1013,4 @@ qui s'en sert.
 
 ---
 
-[← Chapitre précédent](01-modeliser-une-base.md) · [Sommaire](Readme.md) · [Chapitre suivant →](03-persister-et-interroger.md)
+[← Chapitre précédent](01-td-01-connexion-a-la-base.md) · [Sommaire](Readme.md) · [Chapitre suivant →](03-persister-et-interroger.md)
