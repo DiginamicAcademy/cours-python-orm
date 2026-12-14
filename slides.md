@@ -750,31 +750,22 @@ LEFT JOIN reservation r ON r.salle_id = s.id;
 
 ## I. La ligne qui double
 
-Trois réservations dans la salle A101, et le compte qui ment.
+Trois réservations dans la salle A101, une seule salle dans le résultat.
 
 ```sql
-SELECT s.nom, COUNT(*) AS lignes
-FROM salle AS s
-JOIN reservation AS r ON r.salle_id = s.id
-GROUP BY s.nom;
-```
-
-| nom | lignes |
-| --- | --- |
-| A101 | 3 |
-
-```sql
-SELECT COUNT(*) AS total
+SELECT s.id, s.nom, r.id
 FROM salle AS s
 JOIN reservation AS r ON r.salle_id = s.id;
 ```
 
-| total |
-| --- |
-| 3 |
+| s.id | s.nom | r.id |
+| --- | --- | --- |
+| 1 | A101 | 1 |
+| 1 | A101 | 2 |
+| 1 | A101 | 3 |
 
-- La jointure duplique la ligne de gauche à chaque correspondance.
-- Pour compter des salles, compter `DISTINCT s.id`.
+- La jointure répète la ligne de gauche à chaque correspondance.
+- Le résultat compte des correspondances, pas des salles : `DISTINCT s.id, s.nom` les ramène une seule fois.
 
 ---
 
