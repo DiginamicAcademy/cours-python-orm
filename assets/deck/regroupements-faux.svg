@@ -6,8 +6,8 @@
   <rect x="20" y="20" width="470" height="360" rx="14" fill="#ffffff" stroke="#c9c9d6" stroke-width="2"/>
   <text x="42" y="54" font-family="Segoe UI, Noto Sans, sans-serif" font-size="20" font-weight="700" fill="#1f2328">nom n'est pas groupé</text>
   <rect x="36" y="70" width="438" height="82" rx="8" fill="#f2f2f7"/>
-  <text x="50" y="100" font-family="Cascadia Mono, DejaVu Sans Mono, monospace" font-size="15"><tspan fill="#1f2328">SELECT etage, </tspan><tspan fill="#b3261e" font-weight="700">nom</tspan><tspan fill="#1f2328">, COUNT(*) AS salles</tspan></text>
-  <text x="50" y="126" font-family="Cascadia Mono, DejaVu Sans Mono, monospace" font-size="15"><tspan fill="#1f2328">FROM salle GROUP BY etage;</tspan></text>
+  <text x="50" y="100" font-family="Cascadia Mono, DejaVu Sans Mono, monospace" font-size="15"><tspan fill="#1f2328">SELECT </tspan><tspan fill="#b3261e" font-weight="700">etage, nom</tspan><tspan fill="#1f2328">, COUNT(*) AS salles</tspan></text>
+  <text x="50" y="126" font-family="Cascadia Mono, DejaVu Sans Mono, monospace" font-size="15"><tspan fill="#1f2328">FROM salle GROUP BY </tspan><tspan fill="#b3261e" font-weight="700">etage</tspan><tspan fill="#1f2328">;</tspan></text>
   <rect x="36" y="172" width="146" height="30" fill="#eceafa" stroke="#c9c9d6" stroke-width="1"/>
   <text x="109" y="193" font-family="Segoe UI, Noto Sans, sans-serif" font-size="15" font-weight="700" fill="#7c5ce6" text-anchor="middle">etage</text>
   <rect x="182" y="172" width="146" height="30" fill="#eceafa" stroke="#c9c9d6" stroke-width="1"/>
