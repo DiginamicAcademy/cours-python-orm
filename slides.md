@@ -45,6 +45,8 @@ style: |
   section .demo code { font-size: 0.95em; }
   section .demo strong { color: inherit; }
   section.correction { border-top: 10px solid #67b26f; }
+  section.serre table { font-size: 0.78em; }
+  section.serre th, section.serre td { padding: 2px 10px; }
   .hljs-keyword, .hljs-built_in { color: #8261f1; }
   .hljs-string { color: #298b52; }
   .hljs-number { color: #d24e45; }
@@ -646,25 +648,31 @@ JOIN salle AS s ON s.id = r.salle_id;
 
 ---
 
+<!-- _class: serre -->
+
 ## I. LEFT, avec les données
 
 ```sql
-SELECT s.nom, r.id
-FROM salle AS s JOIN reservation AS r ON r.salle_id = s.id;
+SELECT s.nom, r.id FROM salle s JOIN reservation r ON r.salle_id = s.id;
 ```
+
+| nom | id |
+| --- | --- |
+| A101 | 1 |
+| A101 | 2 |
+| A101 | 3 |
 
 ```sql
-SELECT s.nom, r.id
-FROM salle AS s LEFT JOIN reservation AS r ON r.salle_id = s.id;
+SELECT s.nom, r.id FROM salle s LEFT JOIN reservation r ON r.salle_id = s.id;
 ```
 
-| `JOIN` | `LEFT JOIN` |
+| nom | id |
 | --- | --- |
-| A101, 1 | A101, 1 |
-| A101, 2 | A101, 2 |
-| A101, 3 | A101, 3 |
-|  | B204, `NULL` |
-|  | C305, `NULL` |
+| A101 | 1 |
+| A101 | 2 |
+| A101 | 3 |
+| B204 | NULL |
+| C305 | NULL |
 
 ---
 
