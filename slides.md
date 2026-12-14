@@ -241,7 +241,7 @@ CREATE TABLE salle (
 
 ```sql
 CREATE TABLE reservation (
-  id       INT AUTO_INCREMENT PRIMARY KEY,
+  id       INT PRIMARY KEY,
   salle_id INT,
   debut    DATETIME,
   fin      DATETIME,
@@ -270,15 +270,15 @@ CREATE TABLE reservation (
 ## II. Insérer
 
 ```sql
-INSERT INTO salle (nom, etage, places) VALUES ('A101', 1, 12);
-INSERT INTO salle (nom, etage, places) VALUES
-  ('B204', 2, 8),
-  ('C305', 3, 20);
+INSERT INTO salle (id, nom, etage, places) VALUES (1, 'A101', 1, 12);
+INSERT INTO salle (id, nom, etage, places) VALUES
+  (2, 'B204', 2, 8),
+  (3, 'C305', 3, 20);
 ```
 
 - Les colonnes sont nommées : l'ordre du schéma peut changer, l'insertion reste juste.
-- `id` n'apparaît pas, la base l'attribue.
-- `debut` et `fin` sont obligatoires, `etage` accepte `NULL`.
+- L'identifiant s'écrit à la main, la base ne l'invente pas.
+- Une colonne omise prend sa valeur par défaut, ou `NULL` si elle l'accepte.
 
 ---
 
