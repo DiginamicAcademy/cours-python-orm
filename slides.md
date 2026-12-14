@@ -804,10 +804,10 @@ WHERE etage <> 1;
 ---
 
 <!-- _class: intercalaire -->
-<!-- header: "05 - Lire : agréger" -->
+<!-- header: "05 - Lire : agréger et grouper" -->
 <!-- _header: "" -->
 
-# 05 - Lire : agréger
+# 05 - Lire : agréger et grouper
 
 ## Compter, grouper, résumer
 
