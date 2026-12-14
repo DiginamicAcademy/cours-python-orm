@@ -237,11 +237,37 @@ CREATE TABLE salle (
 
 ---
 
+## I. Créer une table, l'identifiant
+
+```sql
+-- sans : l'application choisit l'identifiant
+SELECT MAX(id) + 1 FROM salle;
+INSERT INTO salle (id, nom, etage, places) VALUES (4, 'D406', 4, 6);
+
+-- avec : la base l'attribue
+CREATE TABLE salle (
+  id     INT PRIMARY KEY AUTO_INCREMENT,
+  nom    VARCHAR(80),
+  etage  INT,
+  places INT
+);
+INSERT INTO salle (nom, etage, places) VALUES ('D406', 4, 6);
+```
+
+- Sans `AUTO_INCREMENT`, c'est l'application qui choisit : elle lit le maximum.
+- Deux écritures simultanées lisent le même maximum, l'une échoue en doublon.
+- Une ligne supprimée laisse un trou, que le calcul suivant réutilise.
+- Avec `AUTO_INCREMENT`, la base tient le compteur et attribue à l'`INSERT`.
+- La colonne s'omet alors, et l'identifiant se relit par `LAST_INSERT_ID()`.
+- Un identifiant sans signification ne change jamais, contrairement au nom.
+
+---
+
 ## I. Créer une table, la clé étrangère
 
 ```sql
 CREATE TABLE reservation (
-  id       INT PRIMARY KEY,
+  id       INT PRIMARY KEY AUTO_INCREMENT,
   salle_id INT,
   debut    DATETIME,
   fin      DATETIME,
@@ -263,7 +289,7 @@ CREATE TABLE reservation (
 
 ```sql
 CREATE TABLE reservation (
-  id       INT PRIMARY KEY,
+  id       INT PRIMARY KEY AUTO_INCREMENT,
   salle_id INT,
   debut    DATETIME,
   fin      DATETIME
@@ -282,14 +308,14 @@ ALTER TABLE reservation
 ## II. Insérer
 
 ```sql
-INSERT INTO salle (id, nom, etage, places) VALUES (1, 'A101', 1, 12);
-INSERT INTO salle (id, nom, etage, places) VALUES
-  (2, 'B204', 2, 8),
-  (3, 'C305', 3, 20);
+INSERT INTO salle (nom, etage, places) VALUES ('A101', 1, 12);
+INSERT INTO salle (nom, etage, places) VALUES
+  ('B204', 2, 8),
+  ('C305', 3, 20);
 ```
 
 - Les colonnes sont nommées : l'ordre du schéma peut changer, l'insertion reste juste.
-- L'identifiant s'écrit à la main, la base ne l'invente pas.
+- L'identifiant s'omet : la base l'attribue, la colonne est `AUTO_INCREMENT`.
 - Une colonne omise prend sa valeur par défaut, ou `NULL` si elle l'accepte.
 
 ---
@@ -310,12 +336,14 @@ SELECT nom, places FROM salle WHERE etage = 3;
 
 ## II. Ce que la base refuse
 
+![h:155](assets/deck/schema-erreurs.svg)
+
 | Ce qu'on essaie | Contrainte | Ce qui revient |
 | --- | --- | --- |
 | `INSERT INTO salle (nom) VALUES ('A101')` | UNIQUE | `Duplicate entry 'A101' for key 'nom'` |
 | `INSERT INTO salle (nom, places) VALUES ('D1', -3)` | CHECK | `Check constraint 'places_positives' is violated` |
 | `INSERT INTO reservation (salle_id) VALUES (99)` | FOREIGN KEY | la salle 99 n'existe pas |
-| `INSERT INTO salle (id, nom) VALUES (NULL, 'D1')` | PRIMARY KEY | `Column 'id' cannot be null` |
+| `INSERT INTO salle (id, nom) VALUES (1, 'D1')` | PRIMARY KEY | `Duplicate entry '1' for key 'PRIMARY'` |
 
 ---
 
