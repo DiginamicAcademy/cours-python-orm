@@ -282,7 +282,7 @@ CREATE TABLE salle (
 
 ```sql
 -- sans : l'application choisit l'identifiant
-SELECT MAX(id) + 1 FROM salle;
+SELECT COALESCE(MAX(id), 0) + 1 FROM salle;   -- rend 4
 INSERT INTO salle (id, nom, etage, places) VALUES (4, 'D406', 4, 6);
 
 -- avec : la base l'attribue
@@ -295,11 +295,11 @@ CREATE TABLE salle (
 INSERT INTO salle (nom, etage, places) VALUES ('D406', 4, 6);
 ```
 
-- Sans `AUTO_INCREMENT`, c'est l'application qui choisit : elle lit le maximum.
+- Sans `AUTO_INCREMENT`, l'application choisit : elle lit le maximum et ajoute un.
+- Sur une table vide, `MAX(id)` vaut `NULL` : `COALESCE` le remplace par zéro.
 - Deux écritures simultanées lisent le même maximum, l'une échoue en doublon.
 - Une ligne supprimée laisse un trou, que le calcul suivant réutilise.
-- Avec `AUTO_INCREMENT`, la base tient le compteur et attribue à l'`INSERT`.
-- La colonne s'omet alors, et l'identifiant se relit par `LAST_INSERT_ID()`.
+- Avec `AUTO_INCREMENT`, la base tient le compteur, et `LAST_INSERT_ID()` rend la valeur.
 - Un identifiant sans signification ne change jamais, contrairement au nom.
 
 ---
