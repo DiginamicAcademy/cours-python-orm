@@ -413,6 +413,16 @@ La complexité ne dit pas combien de secondes une requête prend, mais comment s
 
 ---
 
+## II. Les index ne sont pas gratuits
+
+- Un index est une seconde structure : la base garde à part la liste triée des valeurs, avec le pointeur vers chaque ligne.
+- Une colonne indexée est donc écrite deux fois, une fois dans la table, une fois dans l'index — c'est presque une copie de la base.
+- Chaque `INSERT`, `UPDATE` ou `DELETE` met à jour tous les index de la table : plus il y en a, plus les écritures ralentissent.
+- On indexe ce qu'on filtre, trie ou joint : sur `reservation`, `salle_id` pour la jointure et `debut` pour les dates.
+- On n'indexe pas `id`, déjà clé primaire, ni une colonne qu'on ne filtre jamais.
+
+---
+
 ## II. Ce que la base refuse
 
 ![h:155](assets/deck/schema-erreurs.svg)
