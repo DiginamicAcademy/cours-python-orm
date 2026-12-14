@@ -245,4 +245,4 @@ Une table de liaison n'a pas à être déclarée comme une relation dans SQLMode
 
 ---
 
-[← Chapitre précédent](06-td-06-les-transactions.md) · [Sommaire](Readme.md) · [Chapitre suivant →](A-Glossaire-et-ressources.md)
+[← Chapitre précédent](05-td-05-modifier-et-supprimer.md) · [Sommaire](Readme.md) · [Chapitre suivant →](07-td-07-les-transactions.md)
