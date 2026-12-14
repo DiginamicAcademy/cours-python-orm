@@ -530,7 +530,7 @@ SELECT nom, places FROM salle;
 ## I. Les opérateurs et les mots-clés
 
 ```sql
-SELECT nom, places FROM salle WHERE places >= 10;
+SELECT nom, places FROM salle WHERE nom = 'A101';
 ```
 
 - Sans `WHERE`, la requête rend toutes les lignes.
