@@ -1,4 +1,4 @@
-[← Chapitre précédent](05-td-05-modifier-et-supprimer.md) · [Sommaire](Readme.md) · [Chapitre suivant →](A-Glossaire-et-ressources.md)
+[← Chapitre précédent](05-td-05-modifier-et-supprimer.md) · [Sommaire](Readme.md) · [Chapitre suivant →](07-td-07-les-relations-n-n.md)
 
 # TD-06 - Les transactions
 
@@ -221,4 +221,4 @@ Cochez ce que vous avez réellement fait, sans complaisance. Une case non coché
 
 ---
 
-[← Chapitre précédent](05-td-05-modifier-et-supprimer.md) · [Sommaire](Readme.md) · [Chapitre suivant →](A-Glossaire-et-ressources.md)
+[← Chapitre précédent](05-td-05-modifier-et-supprimer.md) · [Sommaire](Readme.md) · [Chapitre suivant →](07-td-07-les-relations-n-n.md)

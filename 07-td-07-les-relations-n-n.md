@@ -1,4 +1,4 @@
-[← TD 06 - Les transactions](06-td-06-les-transactions.md) · [Sommaire](Readme.md)
+[← Chapitre précédent](06-td-06-les-transactions.md) · [Sommaire](Readme.md) · [Chapitre suivant →](A-Glossaire-et-ressources.md)
 
 # TD-07 - Créer et interroger une relation N..N
 
@@ -242,3 +242,7 @@ Une table de liaison n'a pas à être déclarée comme une relation dans SQLMode
 - [ ] J'ai compté les albums à plusieurs artistes avec `GROUP BY` et `HAVING`.
 - [ ] Mes trois modèles SQLModel portent la clé composée.
 - [ ] J'ai lu à travers la liaison avec deux `.join` enchaînés.
+
+---
+
+[← Chapitre précédent](06-td-06-les-transactions.md) · [Sommaire](Readme.md) · [Chapitre suivant →](A-Glossaire-et-ressources.md)
