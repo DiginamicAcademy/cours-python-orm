@@ -494,6 +494,26 @@ with Session(engine) as session:
 
 ---
 
+## Les données du cours
+
+`salle`
+
+| id | nom | etage | places |
+| --- | --- | --- | --- |
+| 1 | A101 | 1 | 12 |
+| 2 | B204 | 2 | 8 |
+| 3 | C305 | 3 | 20 |
+
+`reservation`
+
+| id | salle_id | debut | fin |
+| --- | --- | --- | --- |
+| 1 | 1 | 09:00 | 10:00 |
+| 2 | 1 | 11:00 | 12:00 |
+| 3 | 1 | 14:00 | 15:00 |
+
+---
+
 ## I. La forme d'une requête
 
 ```sql
