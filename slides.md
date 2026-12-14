@@ -1150,27 +1150,6 @@ ORDER BY s.nom;
 
 ---
 
-## III. Ce que la liaison entraîne
-
-```sql
-DELETE FROM equipement WHERE id = 1;   -- refusé : deux salles le portent
-
-ALTER TABLE salle_equipement DROP FOREIGN KEY fk_se_equipement;
-
-ALTER TABLE salle_equipement
-  ADD CONSTRAINT fk_se_equipement
-  FOREIGN KEY (equipement_id) REFERENCES equipement(id)
-  ON DELETE CASCADE;
-
-DELETE FROM equipement WHERE id = 1;   -- 1 ligne, et les 2 liaisons
-```
-
-- La liaison est ce qui retient : un équipement ne part pas tant qu'une salle le porte.
-- En cascade, les lignes de liaison partent et les salles restent.
-- La cascade se pose des deux côtés, sinon la moitié du graphe bloque l'autre.
-
----
-
 ## Aparté - le One to One
 
 ```sql
