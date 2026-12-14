@@ -152,6 +152,7 @@ docker compose up -d
 CREATE DATABASE reservations
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_general_ci;
+-- utf8mb4 : jusqu'à 4 octets par caractère
 ```
 
 ```sql
