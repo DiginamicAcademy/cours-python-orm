@@ -503,8 +503,8 @@ HAVING          -- les groupes gardés
 | --- | --- |
 | `ORDER BY` | trie le résultat ; sans lui, l'ordre n'est pas garanti |
 | `LIMIT` | borne le nombre de lignes rendues |
-| `OFFSET` | saute des lignes avant de rendre |
-| `LIMIT m, n` | forme MariaDB : saute `m` lignes, en rend `n` |
+| `OFFSET` | saute des lignes avant de rendre, dans la plupart des bases |
+| `LIMIT m, n` | propre à MySQL et MariaDB : saute `m` lignes, en rend `n` |
 
 ---
 
