@@ -254,14 +254,12 @@ CREATE TABLE reservation (
 - La base refuse une réservation dont la salle n'existe pas.
 - Elle se place du côté « plusieurs » : une salle, plusieurs réservations.
 - Son nom dit les deux tables : `fk_reservation_salle`.
+- Une contrainte se nomme, sinon la base en invente un illisible.
+- Elle se vérifie **à chaque écriture**, pas au moment de la déclaration.
 
 ---
 
 ## I. Créer une table, les contraintes
-
-- Une contrainte se nomme, sinon la base en invente un illisible.
-- Elle se vérifie **à chaque écriture**, pas au moment de la déclaration.
-- `UNIQUE` crée un index : il accélère la recherche de ce nom.
 
 ```sql
 CREATE TABLE reservation (
@@ -276,7 +274,8 @@ ALTER TABLE reservation
   FOREIGN KEY (salle_id) REFERENCES salle(id);
 ```
 
-> Une contrainte qui n'a pas de nom s'appelle `salle_chk_1`, et personne ne sait ce qu'elle protège.
+- Déclarer la clé à part permet de créer les tables dans n'importe quel ordre.
+- Deux tables qui se référencent ne peuvent pas se créer d'un coup : la seconde attend la première.
 
 ---
 
