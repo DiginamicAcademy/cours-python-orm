@@ -1,4 +1,4 @@
-[← Chapitre précédent](03-persister-et-interroger.md) · [Sommaire](Readme.md) · [Chapitre suivant →](04-td-04-les-jointures.md)
+[← TD précédent](TD-02-creer-deux-tables-et-les-remplir.md) · [Sommaire](../Readme.md) · [TD suivant →](TD-04-les-jointures.md)
 
 # TD-03 - Lire, les premières requêtes
 
@@ -16,7 +16,7 @@ Ce TD ne crée rien et ne remplit rien : il lit. Vous reprenez les tables du TD 
 - écrire la même lecture en SQLModel, avec `select` et `where` ;
 - dire, pour chaque requête, combien de lignes elle doit rendre et pourquoi.
 
-> 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
+> 📖 Vocabulaire et acronymes : [glossaire du cours](../A-Glossaire-et-ressources.md).
 
 ## Sommaire
 
@@ -244,4 +244,4 @@ Cochez ce que vous avez réellement fait, sans complaisance. Une case non coché
 
 ---
 
-[← Chapitre précédent](03-persister-et-interroger.md) · [Sommaire](Readme.md) · [Chapitre suivant →](04-td-04-les-jointures.md)
+[← TD précédent](TD-02-creer-deux-tables-et-les-remplir.md) · [Sommaire](../Readme.md) · [TD suivant →](TD-04-les-jointures.md)

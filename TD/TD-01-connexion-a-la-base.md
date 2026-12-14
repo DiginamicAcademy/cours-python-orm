@@ -1,4 +1,4 @@
-[← Chapitre précédent](01-modeliser-une-base.md) · [Sommaire](Readme.md) · [Chapitre suivant →](02-sqlmodel-tables-et-relations.md)
+[← Chapitre précédent](../01-la-base-et-ses-reglages.md) · [Sommaire](../Readme.md) · [TD suivant →](TD-02-creer-deux-tables-et-les-remplir.md)
 
 # TD-01 - Connexion à la base
 
@@ -16,7 +16,7 @@ Ce TD ne vous demande pas encore d'écrire du SQL utile. Il vous demande de prou
 - sortir la chaîne de connexion du code et la mettre dans un fichier ignoré par git ;
 - construire un moteur de connexion et prouver qu'il atteint réellement la base.
 
-> 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
+> 📖 Vocabulaire et acronymes : [glossaire du cours](../A-Glossaire-et-ressources.md).
 
 ## Sommaire
 
@@ -283,4 +283,4 @@ Enfin, l'adresse construite n'est jamais affichée avec le mot de passe. Un jour
 
 ---
 
-[← Chapitre précédent](01-modeliser-une-base.md) · [Sommaire](Readme.md) · [Chapitre suivant →](02-sqlmodel-tables-et-relations.md)
+[← Chapitre précédent](../01-la-base-et-ses-reglages.md) · [Sommaire](../Readme.md) · [TD suivant →](TD-02-creer-deux-tables-et-les-remplir.md)

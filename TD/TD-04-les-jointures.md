@@ -1,4 +1,4 @@
-[← Chapitre précédent](03-td-03-lire-les-premieres-requetes.md) · [Sommaire](Readme.md) · [Chapitre suivant →](05-td-05-modifier-et-supprimer.md)
+[← TD précédent](TD-03-lire-les-premieres-requetes.md) · [Sommaire](../Readme.md) · [TD suivant →](TD-05-modifier-et-supprimer.md)
 
 # TD-04 - Les jointures
 
@@ -15,7 +15,7 @@ Ce TD croise deux tables. Vous savez déjà lire une table ; vous allez maintena
 - écrire une jointure externe et dire quelles lignes elle ajoute ;
 - compter par album, y compris pour un album sans piste.
 
-> 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
+> 📖 Vocabulaire et acronymes : [glossaire du cours](../A-Glossaire-et-ressources.md).
 
 ## Sommaire
 
@@ -200,4 +200,4 @@ Cochez ce que vous avez réellement fait, sans complaisance. Une case non coché
 
 ---
 
-[← Chapitre précédent](03-td-03-lire-les-premieres-requetes.md) · [Sommaire](Readme.md) · [Chapitre suivant →](05-td-05-modifier-et-supprimer.md)
+[← TD précédent](TD-03-lire-les-premieres-requetes.md) · [Sommaire](../Readme.md) · [TD suivant →](TD-05-modifier-et-supprimer.md)

@@ -1,4 +1,4 @@
-[← Chapitre précédent](05-td-05-modifier-et-supprimer.md) · [Sommaire](Readme.md) · [Chapitre suivant →](07-td-07-les-transactions.md)
+[← TD précédent](TD-05-modifier-et-supprimer.md) · [Sommaire](../Readme.md) · [TD suivant →](TD-07-les-transactions.md)
 
 # TD-06 - Créer et interroger une relation N..N
 
@@ -15,7 +15,7 @@ Le TD précédent ajoutait des lignes. Celui-ci ajoute une relation. Un album pe
 - écrire la même chose en SQLModel, modèle de liaison compris ;
 - requêter à travers la liaison, en SQL comme en Python.
 
-> 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
+> 📖 Vocabulaire et acronymes : [glossaire du cours](../A-Glossaire-et-ressources.md).
 
 ## Sommaire
 
@@ -245,4 +245,4 @@ Une table de liaison n'a pas à être déclarée comme une relation dans SQLMode
 
 ---
 
-[← Chapitre précédent](05-td-05-modifier-et-supprimer.md) · [Sommaire](Readme.md) · [Chapitre suivant →](07-td-07-les-transactions.md)
+[← TD précédent](TD-05-modifier-et-supprimer.md) · [Sommaire](../Readme.md) · [TD suivant →](TD-07-les-transactions.md)

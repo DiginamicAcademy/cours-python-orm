@@ -231,7 +231,7 @@ CREATE TABLE salle (
 
 <!-- _class: exercise -->
 
-## [TD 01 - Connexion à la base](01-td-01-connexion-a-la-base.md)
+## [TD 01 - Connexion à la base](TD/TD-01-connexion-a-la-base.md)
 
 ---
 
@@ -417,7 +417,7 @@ ALTER TABLE salle ADD CONSTRAINT etage_borne CHECK (etage BETWEEN 0 AND 5);
 
 <!-- _class: exercise -->
 
-## [TD 02 - Créer deux tables et les remplir](02-td-02-creer-deux-tables-et-les-remplir.md)
+## [TD 02 - Créer deux tables et les remplir](TD/TD-02-creer-deux-tables-et-les-remplir.md)
 
 ---
 
@@ -633,7 +633,7 @@ SELECT nom FROM salle ORDER BY id LIMIT 10 OFFSET 20;
 
 <!-- _class: exercise -->
 
-## [TD 03 - Lire, les premières requêtes](03-td-03-lire-les-premieres-requetes.md)
+## [TD 03 - Lire, les premières requêtes](TD/TD-03-lire-les-premieres-requetes.md)
 
 ---
 
@@ -916,7 +916,7 @@ HAVING SUM(places) > 20
 
 <!-- _class: exercise -->
 
-## [TD 04 - Les jointures](04-td-04-les-jointures.md)
+## [TD 04 - Les jointures](TD/TD-04-les-jointures.md)
 
 ---
 
@@ -1007,7 +1007,7 @@ ALTER TABLE reservation
 
 <!-- _class: exercise -->
 
-## [TD 05 - Modifier et supprimer](05-td-05-modifier-et-supprimer.md)
+## [TD 05 - Modifier et supprimer](TD/TD-05-modifier-et-supprimer.md)
 
 ---
 
@@ -1171,7 +1171,7 @@ CREATE TABLE facture (
 
 <!-- _class: exercise -->
 
-## [TD 06 - Créer et interroger une relation N..N](06-td-06-les-relations-n-n.md)
+## [TD 06 - Créer et interroger une relation N..N](TD/TD-06-les-relations-n-n.md)
 
 ---
 
@@ -1237,7 +1237,7 @@ COMMIT;   -- ou ROLLBACK;
 
 <!-- _class: exercise -->
 
-## [TD 07 - Les transactions](07-td-07-les-transactions.md)
+## [TD 07 - Les transactions](TD/TD-07-les-transactions.md)
 
 ---
 

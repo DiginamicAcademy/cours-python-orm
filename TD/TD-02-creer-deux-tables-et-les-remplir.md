@@ -1,4 +1,4 @@
-[← Chapitre précédent](02-sqlmodel-tables-et-relations.md) · [Sommaire](Readme.md) · [Chapitre suivant →](03-persister-et-interroger.md)
+[← TD précédent](TD-01-connexion-a-la-base.md) · [Sommaire](../Readme.md) · [TD suivant →](TD-03-lire-les-premieres-requetes.md)
 
 # TD-02 - Créer deux tables et les remplir
 
@@ -17,7 +17,7 @@ Ce TD reprend le domaine du cours, mais pas son sujet : vous allez décrire deux
 - les remplir par une session, sans écrire une ligne de SQL ;
 - vérifier que les deux chemins ont produit le même schéma, et pas seulement le même nombre de lignes.
 
-> 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
+> 📖 Vocabulaire et acronymes : [glossaire du cours](../A-Glossaire-et-ressources.md).
 
 ## Sommaire
 
@@ -329,4 +329,4 @@ Un ORM, ou mapping objet-relationnel, traduit les objets du langage en lignes de
 
 ---
 
-[← Chapitre précédent](02-sqlmodel-tables-et-relations.md) · [Sommaire](Readme.md) · [Chapitre suivant →](03-persister-et-interroger.md)
+[← TD précédent](TD-01-connexion-a-la-base.md) · [Sommaire](../Readme.md) · [TD suivant →](TD-03-lire-les-premieres-requetes.md)

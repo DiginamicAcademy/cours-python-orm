@@ -1,4 +1,4 @@
-[← Chapitre précédent](04-td-04-les-jointures.md) · [Sommaire](Readme.md) · [Chapitre suivant →](06-td-06-les-relations-n-n.md)
+[← TD précédent](TD-04-les-jointures.md) · [Sommaire](../Readme.md) · [TD suivant →](TD-06-les-relations-n-n.md)
 
 # TD-05 - Modifier et supprimer
 
@@ -16,7 +16,7 @@ Ce TD écrit dans la base. Il modifie des lignes, en supprime, et regarde à cha
 - changer une contrainte pour passer en `ON DELETE CASCADE`, et voir ce qu'elle entraîne ;
 - modifier par l'objet en SQLModel, puis en masse, et savoir laquelle des deux formes vous voulez.
 
-> 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
+> 📖 Vocabulaire et acronymes : [glossaire du cours](../A-Glossaire-et-ressources.md).
 
 ## Sommaire
 
@@ -266,4 +266,4 @@ Cochez ce que vous avez réellement fait, sans complaisance. Une case non coché
 
 ---
 
-[← Chapitre précédent](04-td-04-les-jointures.md) · [Sommaire](Readme.md) · [Chapitre suivant →](06-td-06-les-relations-n-n.md)
+[← TD précédent](TD-04-les-jointures.md) · [Sommaire](../Readme.md) · [TD suivant →](TD-06-les-relations-n-n.md)

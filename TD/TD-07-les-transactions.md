@@ -1,4 +1,4 @@
-[← Chapitre précédent](06-td-06-les-relations-n-n.md) · [Sommaire](Readme.md) · [Chapitre suivant →](A-Glossaire-et-ressources.md)
+[← TD précédent](TD-06-les-relations-n-n.md) · [Sommaire](../Readme.md)
 
 # TD-07 - Les transactions
 
@@ -15,7 +15,7 @@ Ce TD écrit plusieurs lignes qui doivent tenir ensemble. Un album et ses pistes
 - reconnaître ce que produit une interruption sans transaction ;
 - retrouver la même chose en SQLModel, où la session est la transaction.
 
-> 📖 Vocabulaire et acronymes : [glossaire du cours](A-Glossaire-et-ressources.md).
+> 📖 Vocabulaire et acronymes : [glossaire du cours](../A-Glossaire-et-ressources.md).
 
 ## Sommaire
 
@@ -221,4 +221,4 @@ Cochez ce que vous avez réellement fait, sans complaisance. Une case non coché
 
 ---
 
-[← Chapitre précédent](06-td-06-les-relations-n-n.md) · [Sommaire](Readme.md) · [Chapitre suivant →](A-Glossaire-et-ressources.md)
+[← TD précédent](TD-06-les-relations-n-n.md) · [Sommaire](../Readme.md)
