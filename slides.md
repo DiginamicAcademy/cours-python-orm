@@ -708,54 +708,97 @@ LEFT JOIN reservation r ON r.salle_id = s.id;
 
 ---
 
+<!-- _class: serre -->
+
 ## I. La ligne qui double
 
-Trois réservations dans la salle A101, une requête naïve, et le compte qui ment.
+Trois réservations dans la salle A101, et le compte qui ment.
 
 ```sql
 SELECT s.nom, COUNT(*) AS lignes
-FROM salle AS s JOIN reservation AS r ON r.salle_id = s.id
+FROM salle AS s
+JOIN reservation AS r ON r.salle_id = s.id
 GROUP BY s.nom;
---  A101 | 3
-
-SELECT COUNT(*) FROM salle AS s JOIN reservation AS r ON r.salle_id = s.id;
---  3, alors qu'il n'y a qu'une salle
 ```
+
+| nom | lignes |
+| --- | --- |
+| A101 | 3 |
+
+```sql
+SELECT COUNT(*) AS total
+FROM salle AS s
+JOIN reservation AS r ON r.salle_id = s.id;
+```
+
+| total |
+| --- |
+| 3 |
 
 - La jointure duplique la ligne de gauche à chaque correspondance.
 - Pour compter des salles, compter `DISTINCT s.id`.
 
 ---
 
+<!-- _class: serre -->
+
 ## I. LEFT et l'anti-jointure
 
 ```sql
--- toutes les salles, réservées ou non
-SELECT s.nom, r.id
-FROM salle AS s LEFT JOIN reservation AS r ON r.salle_id = s.id;
+SELECT s.nom, r.id FROM salle AS s
+LEFT JOIN reservation AS r ON r.salle_id = s.id;
+```
 
--- celles qui n'ont aucune réservation
-SELECT s.nom
-FROM salle AS s LEFT JOIN reservation AS r ON r.salle_id = s.id
+| nom | r.id |
+| --- | --- |
+| A101 | 1 |
+| A101 | 2 |
+| A101 | 3 |
+| B204 | `NULL` |
+| C305 | `NULL` |
+
+```sql
+SELECT s.nom FROM salle AS s
+LEFT JOIN reservation AS r ON r.salle_id = s.id
 WHERE r.id IS NULL;
 ```
 
-- `LEFT JOIN` garde toutes les lignes de gauche, et remplit de `NULL` à droite.
-- Le test `IS NULL` sur la table de droite devient l'anti-jointure.
-- `INNER JOIN` aurait supprimé les salles sans réservation : le résultat est différent.
+| nom |
+| --- |
+| B204 |
+| C305 |
+
+- `LEFT JOIN` garde toutes les lignes de gauche, et remplit de `NULL` à droite ; `IS NULL` sur la droite fait l'anti-jointure.
 
 ---
+
+<!-- _class: serre -->
 
 ## I. Le piège de NULL
 
 ```sql
-SELECT nom FROM salle WHERE etage = NULL;    -- jamais de ligne
-SELECT nom FROM salle WHERE etage IS NULL;   -- les salles sans étage
-SELECT nom FROM salle WHERE etage <> 1;      -- exclut aussi les NULL
+SELECT nom, etage
+FROM salle
+WHERE etage = NULL;
 ```
 
-- `NULL` n'est pas une valeur, c'est une absence : `= NULL` n'est jamais vrai.
-- Toute comparaison avec `NULL` vaut « inconnu », donc la ligne est écartée.
+| nom | etage |
+| --- | --- |
+| *aucune ligne* | |
+
+```sql
+SELECT nom, etage
+FROM salle
+WHERE etage <> 1;
+```
+
+| nom | etage |
+| --- | --- |
+| B204 | 2 |
+| C305 | 3 |
+
+- `NULL` n'est pas une valeur, c'est une absence : `= NULL` n'est jamais vrai, sans être une erreur.
+- `<> 1` écarte aussi les lignes dont la valeur est `NULL`.
 - `NOT IN (1, NULL)` ne renvoie **rien** : un seul `NULL` dans la liste suffit.
 
 ---
