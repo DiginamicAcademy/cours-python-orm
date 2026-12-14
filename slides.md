@@ -47,6 +47,9 @@ style: |
   section.correction { border-top: 10px solid #67b26f; }
   section.serre table { font-size: 0.78em; }
   section.serre th, section.serre td { padding: 2px 10px; }
+  .duo { display: flex; gap: 56px; justify-content: center; align-items: flex-start; }
+  .duo p { margin: 0 0 4px; }
+  .duo table { margin: 0; }
   .hljs-keyword, .hljs-built_in { color: #8261f1; }
   .hljs-string { color: #298b52; }
   .hljs-number { color: #d24e45; }
@@ -486,31 +489,42 @@ with Session(engine) as session:
 
 ---
 
+## Les données du cours
+
+<div class="duo">
+<div>
+<p><code>salle</code></p>
+
+<table>
+<thead><tr><th>id</th><th>nom</th><th>etage</th><th>places</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>A101</td><td>1</td><td>12</td></tr>
+<tr><td>2</td><td>B204</td><td>2</td><td>8</td></tr>
+<tr><td>3</td><td>C305</td><td>3</td><td>20</td></tr>
+</tbody>
+</table>
+</div>
+<div>
+<p><code>reservation</code></p>
+
+<table>
+<thead><tr><th>id</th><th>salle_id</th><th>debut</th><th>fin</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>1</td><td>09:00</td><td>10:00</td></tr>
+<tr><td>2</td><td>1</td><td>11:00</td><td>12:00</td></tr>
+<tr><td>3</td><td>1</td><td>14:00</td><td>15:00</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+---
+
 ## Trois chapitres pour lire
 
 - **03 Filtrer** : choisir les lignes et les colonnes.
 - **04 Joindre** : croiser deux tables.
 - **05 Agréger** : compter, grouper, résumer.
-
----
-
-## Les données du cours
-
-`salle`
-
-| id | nom | etage | places |
-| --- | --- | --- | --- |
-| 1 | A101 | 1 | 12 |
-| 2 | B204 | 2 | 8 |
-| 3 | C305 | 3 | 20 |
-
-`reservation`
-
-| id | salle_id | debut | fin |
-| --- | --- | --- | --- |
-| 1 | 1 | 09:00 | 10:00 |
-| 2 | 1 | 11:00 | 12:00 |
-| 3 | 1 | 14:00 | 15:00 |
 
 ---
 
