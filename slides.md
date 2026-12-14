@@ -869,22 +869,6 @@ FROM salle;   <span class="faux">-- aucun GROUP BY</span></pre>
 
 <!-- _class: serre -->
 
-## II. L'ordre des étapes
-
-1. `FROM` : la table, ou les tables jointes.
-2. `WHERE` : on découpe des lignes.
-3. `GROUP BY` : on forme les groupes.
-4. `HAVING` : on écarte des groupes entiers.
-5. `SELECT` : on choisit les colonnes et on calcule les agrégats.
-6. `ORDER BY` : on trie le résultat.
-7. `LIMIT` et `OFFSET` : on garde une tranche.
-
-- On écrit `SELECT` en premier, la base l'exécute en cinquième position : un alias du `SELECT` n'est donc pas connu du `WHERE`.
-
----
-
-<!-- _class: serre -->
-
 ## II. Filtrer les groupes
 
 ```sql
@@ -900,6 +884,22 @@ HAVING SUM(places) > 10;
 
 - Le `HAVING` s'écrit après le `GROUP BY` et filtre les groupes, pas les lignes.
 - L'étage 2 tombe : sa somme vaut `NULL`, et `NULL > 10` n'est ni vrai ni faux.
+
+---
+
+<!-- _class: serre -->
+
+## II. L'ordre des étapes
+
+1. `FROM` : la table, ou les tables jointes.
+2. `WHERE` : on découpe des lignes.
+3. `GROUP BY` : on forme les groupes.
+4. `HAVING` : on écarte des groupes entiers.
+5. `SELECT` : on choisit les colonnes et on calcule les agrégats.
+6. `ORDER BY` : on trie le résultat.
+7. `LIMIT` et `OFFSET` : on garde une tranche.
+
+- On écrit `SELECT` en premier, la base l'exécute en cinquième position : un alias du `SELECT` n'est donc pas connu du `WHERE`.
 
 ---
 
