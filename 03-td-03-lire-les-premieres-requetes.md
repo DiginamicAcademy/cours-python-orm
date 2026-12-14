@@ -1,4 +1,4 @@
-[← TD 02 - Créer deux tables et les remplir](02-td-02-creer-deux-tables-et-les-remplir.md) · [Sommaire](Readme.md)
+[← Chapitre précédent](03-persister-et-interroger.md) · [Sommaire](Readme.md) · [Chapitre suivant →](A-Glossaire-et-ressources.md)
 
 # TD-03 - Lire, les premières requêtes
 
@@ -241,3 +241,7 @@ Cochez ce que vous avez réellement fait, sans complaisance. Une case non coché
 - [ ] Mon `lectures.py` rend les mêmes lignes que mes requêtes SQL de l'exercice 2.
 - [ ] Je sais dire ce que fait `session.exec`, et ce que fait `.where`.
 - [ ] Je peux montrer la différence entre `album.titre` et `album["titre"]`.
+
+---
+
+[← Chapitre précédent](03-persister-et-interroger.md) · [Sommaire](Readme.md) · [Chapitre suivant →](A-Glossaire-et-ressources.md)

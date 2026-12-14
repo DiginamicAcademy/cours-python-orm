@@ -1,4 +1,4 @@
-[← Chapitre précédent](03-persister-et-interroger.md) · [Sommaire](Readme.md)
+[← Chapitre précédent](03-td-03-lire-les-premieres-requetes.md) · [Sommaire](Readme.md)
 
 # A - Glossaire et ressources
 
@@ -69,4 +69,4 @@ entre parenthèses est celui qui les travaille.
 
 ---
 
-[← Chapitre précédent](03-persister-et-interroger.md) · [Sommaire](Readme.md)
+[← Chapitre précédent](03-td-03-lire-les-premieres-requetes.md) · [Sommaire](Readme.md)
