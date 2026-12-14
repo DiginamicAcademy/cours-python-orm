@@ -526,8 +526,13 @@ SELECT nom, places FROM salle WHERE places >= 10;
 SELECT nom, places FROM salle WHERE places >= 10 AND places <= 20;
 ```
 
+```sql
+SELECT nom, places FROM salle WHERE places BETWEEN 10 AND 20;
+```
+
 - `WHERE` écarte des lignes, avant tout le reste.
 - Deux conditions se combinent avec `AND` : ici, au moins 10 et au plus 20.
+- `BETWEEN 10 AND 20` dit la même chose, bornes comprises.
 - Sans `WHERE`, la requête rend toutes les lignes.
 
 ---
@@ -548,12 +553,11 @@ SELECT nom FROM salle WHERE etage IN (1, 2);
 
 ```sql
 SELECT DISTINCT etage FROM salle;
-SELECT nom FROM salle WHERE places BETWEEN 5 AND 15;
 SELECT nom FROM salle WHERE nom LIKE 'A%';
 ```
 
 - `DISTINCT` s'applique au résultat entier, pas à une colonne.
-- `BETWEEN` teste un intervalle, `LIKE` un motif.
+- `LIKE` compare un motif : `%` remplace une suite de caractères, `_` un seul.
 - Les alias rendent un calcul lisible : `SELECT SUM(places) AS total`.
 
 ---
