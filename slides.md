@@ -50,6 +50,9 @@ style: |
   .duo { display: flex; gap: 56px; justify-content: center; align-items: flex-start; }
   section.duo-large .duo { width: 100%; }
   section.duo-large .duo > div { flex: 1 1 0; min-width: 0; }
+  pre.sql { padding: 14px 18px; border-radius: 8px; }
+  .faux { color: #e06a5f; font-weight: 700; }
+  .juste { color: #67b26f; font-weight: 700; }
   .duo p { margin: 0 0 4px; }
   .duo table { margin: 0; }
   .hljs-keyword, .hljs-built_in { color: #8261f1; }
@@ -842,7 +845,18 @@ FROM salle;
 
 ## I. Grouper
 
-![w:900](assets/deck/regroupement-juste.svg)
+<pre class="sql">SELECT <span class="juste">etage</span>, <span class="juste">COUNT(*)</span> AS salles, <span class="juste">SUM(places)</span> AS capacite
+FROM salle
+GROUP BY <span class="juste">etage</span>
+HAVING <span class="juste">SUM(places)</span> &gt; 10
+ORDER BY etage;</pre>
+
+| etage | salles | capacite |
+| --- | --- | --- |
+| 1 | 2 | 18 |
+
+- La colonne groupée et les agrégats s'accordent : une ligne par étage.
+- L'étage 2 a une somme `NULL` : le `HAVING` ne le garde pas.
 
 ---
 
@@ -850,8 +864,22 @@ FROM salle;
 
 ## I. Les regroupements faux
 
-![w:900](assets/deck/regroupements-faux.svg)
+<pre class="sql">SELECT <span class="faux">etage, nom</span>, COUNT(*) AS salles
+FROM salle GROUP BY <span class="faux">etage</span>;</pre>
 
+| etage | nom | salles |
+| --- | --- | --- |
+| 1 | A101 | 2 |
+| 2 | B204 | 1 |
+
+<pre class="sql">SELECT <span class="faux">etage</span>, COUNT(*) AS salles
+FROM salle;  <span class="faux">-- aucun GROUP BY</span></pre>
+
+| etage | salles |
+| --- | --- |
+| 1 | 3 |
+
+- `nom` n'est ni groupé ni agrégé : la base prend une des deux salles de l'étage 1, sans le signaler.
 - Avec `ONLY_FULL_GROUP_BY`, les deux requêtes sont refusées, erreur 1055.
 
 ---
