@@ -813,7 +813,7 @@ WHERE etage <> 1;
 
 <!-- _class: serre -->
 
-## I. Agréger
+## I. Compter
 
 ```sql
 SELECT COUNT(*) AS lignes
