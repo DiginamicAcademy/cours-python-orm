@@ -98,6 +98,8 @@ footer: "![height:20px](assets/Logo-diginamic-color-blk.png)"
 - 2FN : une colonne dépend de toute la clé, jamais d'une partie.
 - 3FN : une colonne ne dépend pas d'une autre colonne qui n'est pas la clé.
 
+<div class="glossaire"><strong>FN</strong> : forme normale. Une base est en 1FN, 2FN ou 3FN selon les dépendances qu'elle a éliminées.</div>
+
 ---
 
 ## II. Charset et interclassement
@@ -106,6 +108,11 @@ footer: "![height:20px](assets/Logo-diginamic-color-blk.png)"
 - Mauvais charset : des points d'interrogation, ou `Ã©` à la place de `é`.
 - La collation décide comment on compare et comment on trie.
 - `_ci` ignore la casse, `_bin` compare octet par octet.
+- `_general` va vite et compare approximativement, `_unicode` traite les accents.
+
+---
+
+## II. Charset et interclassement, la démonstration
 
 ```sql
 CREATE DATABASE reservations
@@ -113,18 +120,10 @@ CREATE DATABASE reservations
   COLLATE utf8mb4_unicode_ci;
 ```
 
----
-
-## II. Charset et interclassement, la démonstration
-
 ```sql
--- base en utf8mb4_unicode_ci
 SELECT nom FROM salle WHERE nom = 'elodie';
 --  Élodie
-
--- base en utf8mb4_bin
-SELECT nom FROM salle WHERE nom = 'elodie';
---  aucune ligne
+-- la même base en utf8mb4_bin ne rend aucune ligne
 ```
 
 > La requête n'a pas changé, la donnée non plus. Le résultat, si.
