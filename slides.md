@@ -984,17 +984,6 @@ WHERE id = 12;   -- refusé si des réservations existent
 
 ---
 
-## II. Le TP-00
-
-Le socle persistant du domaine, écrit à la main, sans framework ni test automatisé.
-
-- Le schéma complet, salles et réservations, avec ses contraintes.
-- L'amorçage des données.
-- Un script qui exécute les sept gestes du cours sur cette base.
-- `verifie.py` au vert.
-
----
-
 <!-- _class: intercalaire -->
 <!-- header: "07 - Transactions" -->
 <!-- _header: "" -->
@@ -1039,3 +1028,16 @@ COMMIT;   -- ou ROLLBACK;
 - Un schéma se décide en cardinalités.
 - Le SQL écrit, lit, joint, et il explique tout le reste.
 - Une contrainte qui n'a pas de nom ne protège personne.
+
+---
+
+<!-- header: "06 - Update and delete" -->
+
+## Le TP-00
+
+Le socle persistant du domaine, écrit à la main, sans framework ni test automatisé.
+
+- Le schéma complet, salles et réservations, avec ses contraintes.
+- L'amorçage des données.
+- Un script qui exécute les sept gestes du cours sur cette base.
+- `verifie.py` au vert.
