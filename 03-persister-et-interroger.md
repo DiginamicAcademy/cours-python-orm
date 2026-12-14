@@ -1,4 +1,4 @@
-[← Chapitre précédent](02-sqlmodel-tables-et-relations.md) · [Sommaire](Readme.md) · [Chapitre suivant →](A-Glossaire-et-ressources.md)
+[← Chapitre précédent](02-td-02-creer-deux-tables-et-les-remplir.md) · [Sommaire](Readme.md) · [Chapitre suivant →](A-Glossaire-et-ressources.md)
 
 # 03 - Persister et interroger
 
@@ -1056,4 +1056,4 @@ endroits où une application qui marche en démonstration casse en production.
 
 ---
 
-[← Chapitre précédent](02-sqlmodel-tables-et-relations.md) · [Sommaire](Readme.md) · [Chapitre suivant →](A-Glossaire-et-ressources.md)
+[← Chapitre précédent](02-td-02-creer-deux-tables-et-les-remplir.md) · [Sommaire](Readme.md) · [Chapitre suivant →](A-Glossaire-et-ressources.md)

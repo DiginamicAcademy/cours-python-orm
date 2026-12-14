@@ -1,4 +1,4 @@
-[← Chapitre précédent](01-td-01-connexion-a-la-base.md) · [Sommaire](Readme.md)
+[← Chapitre précédent](02-sqlmodel-tables-et-relations.md) · [Sommaire](Readme.md) · [Chapitre suivant →](03-persister-et-interroger.md)
 
 # TD-02 - Créer deux tables et les remplir
 
@@ -330,4 +330,4 @@ Le type Python donne le type SQL, sans table de correspondance à tenir : `int` 
 
 ---
 
-[← Chapitre précédent](01-td-01-connexion-a-la-base.md) · [Sommaire](Readme.md)
+[← Chapitre précédent](02-sqlmodel-tables-et-relations.md) · [Sommaire](Readme.md) · [Chapitre suivant →](03-persister-et-interroger.md)
