@@ -475,12 +475,20 @@ with Session(engine) as session:
 ---
 
 <!-- _class: intercalaire -->
-<!-- header: "03 - Lire : requêtes et agrégats" -->
+<!-- header: "03 - Lire : filtrer" -->
 <!-- _header: "" -->
 
-# 03 - Lire : requêtes et agrégats
+# 03 - Lire : filtrer
 
-## Sélectionner, agréger, joindre
+## Choisir les lignes et les colonnes
+
+---
+
+## Trois chapitres pour lire
+
+- **03 Filtrer** : choisir les lignes et les colonnes.
+- **04 Agréger** : compter, grouper, résumer.
+- **05 Joindre** : croiser deux tables.
 
 ---
 
@@ -614,7 +622,17 @@ SELECT nom FROM salle ORDER BY id LIMIT 10 OFFSET 20;
 
 ---
 
-## II. Agréger
+<!-- _class: intercalaire -->
+<!-- header: "04 - Lire : agréger" -->
+<!-- _header: "" -->
+
+# 04 - Lire : agréger
+
+## Compter, grouper, résumer
+
+---
+
+## I. Agréger
 
 ```sql
 SELECT COUNT(*) FROM salle;            -- le nombre de lignes
@@ -629,7 +647,7 @@ SELECT MIN(places), MAX(places) FROM salle;
 
 ---
 
-## II. Grouper
+## I. Grouper
 
 ```sql
 SELECT etage, COUNT(*) AS salles, SUM(places) AS capacite
@@ -645,7 +663,17 @@ ORDER BY etage;
 
 ---
 
-## III. Joindre
+<!-- _class: intercalaire -->
+<!-- header: "05 - Lire : joindre" -->
+<!-- _header: "" -->
+
+# 05 - Lire : joindre
+
+## Croiser deux tables
+
+---
+
+## I. Joindre
 
 ```sql
 SELECT r.id, s.nom, r.debut
@@ -660,7 +688,7 @@ WHERE r.debut >= '2027-01-06';
 
 ---
 
-## III. La ligne qui double
+## I. La ligne qui double
 
 Trois réservations dans la salle A101, une requête naïve, et le compte qui ment.
 
@@ -679,7 +707,7 @@ SELECT COUNT(*) FROM salle AS s JOIN reservation AS r ON r.salle_id = s.id;
 
 ---
 
-## III. LEFT et l'anti-jointure
+## I. LEFT et l'anti-jointure
 
 ```sql
 -- toutes les salles, réservées ou non
@@ -699,10 +727,10 @@ WHERE r.id IS NULL;
 ---
 
 <!-- _class: intercalaire -->
-<!-- header: "04 - Écrire, protéger, livrer" -->
+<!-- header: "06 - Écrire, protéger, livrer" -->
 <!-- _header: "" -->
 
-# 04 - Écrire, protéger, livrer
+# 06 - Écrire, protéger, livrer
 
 ## Modifier, transiger, se défendre, rendre
 
