@@ -1002,6 +1002,12 @@ ALTER TABLE reservation
 
 ---
 
+<!-- _class: exercise -->
+
+## [TD 05 - Modifier et supprimer](05-td-05-modifier-et-supprimer.md)
+
+---
+
 <!-- _class: intercalaire -->
 <!-- header: "07 - Transactions" -->
 <!-- _header: "" -->
