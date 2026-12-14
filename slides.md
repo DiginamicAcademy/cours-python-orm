@@ -375,7 +375,7 @@ INSERT INTO salle (nom, etage, places) VALUES ('D406', 4, 6);
 
 ---
 
-## II. Insérer, l'index (partie optionnelle)
+## II. Insérer, l'index
 
 ![h:250](assets/deck/index.svg)
 
@@ -387,7 +387,7 @@ INSERT INTO salle (nom, etage, places) VALUES ('D406', 4, 6);
 
 ---
 
-## II. Insérer, la recherche dichotomique (partie optionnelle)
+## II. Insérer, la recherche dichotomique
 
 ![w:820](assets/deck/dichotomie.svg)
 
@@ -398,7 +398,7 @@ INSERT INTO salle (nom, etage, places) VALUES ('D406', 4, 6);
 
 ---
 
-## II. La complexité, ce que coûte une requête (partie optionnelle)
+## II. La complexité, ce que coûte une requête
 
 La complexité dit comment le travail grandit avec les données, pas en combien de secondes. On l'écrit `O(...)` : l'ordre de grandeur, le facteur constant mis de côté.
 
@@ -411,7 +411,7 @@ La complexité dit comment le travail grandit avec les données, pas en combien 
 
 ---
 
-## II. Les index ne sont pas gratuits (partie optionnelle)
+## II. Les index ne sont pas gratuits
 
 ![w:900](assets/deck/index-cout.svg)
 
