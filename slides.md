@@ -867,21 +867,41 @@ ORDER BY etage;
 
 ## I. Les regroupements faux
 
-Deux requêtes que la base accepte quand même:
+Les deux requêtes passent sans erreur. Voilà ce qu'elles rendent.
+
+<div class="duo">
+<div>
 
 ```sql
--- nom n'est pas groupé
 SELECT etage, nom, COUNT(*) AS salles
 FROM salle
 GROUP BY etage;
+```
 
--- agrégat sans GROUP BY
+| etage | nom | salles |
+| --- | --- | --- |
+| 1 | A101 | 1 |
+| 2 | B204 | 1 |
+| 3 | C305 | 1 |
+
+</div>
+<div>
+
+```sql
 SELECT etage, COUNT(*) AS salles
 FROM salle;
 ```
 
-- Hors agrégat, une colonne doit figurer dans le `GROUP BY` : sinon la base rend une valeur au hasard.
-- Avec `ONLY_FULL_GROUP_BY`, ces deux requêtes sont refusées, erreur 1055.
+| etage | salles |
+| --- | --- |
+| 1 | 3 |
+
+</div>
+</div>
+
+- `nom` n'est pas groupé : ici le hasard tombe juste, une seule salle par étage. Avec deux salles au même étage, la colonne mentirait sans rien signaler.
+- Sans `GROUP BY`, la base rend un étage au hasard et le compte de toute la table : trois salles attribuées au premier étage.
+- Avec `ONLY_FULL_GROUP_BY`, les deux requêtes sont refusées, erreur 1055.
 
 ---
 
