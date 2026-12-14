@@ -278,7 +278,64 @@ CREATE TABLE salle (
 
 ---
 
-## I. Créer une table, l'identifiant
+## I. Créer une table, la clé étrangère
+
+```sql
+CREATE TABLE reservation (
+  id       INT PRIMARY KEY,
+  salle_id INT,
+  debut    DATETIME,
+  fin      DATETIME,
+  CONSTRAINT fk_reservation_salle
+    FOREIGN KEY (salle_id) REFERENCES salle(id)
+);
+```
+
+- Elle se place du côté « plusieurs » : une salle, plusieurs réservations.
+- `salle_id` ne contient pas la salle, seulement de quoi la retrouver : son identifiant.
+- La base refuse une réservation dont la salle n'existe pas.
+- Une contrainte se nomme, sinon la base en invente un illisible.
+- Son nom dit les deux tables : `fk_reservation_salle`.
+- Elle se vérifie **à chaque écriture**, pas au moment de la déclaration.
+
+---
+
+## I. Créer une table, les contraintes
+
+```sql
+CREATE TABLE reservation (
+  id       INT PRIMARY KEY,
+  salle_id INT,
+  debut    DATETIME,
+  fin      DATETIME
+);
+
+ALTER TABLE reservation
+  ADD CONSTRAINT fk_reservation_salle
+  FOREIGN KEY (salle_id) REFERENCES salle(id);
+```
+
+- Déclarer la clé à part permet de créer les tables dans n'importe quel ordre.
+- Deux tables qui se référencent ne peuvent pas se créer d'un coup : la seconde attend la première.
+
+---
+
+## II. Insérer
+
+```sql
+INSERT INTO salle (id, nom, etage, places) VALUES (1, 'A101', 1, 12);
+INSERT INTO salle (id, nom, etage, places) VALUES
+  (2, 'B204', 2, 8),
+  (3, 'C305', 3, 20);
+```
+
+- Les colonnes sont nommées : l'ordre du schéma peut changer, l'insertion reste juste.
+- L'identifiant s'écrit à la main : la base ne l'invente pas.
+- Une colonne omise prend sa valeur par défaut, ou `NULL` si elle l'accepte.
+
+---
+
+## II. Insérer, l'identifiant
 
 ```sql
 -- sans AUTO_INCREMENT : l'application choisit
@@ -305,20 +362,19 @@ INSERT INTO salle (nom, etage, places) VALUES ('D406', 4, 6);
 
 ---
 
-## I. Créer une table, l'index
+## II. Insérer, l'index
 
 ![h:250](assets/deck/index.svg)
 
 - Une clé primaire est indexée : la base tient à part la liste triée de ses identifiants.
 - Chercher par `id` parcourt cette liste courte, pas les lignes de la table.
 - La recherche est dichotomique : à chaque comparaison, la moitié des entrées restantes s'écarte.
-- L'arbre B+ porte cette dichotomie sans liste plate : le coût reste logarithmique.
 - Un `INT` se compare en un coup et pèse 4 octets ; un `VARCHAR(80)`, jusqu'à 80.
 - Chaque index coûte à l'écriture : il se met à jour à chaque `INSERT`, `UPDATE`, `DELETE`.
 
 ---
 
-## I. Créer une table, la recherche dichotomique
+## II. Insérer, la recherche dichotomique
 
 Chercher `6` dans `1 2 3 4 5 6 7 8` :
 
@@ -331,63 +387,6 @@ Chercher `6` dans `1 2 3 4 5 6 7 8` :
 - Huit valeurs : 3 comparaisons au pire. Un million : 20.
 - Un balayage des mêmes lignes en demande un million.
 - Sur une liste non triée, la dichotomie ne peut pas conclure.
-
----
-
-## I. Créer une table, la clé étrangère
-
-```sql
-CREATE TABLE reservation (
-  id       INT PRIMARY KEY AUTO_INCREMENT,
-  salle_id INT,
-  debut    DATETIME,
-  fin      DATETIME,
-  CONSTRAINT fk_reservation_salle
-    FOREIGN KEY (salle_id) REFERENCES salle(id)
-);
-```
-
-- Elle se place du côté « plusieurs » : une salle, plusieurs réservations.
-- `salle_id` ne contient pas la salle, seulement de quoi la retrouver : son identifiant.
-- La base refuse une réservation dont la salle n'existe pas.
-- Une contrainte se nomme, sinon la base en invente un illisible.
-- Son nom dit les deux tables : `fk_reservation_salle`.
-- Elle se vérifie **à chaque écriture**, pas au moment de la déclaration.
-
----
-
-## I. Créer une table, les contraintes
-
-```sql
-CREATE TABLE reservation (
-  id       INT PRIMARY KEY AUTO_INCREMENT,
-  salle_id INT,
-  debut    DATETIME,
-  fin      DATETIME
-);
-
-ALTER TABLE reservation
-  ADD CONSTRAINT fk_reservation_salle
-  FOREIGN KEY (salle_id) REFERENCES salle(id);
-```
-
-- Déclarer la clé à part permet de créer les tables dans n'importe quel ordre.
-- Deux tables qui se référencent ne peuvent pas se créer d'un coup : la seconde attend la première.
-
----
-
-## II. Insérer
-
-```sql
-INSERT INTO salle (nom, etage, places) VALUES ('A101', 1, 12);
-INSERT INTO salle (nom, etage, places) VALUES
-  ('B204', 2, 8),
-  ('C305', 3, 20);
-```
-
-- Les colonnes sont nommées : l'ordre du schéma peut changer, l'insertion reste juste.
-- L'identifiant s'omet : la base l'attribue, la colonne est `AUTO_INCREMENT`.
-- Une colonne omise prend sa valeur par défaut, ou `NULL` si elle l'accepte.
 
 ---
 
@@ -411,9 +410,9 @@ SELECT nom, places FROM salle WHERE etage = 3;
 
 | Ce qu'on essaie | Contrainte | Ce qui revient |
 | --- | --- | --- |
-| `INSERT INTO salle (nom) VALUES ('A101')` | UNIQUE | `Duplicate entry 'A101' for key 'nom'` |
-| `INSERT INTO salle (nom, places) VALUES ('D1', -3)` | CHECK | `Check constraint 'places_positives' is violated` |
-| `INSERT INTO reservation (salle_id) VALUES (99)` | FOREIGN KEY | la salle 99 n'existe pas |
+| `INSERT INTO salle (id, nom) VALUES (5, 'A101')` | UNIQUE | `Duplicate entry 'A101' for key 'nom'` |
+| `INSERT INTO salle (id, nom, places) VALUES (6, 'D1', -3)` | CHECK | `Check constraint 'places_positives' is violated` |
+| `INSERT INTO reservation (id, salle_id) VALUES (1, 99)` | FOREIGN KEY | la salle 99 n'existe pas |
 | `INSERT INTO salle (id, nom) VALUES (1, 'D1')` | PRIMARY KEY | `Duplicate entry '1' for key 'PRIMARY'` |
 
 ---
