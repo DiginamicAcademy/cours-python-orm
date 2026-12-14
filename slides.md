@@ -489,43 +489,22 @@ with Session(engine) as session:
 ```sql
 SELECT          -- les colonnes rendues
   colonnes
-
 FROM            -- la table lue
   table
-
 WHERE           -- les lignes gardées
   condition sur les lignes
-
 GROUP BY        -- les lignes rassemblées par valeur
   colonne de regroupement
-
 HAVING          -- les groupes gardés
   condition sur les groupes
 ```
 
----
-
-## I. La forme d'une requête, complète
-
-```sql
-SELECT
-  colonnes
-FROM
-  table
-WHERE
-  condition sur les lignes
-GROUP BY
-  colonne de regroupement
-HAVING
-  condition sur les groupes
-ORDER BY
-  colonne de tri
-LIMIT
-  nombre de lignes
-```
-
-- Les deux mots ajoutés : `ORDER BY` pour le tri, `LIMIT` pour le nombre de lignes.
-- L'ordre d'exécution n'est pas celui de l'écriture : `FROM`, `WHERE`, `GROUP BY`, `HAVING`, `SELECT`, `ORDER BY`, `LIMIT`.
+| Mot | Ce qu'il fait |
+| --- | --- |
+| `ORDER BY` | trie le résultat ; sans lui, l'ordre n'est pas garanti |
+| `LIMIT` | borne le nombre de lignes rendues |
+| `OFFSET` | saute des lignes avant de rendre |
+| `LIMIT m, n` | forme MariaDB : saute `m` lignes, en rend `n` |
 
 ---
 
