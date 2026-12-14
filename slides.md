@@ -845,18 +845,17 @@ FROM salle;
 
 ## I. Grouper
 
-<pre class="sql">SELECT <span class="juste">etage</span>, <span class="juste">COUNT(*)</span> AS salles, <span class="juste">SUM(places)</span> AS capacite
+<pre class="sql">SELECT <span class="juste">etage</span>, COUNT(*) AS salles, SUM(places) AS capacite
 FROM salle
-GROUP BY <span class="juste">etage</span>
-HAVING <span class="juste">SUM(places)</span> &gt; 10
-ORDER BY etage;</pre>
+GROUP BY <span class="juste">etage</span>;</pre>
 
 | etage | salles | capacite |
 | --- | --- | --- |
 | 1 | 2 | 18 |
+| 2 | 1 | `NULL` |
 
 - La colonne groupée et les agrégats s'accordent : une ligne par étage.
-- L'étage 2 a une somme `NULL` : le `HAVING` ne le garde pas.
+- L'étage 2 n'a pas de capacité connue : la somme vaut `NULL`.
 
 ---
 
