@@ -77,14 +77,10 @@ footer: "![height:20px](assets/Logo-diginamic-color-blk.png)"
 ---
 
 
-## Comment se lit ce cours
-
-Chaque section porte une notion, et se lit en deux temps.
+## Comment lire ce cours
 
 - **A. en SQL** : le geste, écrit à la main, exécuté sur la base.
 - **B. en SQLModel** : le même geste, écrit en Python.
-
-> On ne montre pas l'outil avant la difficulté qu'il résout. On la montre, puis on l'écrit deux fois, et on compare.
 
 ---
 
@@ -310,7 +306,7 @@ Sur un moteur qui applique les types, une chaîne ne rentre pas dans une colonne
 INSERT INTO salle (nom, places) VALUES ('B204', 'douze')
 ```
 
-> Le cours travaille sur un serveur, MariaDB, précisément pour que ce genre d'erreur se voie. Ce que le type garantit dépend du moteur, et le savoir fait partie du métier.
+> Sur un serveur, une chaîne ne rentre pas dans une colonne entière. Ce que le type garantit dépend du moteur.
 
 ---
 
@@ -410,7 +406,7 @@ Moteur, session, `add`, `flush`, `commit`, `rollback`. Et l'ordre des écritures
 
 ### B. En SQLModel
 
-`func.count`, `group_by`. Et la leçon honnête : pour un agrégat, redescendre en SQL n'est pas une faute.
+`func.count`, `group_by`. Pour un agrégat, redescendre en SQL n'est pas une faute.
 
 ---
 
@@ -428,7 +424,7 @@ Moteur, session, `add`, `flush`, `commit`, `rollback`. Et l'ordre des écritures
 
 `selectinload` contre le N+1, avec le comptage des requêtes avant et après. Puis le `JOIN` qu'on écrit quand même dans une application réelle.
 
-> C'est la section où le miroir se fend : l'ORM évite la jointure dans le cas courant et ne l'élimine jamais. Le tout-ORM et le tout-SQL sont deux erreurs symétriques.
+> L'ORM évite la jointure dans le cas courant, il ne l'élimine jamais. Le tout-ORM et le tout-SQL sont deux erreurs symétriques.
 
 ---
 
