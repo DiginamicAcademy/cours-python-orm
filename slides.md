@@ -836,11 +836,11 @@ FROM salle;
 | 3 |
 
 ```sql
-SELECT AVG(places) AS moyenne, MIN(places) AS mini, MAX(places) AS maxi
+SELECT AVG(places) AS moyenne, MIN(places), MAX(places)
 FROM salle;
 ```
 
-| moyenne | mini | maxi |
+| moyenne | MIN(places) | MAX(places) |
 | --- | --- | --- |
 | 13.3333 | 8 | 20 |
 
