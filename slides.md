@@ -100,20 +100,6 @@ footer: "![height:20px](assets/Logo-diginamic-color-blk.png)"
 
 ---
 
-## I. Ce qu'est une base, en SQLModel
-
-```python
-class Salle(SQLModel, table=True):
-    id: int | None = Field(default=None, primary_key=True)
-    nom: str
-```
-
-- Le code traduit les cardinalités, il ne les choisit pas.
-- Une classe donne un nom et des types, pas une base à jour.
-- Une table au singulier, une ressource au pluriel.
-
----
-
 ## II. Charset et interclassement
 
 - `utf8mb4` encode tout l'Unicode. `latin1` ne sait pas écrire `Élodie`.
@@ -141,13 +127,7 @@ SELECT nom FROM salle WHERE nom = 'elodie';
 --  aucune ligne
 ```
 
----
-
-## II. Charset et interclassement, en SQLModel
-
-- Aucune ligne de Python ne décide du charset.
-- Le choix se fait une fois, à la création de la base.
-- Le changer après coup convertit toutes les colonnes texte.
+> La requête n'a pas changé, la donnée non plus. Le résultat, si.
 
 ---
 
@@ -160,26 +140,10 @@ SELECT nom FROM salle WHERE nom = 'elodie';
 CREATE USER 'app_reservations'@'localhost' IDENTIFIED BY '...';
 GRANT SELECT, INSERT, UPDATE, DELETE
   ON reservations.* TO 'app_reservations'@'localhost';
+FLUSH PRIVILEGES;
 ```
 
----
-
-## III. L'utilisateur applicatif, en SQLModel
-
-```python
-from dotenv import load_dotenv
-import os
-from sqlmodel import create_engine
-
-load_dotenv()
-
-engine = create_engine(
-    f"mysql+pymysql://{os.environ['DB_USER']}:{os.environ['DB_PASSWORD']}"
-    f"@{os.environ['DB_HOST']}:{os.environ['DB_PORT']}/{os.environ['DB_NAME']}",
-)
-```
-
-- Le `.env` porte les valeurs, le `.gitignore` les garde hors du dépôt.
+> Un compte applicatif compromis ne détruit pas les autres bases du serveur.
 
 ---
 
@@ -198,6 +162,10 @@ engine = create_engine(
 
 ## IV. Les types, et leurs options
 
+- `AUTO_INCREMENT` : la base attribue l'identifiant.
+- `DEFAULT` : la valeur existe quand on ne la donne pas.
+- `NULL` : l'absence est autorisée, et devra être traitée partout.
+
 ```sql
 CREATE TABLE salle (
   id      INT AUTO_INCREMENT PRIMARY KEY,
@@ -206,36 +174,6 @@ CREATE TABLE salle (
   places  INT NOT NULL DEFAULT 0,
   CONSTRAINT places_positives CHECK (places >= 0)
 );
-```
-
-- `AUTO_INCREMENT` : la base attribue l'identifiant.
-- `DEFAULT` : la valeur existe quand on ne la donne pas.
-- `NULL` : l'absence est autorisée, et devra être traitée.
-
----
-
-## IV. Les types, en SQLModel
-
-| Annotation | Type SQL | Ce qu'elle change |
-| --- | --- | --- |
-| `int` | `INTEGER` | non nul par défaut |
-| `str` | `VARCHAR` | longueur non bornée |
-| `Decimal` | `DECIMAL` | exact, pour l'argent |
-| `date`, `datetime` | `DATE`, `DATETIME` | pas de fuseau |
-| `bool` | `BOOLEAN` | stocké comme un entier |
-
-- `int | None` rend la colonne nullable : c'est une décision de schéma.
-- `Field(max_length=80)` borne le modèle, pas la colonne.
-
----
-
-## IV. Les types, en SQLModel, la limite
-
-Une chaîne ne rentre pas dans une colonne entière. Ce que le type garantit dépend du moteur.
-
-```python
-# SQLite accepte ceci sans un mot
-INSERT INTO salle (nom, places) VALUES ('B204', 'douze')
 ```
 
 ---
@@ -252,37 +190,106 @@ INSERT INTO salle (nom, places) VALUES ('B204', 'douze')
 
 ## I. Créer une table
 
-`CREATE TABLE` : colonnes, types, clé primaire, unicité, `NOT NULL`, `DEFAULT`, `CHECK`, clé étrangère, action de suppression.
+```sql
+CREATE TABLE salle (
+  id      INT AUTO_INCREMENT PRIMARY KEY,
+  nom     VARCHAR(80) NOT NULL UNIQUE,
+  etage   INT NULL,
+  places  INT NOT NULL DEFAULT 0,
+  CONSTRAINT places_positives CHECK (places >= 0)
+) ENGINE=InnoDB;
+```
+
+- `PRIMARY KEY` : l'identifiant, unique et non nul.
+- `NOT NULL` : la colonne doit recevoir une valeur.
+- `UNIQUE` : deux salles ne peuvent pas porter le même nom.
+- `CHECK` : la base refuse une valeur hors bornes.
 
 ---
 
-## I. Créer une table, en SQLModel
+## I. Créer une table, les contraintes
 
-`table=True`, `Field`, `foreign_key`, `ondelete`, `__table_args__`. Le registre des modèles, et ce que `create_all` exige.
+- Une contrainte se **nomme**, sinon la base en invente un nom que personne ne saura lire dans un message d'erreur.
+- Elle se vérifie **à chaque écriture**, pas au moment de la déclaration.
+- `UNIQUE` crée un index : il accélère la recherche de ce nom.
+- Une contrainte se retire : `ALTER TABLE salle DROP INDEX nom;`
+
+> Une contrainte qui n'a pas de nom s'appelle `salle_chk_1`, et personne ne sait ce qu'elle protège.
+
+---
+
+## I. Créer une table, la clé étrangère
+
+```sql
+CREATE TABLE reservation (
+  id       INT AUTO_INCREMENT PRIMARY KEY,
+  salle_id INT NOT NULL,
+  debut    DATETIME NOT NULL,
+  fin      DATETIME NOT NULL,
+  CONSTRAINT fk_reservation_salle
+    FOREIGN KEY (salle_id) REFERENCES salle(id)
+    ON DELETE RESTRICT ON UPDATE CASCADE
+);
+```
+
+- `RESTRICT` : impossible de supprimer une salle qui a des réservations.
+- `CASCADE` : si l'identifiant d'une salle change, la réservation suit.
+- `SET NULL` : la réservation perd sa salle, et devient orpheline volontaire.
 
 ---
 
 ## II. Insérer
 
-`INSERT` d'une ligne et de plusieurs, `INSERT ... SELECT`, puis les requêtes de contrôle.
+```sql
+INSERT INTO salle (nom, etage, places) VALUES ('A101', 1, 12);
+INSERT INTO salle (nom, etage, places) VALUES
+  ('B204', 2, 8),
+  ('C305', 3, 20);
+```
+
+- Les colonnes sont nommées : l'ordre du schéma peut changer, l'insertion reste juste.
+- `id` n'apparaît pas, la base l'attribue.
+- `debut` et `fin` sont obligatoires, `etage` accepte `NULL`.
 
 ---
 
-## II. Insérer, en SQLModel
+## II. Insérer depuis une requête
 
-Moteur, session, `add`, `flush`, `commit`, `rollback`. L'ordre des écritures entre deux tables liées.
+```sql
+INSERT INTO salle_archive (nom, places)
+SELECT nom, places FROM salle WHERE etage = 3;
+```
+
+- Utile pour archiver, dupliquer, ou amorcer une table de travail.
+- Ne jamais écrire `INSERT ... SELECT` sur la table qu'on lit.
+- Penser à `SELECT` d'abord : la requête de contrôle, c'est le même `WHERE`.
+
+---
+
+## II. Ce que la base refuse
+
+| Ce qu'on essaie | Ce qui revient |
+| --- | --- |
+| `INSERT INTO salle (nom) VALUES ('A101')` | `Duplicate entry 'A101' for key 'nom'` |
+| `INSERT INTO salle (nom, places) VALUES ('D1', -3)` | `Check constraint 'places_positives' is violated` |
+| `INSERT INTO reservation (salle_id) VALUES (99)` | `Cannot add or update a child row` |
+| `INSERT INTO salle (nom) VALUES (NULL)` | `Column 'nom' cannot be null` |
+
+> Le message d'erreur de la base est un document : il nomme la contrainte violée.
 
 ---
 
 ## III. Modifier un schéma qui existe
 
-`ALTER TABLE` : ajouter une colonne, changer un type, poser une contrainte après coup.
+```sql
+ALTER TABLE salle ADD COLUMN batiment VARCHAR(20) NULL;
+ALTER TABLE salle MODIFY COLUMN nom VARCHAR(120) NOT NULL;
+ALTER TABLE salle ADD CONSTRAINT etage_borne CHECK (etage BETWEEN 0 AND 5);
+```
 
----
-
-## III. Modifier un schéma qui existe, en SQLModel
-
-`create_all` ne migre pas : il ne voit pas les écarts et l'échec arrive plus tard, ailleurs.
+- Ajouter une colonne est bon marché, même sur une table pleine.
+- Changer un type réécrit la table : c'est une opération à planifier.
+- Poser une contrainte échoue si les données existantes la violent.
 
 ---
 
@@ -298,39 +305,127 @@ Moteur, session, `add`, `flush`, `commit`, `rollback`. L'ordre des écritures en
 
 ## I. Sélectionner et filtrer
 
-`SELECT` et ses alias, `DISTINCT`, `WHERE`, `IN`, `BETWEEN`, `LIKE`, le piège de `NULL`, `ORDER BY`, `LIMIT` et `OFFSET`.
+```sql
+SELECT nom, places FROM salle WHERE places >= 10;
+SELECT DISTINCT etage FROM salle;
+SELECT nom FROM salle WHERE etage IN (1, 2) AND places BETWEEN 5 AND 15;
+SELECT nom FROM salle WHERE nom LIKE 'A%';
+```
+
+- La projection choisit les colonnes, le `WHERE` choisit les lignes.
+- `DISTINCT` s'applique au résultat entier, pas à une colonne.
+- Les alias rendent un calcul lisible : `SELECT SUM(places) AS total`.
 
 ---
 
-## I. Sélectionner et filtrer, en SQLModel
+## I. Le piège de NULL
 
-`select()`, `where`, `order_by`, `limit`, `offset`. Le résultat est une collection d'objets. `first` contre `one`.
+```sql
+SELECT nom FROM salle WHERE etage = NULL;    -- jamais de ligne
+SELECT nom FROM salle WHERE etage IS NULL;   -- les salles sans étage
+SELECT nom FROM salle WHERE etage <> 1;      -- exclut aussi les NULL
+```
+
+- `NULL` n'est pas une valeur, c'est une absence : `= NULL` n'est jamais vrai.
+- Toute comparaison avec `NULL` vaut « inconnu », donc la ligne est écartée.
+- `NOT IN (1, NULL)` ne renvoie **rien** : un seul `NULL` dans la liste suffit.
+
+---
+
+## I. Trier et paginer
+
+```sql
+SELECT nom, places FROM salle ORDER BY places DESC, nom ASC;
+SELECT nom FROM salle ORDER BY id LIMIT 10 OFFSET 20;
+```
+
+- Sans `ORDER BY`, l'ordre des lignes n'est pas garanti, même s'il paraît stable.
+- `LIMIT` sans `ORDER BY` ne rend pas « les dix premiers », il rend dix lignes.
+- Une pagination stable se trie sur une colonne unique, l'identifiant.
 
 ---
 
 ## II. Agréger
 
-`COUNT`, `SUM`, `AVG`, `MIN`, `MAX`, `GROUP BY`, `HAVING`, et `COUNT(*)` contre `COUNT(colonne)`.
+```sql
+SELECT COUNT(*) FROM salle;            -- le nombre de lignes
+SELECT COUNT(etage) FROM salle;        -- le nombre d'étages renseignés
+SELECT AVG(places) AS moyenne FROM salle;
+SELECT MIN(places), MAX(places) FROM salle;
+```
+
+- `COUNT(*)` compte les lignes, `COUNT(colonne)` ignore les `NULL`.
+- Un agrégat sans `GROUP BY` répond sur toute la table, en une ligne.
+- `AVG` sur des entiers rend un décimal : attention au sens du nombre.
 
 ---
 
-## II. Agréger, en SQLModel
+## II. Grouper
 
-`func.count`, `group_by`. Pour un agrégat, redescendre en SQL n'est pas une faute.
+```sql
+SELECT etage, COUNT(*) AS salles, SUM(places) AS capacite
+FROM salle
+GROUP BY etage
+HAVING SUM(places) > 10
+ORDER BY etage;
+```
+
+- `GROUP BY` fabrique une ligne par groupe.
+- `HAVING` filtre les groupes, `WHERE` filtre les lignes, et l'ordre compte.
+- Une colonne du `SELECT` qui n'est ni groupée ni agrégée : la base choisit une valeur, ou refuse.
 
 ---
 
 ## III. Joindre
 
-`INNER`, `LEFT`, la ligne qui double sans qu'on l'ait demandé, l'anti-jointure.
+```sql
+SELECT r.id, s.nom, r.debut
+FROM reservation AS r
+JOIN salle AS s ON s.id = r.salle_id
+WHERE r.debut >= '2027-01-06';
+```
+
+- `JOIN` croise deux tables sur une égalité, déclarée dans `ON`.
+- L'alias de table évite d'écrire deux fois le nom complet.
+- Sans `ON`, la requête rend le produit des deux tables.
 
 ---
 
-## III. Joindre, en SQLModel
+## III. La ligne qui double
 
-`selectinload` contre le N+1, comptage des requêtes avant et après, puis le `JOIN` qu'on écrit quand même.
+Trois réservations dans la salle A101, une requête naïve, et le compte qui ment.
 
-> L'ORM évite la jointure dans le cas courant, il ne l'élimine jamais.
+```sql
+SELECT s.nom, COUNT(*) AS lignes
+FROM salle AS s JOIN reservation AS r ON r.salle_id = s.id
+GROUP BY s.nom;
+--  A101 | 3
+
+SELECT COUNT(*) FROM salle AS s JOIN reservation AS r ON r.salle_id = s.id;
+--  3, alors qu'il n'y a qu'une salle
+```
+
+- La jointure duplique la ligne de gauche à chaque correspondance.
+- Pour compter des salles, compter `DISTINCT s.id`.
+
+---
+
+## III. LEFT et l'anti-jointure
+
+```sql
+-- toutes les salles, réservées ou non
+SELECT s.nom, r.id
+FROM salle AS s LEFT JOIN reservation AS r ON r.salle_id = s.id;
+
+-- celles qui n'ont aucune réservation
+SELECT s.nom
+FROM salle AS s LEFT JOIN reservation AS r ON r.salle_id = s.id
+WHERE r.id IS NULL;
+```
+
+- `LEFT JOIN` garde toutes les lignes de gauche, et remplit de `NULL` à droite.
+- Le test `IS NULL` sur la table de droite devient l'anti-jointure.
+- `INNER JOIN` aurait supprimé les salles sans réservation : le résultat est différent.
 
 ---
 
@@ -344,27 +439,59 @@ Moteur, session, `add`, `flush`, `commit`, `rollback`. L'ordre des écritures en
 
 ---
 
-## I. Mettre à jour et supprimer
+## I. Mettre à jour
 
-`UPDATE` et `DELETE`, la règle du `WHERE`, viser puis tirer, et le refus d'une clé étrangère.
+```sql
+-- viser d'abord
+SELECT id, nom FROM salle WHERE etage = 2;
+-- puis tirer
+UPDATE salle SET places = places + 2 WHERE etage = 2;
+```
+
+- Sans `WHERE`, l'`UPDATE` touche toutes les lignes de la table.
+- `SELECT` avant `UPDATE` : la même clause, relue, avant d'écrire.
+- La base rend le nombre de lignes touchées : le lire, à chaque fois.
 
 ---
 
-## I. Mettre à jour et supprimer, en SQLModel
+## I. Supprimer
 
-Lire l'objet, le modifier, le commiter. Supprimer. L'idempotence, et `passive_deletes`.
+```sql
+DELETE FROM reservation WHERE fin < '2026-12-01';
+DELETE FROM salle WHERE id = 12;   -- refusé si des réservations existent
+```
+
+- Sans `WHERE`, la table est vidée.
+- `DELETE` est idempotent : la seconde exécution supprime zéro ligne, et c'est normal.
+- `ON DELETE RESTRICT` transforme une suppression dangereuse en erreur.
 
 ---
 
 ## II. La transaction
 
-`BEGIN`, `COMMIT`, `ROLLBACK`, ACID, l'autocommit. La démonstration à deux sessions.
+```sql
+START TRANSACTION;
+UPDATE salle SET places = places - 2 WHERE id = 1;
+UPDATE salle SET places = places + 2 WHERE id = 2;
+COMMIT;   -- ou ROLLBACK;
+```
+
+- Les deux écritures réussissent ensemble, ou aucune.
+- `ROLLBACK` annule tout ce qui n'est pas encore commité.
+- En autocommit, chaque requête est sa propre transaction, et le filet disparaît.
 
 ---
 
-## II. La transaction, en SQLModel
+## II. ACID
 
-`commit`, `rollback`, `expire_on_commit`, et l'objet détaché.
+| Garantie | Ce qu'elle empêche |
+| --- | --- |
+| Atomicité | une écriture sur deux passe |
+| Cohérence | une contrainte violée reste dans les données |
+| Isolation | deux transactions se lisent à moitié faites |
+| Durabilité | un commit perdu au redémarrage |
+
+> Une transaction qui n'a pas `COMMIT` n'a rien écrit. Une qui a commité a écrit, même si le serveur tombe juste après.
 
 ---
 
@@ -373,35 +500,34 @@ Lire l'objet, le modifier, le commiter. Supprimer. L'idempotence, et `passive_de
 ```python
 email = "' OR '1'='1"
 curseur.execute(f"SELECT * FROM utilisateur WHERE email = '{email}'")
-#  toute la table sort
+#  la table entière sort
 ```
 
-Puis la parade :
+- La valeur saisie devient du code : elle ferme la chaîne et en ouvre une autre.
+- Ce n'est pas une question de nettoyage de chaîne, c'est une question de grammaire.
+- La même faille existe dans un `INSERT`, un `UPDATE`, un `DELETE`.
+
+---
+
+## III. La parade
 
 ```python
 curseur.execute("SELECT * FROM utilisateur WHERE email = %s", (email,))
 ```
 
-> La requête préparée n'est pas la faille, elle en est le remède.
-
----
-
-## III. Ce que le code protège, en SQLModel
-
-- `where()` envoie un paramètre lié par construction.
-- `text(f"...")` reste la trappe ouverte.
-- Une règle métier se pose en base ou dans le modèle, pas dans l'espoir.
+- La requête part au serveur avant les valeurs : la valeur ne peut pas changer la grammaire.
+- Un paramètre lié, jamais un formatage, jamais une concaténation.
+- Le moindre privilège complète : le compte applicatif n'a que les droits nécessaires.
 
 ---
 
 ## IV. Le TP-00
 
-Le socle persistant du domaine, à plat, sans HTTP et sans test automatisé.
+Le socle persistant du domaine, écrit à la main, sans framework ni test automatisé.
 
-- Le schéma écrit deux fois, vérifié à la base.
+- Le schéma complet, salles et réservations, avec ses contraintes.
 - L'amorçage des données.
-- Six opérations : créer, lire, lister, filtrer, modifier, supprimer.
-- Trois refus distincts : absent, doublon, contrainte violée.
+- Un script qui exécute les sept gestes du cours sur cette base.
 - `verifie.py` au vert.
 
 ---
@@ -410,7 +536,7 @@ Le socle persistant du domaine, à plat, sans HTTP et sans test automatisé.
 
 - Une base se règle avant d'être écrite : charset, collation, utilisateur, types.
 - Un schéma se décide en cardinalités.
-- Le SQL écrit, lit, joint, et explique ce que l'ORM fait à sa place.
-- L'ORM a un domaine et des limites.
+- Le SQL écrit, lit, joint, et il explique tout le reste.
+- Une contrainte qui n'a pas de nom ne protège personne.
 
 ---
