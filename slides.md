@@ -121,10 +121,15 @@ docker compose up -d
 ## II. Charset et interclassement
 
 - `utf8mb4` encode tout l'Unicode. `latin1` ne sait pas écrire `Élodie`.
-- Mauvais charset : des points d'interrogation, ou `Ã©` à la place de `é`.
 - La collation décide comment on compare et comment on trie.
-- `_ci` ignore la casse, `_bin` compare octet par octet.
-- `_general` va vite et compare approximativement, `_unicode` traite les accents.
+
+| Collation | Ce qu'elle compare | L'ordre obtenu |
+| --- | --- | --- |
+| `utf8mb4_general_ci` | casse ignorée, accents approximatifs | rapide, des accents mal placés |
+| `utf8mb4_unicode_ci` | casse ignorée, règles de langue | cassis, céleri, cerise, citron |
+| `utf8mb4_bin` | octet par octet, casse et accents comptent | cassis, cerise, citron, céleri |
+
+> En `_bin`, `é` pèse deux octets, plus lourds que `r` : céleri passe après citron.
 
 ---
 

@@ -160,15 +160,22 @@ propage aux tables qui n'en déclarent pas d'autre.
 ### B. La collation
 
 La **collation**, ou interclassement, décide comment deux chaînes se comparent
-et dans quel ordre elles se trient. Elle appartient à un jeu de caractères, et se
-lit en deux morceaux.
+et dans quel ordre elles se trient. Elle appartient à un jeu de caractères.
 
-- `_ci` pour case insensitive : `Élodie` et `elodie` sont égales.
-- `_bin` pour binaire : la comparaison porte sur les octets, et la casse compte.
-- `_general` va vite et compare approximativement.
-- `_unicode` applique les règles linguistiques, accents et ligatures compris.
+| Collation | Ce qu'elle compare | L'ordre obtenu sur quatre mots |
+| --- | --- | --- |
+| `utf8mb4_general_ci` | la casse est ignorée, les accents sont traités approximativement | rapide, mais des accents mal placés |
+| `utf8mb4_unicode_ci` | la casse est ignorée, les règles de la langue s'appliquent | cassis, céleri, cerise, citron |
+| `utf8mb4_bin` | octet par octet : casse et accents comptent | cassis, cerise, citron, céleri |
 
-La différence n'est pas cosmétique.
+La dernière ligne surprend toujours. En `_bin`, `é` s'écrit sur deux octets,
+`0xC3` puis `0xA9`, et le premier d'entre eux vaut plus que le `r` de cerise. Le
+tri ne compare donc plus des lettres, mais des octets : céleri passe derrière
+citron, alors qu'un dictionnaire le place entre cassis et cerise.
+
+C'est exactement ce qui se produit dans une liste alphabétique mal réglée, et la
+raison pour laquelle on choisit `_unicode_ci` par défaut sur une base qui porte
+des noms propres.
 
     -- base en utf8mb4_unicode_ci
     SELECT nom FROM salle WHERE nom = 'elodie';   --  Élodie
