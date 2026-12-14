@@ -956,11 +956,11 @@ HAVING SUM(places) > 20
 
 ```sql
 UPDATE salle
-SET places = places + 2
-WHERE etage = 2;
+SET places = places + 2;   -- ⚠️ sans WHERE, toutes les lignes sont touchées
 
 UPDATE salle
-SET places = places + 2;   -- ⚠️ sans WHERE, toutes les lignes sont touchées
+SET places = places + 2
+WHERE etage = 2;
 ```
 
 - La base rend le nombre de lignes touchées : le lire, à chaque fois.
@@ -970,13 +970,13 @@ SET places = places + 2;   -- ⚠️ sans WHERE, toutes les lignes sont touchée
 ## I. Supprimer
 
 ```sql
+DELETE FROM reservation;   -- ⚠️ sans WHERE, la table est vidée
+
 DELETE FROM reservation
 WHERE fin < '2026-12-01';
 
 DELETE FROM salle
 WHERE id = 12;   -- refusé si des réservations existent
-
-DELETE FROM reservation;   -- ⚠️ sans WHERE, la table est vidée
 ```
 
 - `DELETE` est idempotent : la seconde exécution supprime zéro ligne, et c'est normal.
