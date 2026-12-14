@@ -501,7 +501,7 @@ HAVING          -- les groupes gardés
 
 | Écriture | Ce qu'elle fait |
 | --- | --- |
-| `ORDER BY nom ASC` | trie du plus petit au plus grand, `DESC` fait l'inverse ; sans lui, aucun ordre n'est garanti |
+| `ORDER BY nom ASC` | trie du plus petit au plus grand, `DESC` fait l'inverse |
 | `LIMIT m` | ne rend que les `m` premières lignes |
 | `OFFSET n` | saute les `n` premières lignes |
 
