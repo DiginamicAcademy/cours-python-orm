@@ -1063,9 +1063,9 @@ CREATE TABLE salle (
 );
 ```
 
-- Une salle porte plusieurs équipements, un équipement est dans plusieurs salles : aucune des deux ne peut porter la référence de l'autre.
-- Une liste dans une colonne ne se joint pas, ne se filtre pas, ne se compte pas.
-- Dupliquer la salle pour chaque équipement la ferait exister plusieurs fois, avec plusieurs identifiants.
+- Une clé étrangère n'écrit qu'une chose : le 1..N. Une colonne pointe vers une ligne, plusieurs lignes peuvent viser la même.
+- Le N..N ne s'écrit pas de cette façon : ni la salle ni l'équipement ne peut tenir une seule référence à l'autre.
+- On le découpe alors en deux 1..N, avec une table au milieu : elle pointe vers une salle d'un côté, vers un équipement de l'autre.
 
 ---
 
@@ -1090,7 +1090,7 @@ CREATE TABLE salle_equipement (
 );
 ```
 
-- Deux clés étrangères, une par table reliée.
+- Deux clés étrangères, une par table reliée : deux 1..N, et le N..N a disparu.
 - La clé primaire est composée des deux colonnes : une même paire ne peut exister deux fois.
 - La table ne porte que la liaison, aucune donnée propre.
 
