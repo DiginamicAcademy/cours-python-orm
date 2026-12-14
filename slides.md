@@ -605,6 +605,51 @@ SELECT nom FROM salle WHERE etage IN (1, 2);
 
 ---
 
+<!-- _class: exercise -->
+
+## [TD 03 - Lire, les premières requêtes](03-td-03-lire-les-premieres-requetes.md)
+
+---
+
+## Ce que devient un SELECT en SQLModel
+
+```python
+from sqlmodel import select
+
+requete = select(Album).where(Album.annee < 1960)
+
+with Session(engine) as session:
+    for album in session.exec(requete):
+        print(album.titre, album.annee)
+```
+
+- `select(Album)` désigne la table, `.where(...)` le filtre : la requête s'écrit avec les colonnes de la classe.
+- `where` prend une comparaison Python, jamais une chaîne de caractères.
+- Deux `.where()` de suite valent un `AND`.
+- Le résultat est fait d'objets : `album.titre`, pas `album["titre"]`.
+
+---
+
+<!-- _class: exercise -->
+
+## Exercice d'application, les mêmes lectures en SQLModel
+
+```python
+# les pistes de plus de 500 secondes
+longues = ...
+
+# les albums parus avant 1960
+anciens = ...
+
+# les pistes de l'album 1 qui durent moins de 400 secondes
+courtes = ...
+```
+
+- Les trois requêtes de l'exercice 2 du TD, traduites une à une.
+- Même résultat attendu, dans le même ordre : c'est la comparaison qui prouve la traduction.
+
+---
+
 ## I. Filtrer autrement
 
 ```sql
