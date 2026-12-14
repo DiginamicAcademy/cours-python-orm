@@ -242,9 +242,9 @@ CREATE TABLE salle (
 ```sql
 CREATE TABLE reservation (
   id       INT AUTO_INCREMENT PRIMARY KEY,
-  salle_id INT NOT NULL,
-  debut    DATETIME NOT NULL,
-  fin      DATETIME NOT NULL,
+  salle_id INT,
+  debut    DATETIME,
+  fin      DATETIME,
   CONSTRAINT fk_reservation_salle
     FOREIGN KEY (salle_id) REFERENCES salle(id)
 );
