@@ -264,10 +264,16 @@ CREATE TABLE reservation (
 - `UNIQUE` crée un index : il accélère la recherche de ce nom.
 
 ```sql
-ALTER TABLE salle
-  ADD CONSTRAINT places_positives CHECK (places >= 0);
+CREATE TABLE reservation (
+  id       INT PRIMARY KEY,
+  salle_id INT,
+  debut    DATETIME,
+  fin      DATETIME
+);
 
-ALTER TABLE salle DROP INDEX nom;
+ALTER TABLE reservation
+  ADD CONSTRAINT fk_reservation_salle
+  FOREIGN KEY (salle_id) REFERENCES salle(id);
 ```
 
 > Une contrainte qui n'a pas de nom s'appelle `salle_chk_1`, et personne ne sait ce qu'elle protège.
