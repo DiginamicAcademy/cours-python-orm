@@ -1082,17 +1082,31 @@ CREATE TABLE equipement (
 CREATE TABLE salle_equipement (
   salle_id      INT NOT NULL,
   equipement_id INT NOT NULL,
-  PRIMARY KEY (salle_id, equipement_id),
-  CONSTRAINT fk_se_salle
-    FOREIGN KEY (salle_id) REFERENCES salle(id),
-  CONSTRAINT fk_se_equipement
-    FOREIGN KEY (equipement_id) REFERENCES equipement(id)
+  PRIMARY KEY (salle_id, equipement_id)
 );
 ```
 
-- Deux clés étrangères, une par table reliée : deux 1..N, et le N..N a disparu.
 - La clé primaire est composée des deux colonnes : une même paire ne peut exister deux fois.
 - La table ne porte que la liaison, aucune donnée propre.
+- Les deux colonnes sont obligatoires : une liaison à moitié renseignée ne veut rien dire.
+
+---
+
+## I. Les clés étrangères, après la table
+
+```sql
+ALTER TABLE salle_equipement
+  ADD CONSTRAINT fk_se_salle
+  FOREIGN KEY (salle_id) REFERENCES salle(id);
+
+ALTER TABLE salle_equipement
+  ADD CONSTRAINT fk_se_equipement
+  FOREIGN KEY (equipement_id) REFERENCES equipement(id);
+```
+
+- Une contrainte se pose aussi bien dans le `CREATE TABLE` qu'après coup : la table peut exister avant elle.
+- Chaque clé étrangère fait un des deux 1..N : deux clés, et le N..N a disparu.
+- Nommer la contrainte n'est pas décoratif : c'est ce nom qui permet de la retirer ou de la changer.
 
 ---
 
