@@ -53,6 +53,7 @@ style: |
   pre.sql { padding: 14px 18px; border-radius: 8px; }
   .faux { color: #e06a5f; font-weight: 700; }
   .juste { color: #67b26f; font-weight: 700; }
+  .agregat { color: #e8a33d; font-weight: 700; }
   .duo p { margin: 0 0 4px; }
   .duo table { margin: 0; }
   .hljs-keyword, .hljs-built_in { color: #8261f1; }
@@ -845,14 +846,9 @@ FROM salle;
 
 ## I. Grouper
 
-<pre class="sql">SELECT <span class="juste">etage</span>, COUNT(*) AS salles, SUM(places) AS capacite
+<pre class="sql">SELECT <span class="juste">etage</span>, <span class="agregat">COUNT(*)</span>, <span class="agregat">SUM(places)</span>
 FROM salle
 GROUP BY <span class="juste">etage</span>;</pre>
-
-| etage | salles | capacite |
-| --- | --- | --- |
-| 1 | 2 | 18 |
-| 2 | 1 | `NULL` |
 
 - La colonne groupée et les agrégats s'accordent : une ligne par étage.
 - L'étage 2 n'a pas de capacité connue : la somme vaut `NULL`.
