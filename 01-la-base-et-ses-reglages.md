@@ -198,6 +198,11 @@ La requête est identique, la donnée aussi. Le résultat change.
   `elodie`, ce qui est le comportement attendu d'un moteur de recherche.
 - En `_bin`, la même recherche ne rend rien : `elodie` et `Élodie` n'ont pas les
   mêmes octets, et la base ne devine pas l'intention.
+- `UPPER()` et `LOWER()` changent la casse, jamais les accents : `UPPER('élodie')`
+  rend `ÉLODIE`, qui reste différent de `ELODIE`.
+- Les employer dans une comparaison, `UPPER(nom) = UPPER('elodie')`, empêche la
+  base d'utiliser l'index de la colonne : elle doit transformer chaque ligne
+  avant de comparer.
 - Un classement `_bin` place tous les majuscules avant toutes les minuscules, ce
   qui surprend dans une liste alphabétique.
 - Un tri sur une collation `_general` classe parfois les accents après le `z`.
