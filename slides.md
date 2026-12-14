@@ -237,17 +237,6 @@ CREATE TABLE salle (
 
 ---
 
-## I. Créer une table, les contraintes
-
-- Une contrainte se **nomme**, sinon la base en invente un nom que personne ne saura lire dans un message d'erreur.
-- Elle se vérifie **à chaque écriture**, pas au moment de la déclaration.
-- `UNIQUE` crée un index : il accélère la recherche de ce nom.
-- Une contrainte se retire : `ALTER TABLE salle DROP INDEX nom;`
-
-> Une contrainte qui n'a pas de nom s'appelle `salle_chk_1`, et personne ne sait ce qu'elle protège.
-
----
-
 ## I. Créer une table, la clé étrangère
 
 ```sql
@@ -265,6 +254,17 @@ CREATE TABLE reservation (
 - `RESTRICT` : impossible de supprimer une salle qui a des réservations.
 - `CASCADE` : si l'identifiant d'une salle change, la réservation suit.
 - `SET NULL` : la réservation perd sa salle, et devient orpheline volontaire.
+
+---
+
+## I. Créer une table, les contraintes
+
+- Une contrainte se **nomme**, sinon la base en invente un nom que personne ne saura lire dans un message d'erreur.
+- Elle se vérifie **à chaque écriture**, pas au moment de la déclaration.
+- `UNIQUE` crée un index : il accélère la recherche de ce nom.
+- Une contrainte se retire : `ALTER TABLE salle DROP INDEX nom;`
+
+> Une contrainte qui n'a pas de nom s'appelle `salle_chk_1`, et personne ne sait ce qu'elle protège.
 
 ---
 
