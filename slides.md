@@ -93,19 +93,10 @@ footer: "![height:20px](assets/Logo-diginamic-color-blk.png)"
 
 ![h:250](assets/deck/schema-vocabulaire.svg)
 
-- Normalisation : données atomiques, sans dépendance partielle ni transitive.
-
----
-
-## I. Ce qu'est une base, un schéma qui se dégrade
-
-```sql
--- 1FN : les deux salles tiennent dans une seule case
-salles_utilisees = 'A101, B204'
-
--- 3FN : l'étage dépend de la salle, pas de la réservation
-reservation(id, salle_nom, salle_etage, debut)
-```
+- Normaliser, c'est ranger les données pour que chaque fait n'existe qu'à un seul endroit.
+- 1FN : une case, une valeur. Pas de liste dans une colonne.
+- 2FN : une colonne dépend de toute la clé, jamais d'une partie.
+- 3FN : une colonne ne dépend pas d'une autre colonne qui n'est pas la clé.
 
 ---
 
