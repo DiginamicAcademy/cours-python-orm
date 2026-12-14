@@ -1045,15 +1045,6 @@ COMMIT;   -- ou ROLLBACK;
 
 ---
 
-## Ce qu'on emporte
-
-- Une base se règle avant d'être écrite : charset, collation, utilisateur, types.
-- Un schéma se décide en cardinalités.
-- Le SQL écrit, lit, joint, et il explique tout le reste.
-- Une contrainte qui n'a pas de nom ne protège personne.
-
----
-
 <!-- header: "06 - Update and delete" -->
 
 ## Le TP-00
