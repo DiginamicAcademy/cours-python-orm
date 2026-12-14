@@ -984,33 +984,7 @@ WHERE id = 12;   -- refusé si des réservations existent
 
 ---
 
-## II. Ce que le code protège
-
-```python
-email = "' OR '1'='1"
-curseur.execute(f"SELECT * FROM utilisateur WHERE email = '{email}'")
-#  la table entière sort
-```
-
-- La valeur saisie devient du code : elle ferme la chaîne et en ouvre une autre.
-- Ce n'est pas une question de nettoyage de chaîne, c'est une question de grammaire.
-- La même faille existe dans un `INSERT`, un `UPDATE`, un `DELETE`.
-
----
-
-## II. La parade
-
-```python
-curseur.execute("SELECT * FROM utilisateur WHERE email = %s", (email,))
-```
-
-- La requête part avant les valeurs : une valeur ne peut pas changer la grammaire.
-- Un paramètre lié, jamais un formatage, jamais une concaténation.
-- Le moindre privilège complète : le compte applicatif n'a que les droits nécessaires.
-
----
-
-## III. Le TP-00
+## II. Le TP-00
 
 Le socle persistant du domaine, écrit à la main, sans framework ni test automatisé.
 
