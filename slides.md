@@ -931,6 +931,12 @@ HAVING SUM(places) > 20
 
 ---
 
+<!-- _class: exercise -->
+
+## [TD 04 - Les jointures](04-td-04-les-jointures.md)
+
+---
+
 <!-- _class: intercalaire -->
 <!-- header: "06 - Update and delete" -->
 <!-- _header: "" -->
