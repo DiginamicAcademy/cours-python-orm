@@ -142,7 +142,7 @@ docker compose up -d
 - La collation ne trie pas seulement : elle décide aussi ce qu'une recherche trouve.
 - En `_general_ci`, chercher `elodie` trouve `Élodie`.
 - En `_bin`, la même recherche ne rend rien : sans l'accent, la chaîne n'est pas la même.
-- `UPPER()` et `LOWER()` ne changent que la casse, jamais les accents, et empêchent l'index de servir.
+- Même souci avec la casse : `E` et `e`.
 
 ---
 
