@@ -653,26 +653,28 @@ JOIN salle AS s ON s.id = r.salle_id;
 ## I. LEFT, avec les données
 
 ```sql
-SELECT s.nom, r.id FROM salle s JOIN reservation r ON r.salle_id = s.id;
+SELECT * FROM salle s
+JOIN reservation r ON r.salle_id = s.id;
 ```
 
-| nom | id |
-| --- | --- |
-| A101 | 1 |
-| A101 | 2 |
-| A101 | 3 |
+| s.id | nom | etage | places | r.id | salle_id | debut | fin |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | A101 | 1 | 12 | 1 | 1 | 09:00 | 10:00 |
+| 1 | A101 | 1 | 12 | 2 | 1 | 11:00 | 12:00 |
+| 1 | A101 | 1 | 12 | 3 | 1 | 14:00 | 15:00 |
 
 ```sql
-SELECT s.nom, r.id FROM salle s LEFT JOIN reservation r ON r.salle_id = s.id;
+SELECT * FROM salle s
+LEFT JOIN reservation r ON r.salle_id = s.id;
 ```
 
-| nom | id |
-| --- | --- |
-| A101 | 1 |
-| A101 | 2 |
-| A101 | 3 |
-| B204 | NULL |
-| C305 | NULL |
+| s.id | nom | etage | places | r.id | salle_id | debut | fin |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | A101 | 1 | 12 | 1 | 1 | 09:00 | 10:00 |
+| 1 | A101 | 1 | 12 | 2 | 1 | 11:00 | 12:00 |
+| 1 | A101 | 1 | 12 | 3 | 1 | 14:00 | 15:00 |
+| 2 | B204 | 2 | 8 | `NULL` | `NULL` | `NULL` | `NULL` |
+| 3 | C305 | 3 | 20 | `NULL` | `NULL` | `NULL` | `NULL` |
 
 ---
 
