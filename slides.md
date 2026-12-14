@@ -735,33 +735,33 @@ JOIN salle AS s ON s.id = r.salle_id;
 <div>
 
 ```sql
-SELECT r.id, s.nom, r.debut
+SELECT *
 FROM salle AS s
 LEFT JOIN reservation AS r ON r.salle_id = s.id;
 ```
 
-| r.id | s.nom | r.debut |
-| --- | --- | --- |
-| 1 | A101 | 09:00 |
-| 2 | A101 | 11:00 |
-| 3 | A101 | 14:00 |
-| **`NULL`** | B204 | **`NULL`** |
-| **`NULL`** | A102 | **`NULL`** |
+| s.id | nom | etage | places | r.id | salle_id | debut | fin |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | A101 | 1 | 12 | 1 | 1 | 09:00 | 10:00 |
+| 1 | A101 | 1 | 12 | 2 | 1 | 11:00 | 12:00 |
+| 1 | A101 | 1 | 12 | 3 | 1 | 14:00 | 15:00 |
+| 2 | B204 | 2 | **`NULL`** | **`NULL`** | **`NULL`** | **`NULL`** | **`NULL`** |
+| 3 | A102 | 1 | 6 | **`NULL`** | **`NULL`** | **`NULL`** | **`NULL`** |
 
 </div>
 <div>
 
 ```sql
-SELECT r.id, s.nom, r.debut
+SELECT *
 FROM salle AS s
 RIGHT JOIN reservation AS r ON r.salle_id = s.id;
 ```
 
-| r.id | s.nom | r.debut |
-| --- | --- | --- |
-| 1 | A101 | 09:00 |
-| 2 | A101 | 11:00 |
-| 3 | A101 | 14:00 |
+| s.id | nom | etage | places | r.id | salle_id | debut | fin |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | A101 | 1 | 12 | 1 | 1 | 09:00 | 10:00 |
+| 1 | A101 | 1 | 12 | 2 | 1 | 11:00 | 12:00 |
+| 1 | A101 | 1 | 12 | 3 | 1 | 14:00 | 15:00 |
 
 </div>
 </div>
