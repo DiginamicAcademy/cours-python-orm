@@ -62,29 +62,18 @@ footer: "![height:20px](assets/Logo-diginamic-color-blk.png)"
 
 # SQL et SQLModel
 
-## Une notion, deux écritures : à la main, puis dans le code
+## Une notion, deux écritures
 
 ---
-
-## Ce que couvre ce cours
-
-- **Réglér une base** : charset, interclassement, utilisateur applicatif, types.
-- **Écrire le schéma et les données** : `CREATE TABLE`, contraintes, `INSERT`, `ALTER TABLE`.
-- **Lire** : `SELECT`, filtres, tri, agrégats, jointures.
-- **Piloter depuis Python** : moteur, session, modèles de table, repository.
-- **Livrer un socle persistant** que le cours suivant branchera sur une API.
-
----
-
 
 ## Comment lire ce cours
 
-- **A. en SQL** : le geste, écrit à la main, exécuté sur la base.
+- **A. en SQL** : le geste, écrit à la main sur la base.
 - **B. en SQLModel** : le même geste, écrit en Python.
 
 ---
 
-## Le programme du cours
+## Le programme
 
 | # | Chapitre |
 | --- | --- |
@@ -101,51 +90,47 @@ footer: "![height:20px](assets/Logo-diginamic-color-blk.png)"
 
 # 01 - La base et ses réglages
 
-## Ce qu'on décide avant d'écrire une ligne de code
+## Ce qu'on décide avant d'écrire du code
 
 ---
 
-## I. Ce qu'est une base, et ce qu'on décide avant
+## I. Ce qu'est une base
 
 ### A. En SQL
 
-- Un **SGBD est un serveur**, pas un fichier. Un serveur écoute, authentifie, sauvegarde. SQLite fait exception, et cette exception explique la moitié de ses limites.
-- **Table, ligne, colonne** : ce vocabulaire ne changera plus jusqu'au dernier jour.
-- **Clé primaire** identifie une ligne. **Clé étrangère** désigne une ligne d'une autre table. Deux rôles, deux colonnes, jamais la même.
-- **Cardinalité** : elle se lit dans la phrase métier. « Une salle accueille plusieurs réservations » donne le sens de la clé étrangère.
-- **Normalisation** : données atomiques, puis pas de dépendance partielle, puis pas de dépendance transitive.
+- Un SGBD est un serveur : il écoute, authentifie, sauvegarde.
+- Table, ligne, colonne.
+- Clé primaire : elle identifie une ligne.
+- Clé étrangère : elle en désigne une dans une autre table.
+- La cardinalité se lit dans la phrase métier.
+- Normalisation : données atomiques, sans dépendance partielle ni transitive.
 
 ---
 
-## I. Ce qu'est une base, et ce qu'on décide avant
+## I. Ce qu'est une base
 
-### A. En SQL, sur un exemple qu'on dégrade
-
-Une réservation qui porte le nom de la salle et son étage duplique deux fois la même information.
+### A. En SQL, un schéma qui se dégrade
 
 ```sql
--- 1FN : une colonne, une valeur. Ici, les deux salles sont dans une seule case.
+-- 1FN : les deux salles tiennent dans une seule case
 salles_utilisees = 'A101, B204'
 
--- 3FN : l'étage dépend de la salle, pas de la réservation.
+-- 3FN : l'étage dépend de la salle, pas de la réservation
 reservation(id, salle_nom, salle_etage, debut)
 ```
 
-> Ce qu'on répare ici, on ne le répare plus après. La normalisation n'est pas une préférence de style, c'est ce qui empêche la même vérité d'exister à deux endroits.
-
 ---
 
-## I. Ce qu'est une base, et ce qu'on décide avant
+## I. Ce qu'est une base
 
 ### B. En SQLModel
 
-- **Le code ne choisit pas les cardinalités, il les traduit.** Une erreur de cardinalité ne se voit pas à la compilation : elle se paie à la première requête.
-- Ce qu'une classe apporte : un nom, des types, et une ligne qu'on lit comme un objet.
-- Ce qu'elle n'apporte pas : aucune garantie que la base existe, ni qu'elle est à jour.
-- Convention du cours : **table au singulier**, ressource au pluriel le jour où il y aura des routes.
+- Le code traduit les cardinalités, il ne les choisit pas.
+- Une classe donne un nom et des types, pas une base à jour.
+- Une table au singulier, une ressource au pluriel.
 
 ```python
-class Salle(SQLModel, table=True):   # traduit une décision, ne la prend pas
+class Salle(SQLModel, table=True):
     id: int | None = Field(default=None, primary_key=True)
     nom: str
 ```
@@ -156,10 +141,10 @@ class Salle(SQLModel, table=True):   # traduit une décision, ne la prend pas
 
 ### A. En SQL
 
-- Le **charset** décide des caractères qu'on peut stocker. `utf8mb4` encode tout l'Unicode, quatre octets au plus. `latin1` ne sait pas écrire `Élodie`.
-- Le symptôme d'un mauvais choix : des points d'interrogation, ou `Ã©` à la place de `é`. Ce qui a été perdu ne se récupère pas toujours.
-- La **collation**, ou interclassement, décide comment la base **compare** et **trie**.
-- `_ci` ignore la casse, `_bin` compare octet par octet. `general_ci` va vite, `unicode_ci` traite les accents correctement.
+- `utf8mb4` encode tout l'Unicode. `latin1` ne sait pas écrire `Élodie`.
+- Mauvais charset : des points d'interrogation, ou `Ã©` à la place de `é`.
+- La collation décide comment on compare et comment on trie.
+- `_ci` ignore la casse, `_bin` compare octet par octet.
 
 ```sql
 CREATE DATABASE reservations
@@ -173,8 +158,6 @@ CREATE DATABASE reservations
 
 ### A. En SQL, la démonstration
 
-Deux bases, même contenu, deux collations. La requête est identique.
-
 ```sql
 -- base en utf8mb4_unicode_ci
 SELECT nom FROM salle WHERE nom = 'elodie';
@@ -182,10 +165,8 @@ SELECT nom FROM salle WHERE nom = 'elodie';
 
 -- base en utf8mb4_bin
 SELECT nom FROM salle WHERE nom = 'elodie';
---  (aucune ligne)
+--  aucune ligne
 ```
-
-> La requête n'a pas changé, la donnée n'a pas changé, le résultat si. Et rien dans le code ne le signale.
 
 ---
 
@@ -193,10 +174,9 @@ SELECT nom FROM salle WHERE nom = 'elodie';
 
 ### B. En SQLModel
 
-- **Rien.** Aucune ligne de Python ne décide du charset. C'est la seule notion du cours qui se décide entièrement hors du code.
-- Le choix se fait **une fois**, à la création de la base, avant la première classe.
-- Le modèle hérite du réglage sans le connaître. Le changer après coup, c'est convertir toutes les colonnes texte, avec le risque de perte.
-- Conséquence pratique : **aucun test ne rattrapera ce choix**. Il se décide, il ne se vérifie pas.
+- Aucune ligne de Python ne décide du charset.
+- Le choix se fait une fois, à la création de la base.
+- Le changer après coup convertit toutes les colonnes texte.
 
 ---
 
@@ -204,17 +184,14 @@ SELECT nom FROM salle WHERE nom = 'elodie';
 
 ### A. En SQL
 
-- `root` sert à administrer, jamais à faire tourner une application.
-- Un compte applicatif a les droits dont l'application a besoin, et pas les autres.
+- `root` administre. Il ne fait pas tourner l'application.
+- Un compte applicatif, avec les seuls droits nécessaires.
 
 ```sql
 CREATE USER 'app_reservations'@'localhost' IDENTIFIED BY '...';
 GRANT SELECT, INSERT, UPDATE, DELETE
   ON reservations.* TO 'app_reservations'@'localhost';
-FLUSH PRIVILEGES;
 ```
-
-> Un compte applicatif compromis ne détruit pas les autres bases du serveur. C'est toute la différence avec `root`, et elle ne coûte que ces trois lignes.
 
 ---
 
@@ -222,11 +199,9 @@ FLUSH PRIVILEGES;
 
 ### B. En SQLModel
 
-C'est exactement ce que consomme `create_engine`, et rien de plus.
-
 ```python
-import os
 from dotenv import load_dotenv
+import os
 from sqlmodel import create_engine
 
 load_dotenv()
@@ -234,12 +209,10 @@ load_dotenv()
 engine = create_engine(
     f"mysql+pymysql://{os.environ['DB_USER']}:{os.environ['DB_PASSWORD']}"
     f"@{os.environ['DB_HOST']}:{os.environ['DB_PORT']}/{os.environ['DB_NAME']}",
-    echo=False,
 )
 ```
 
-- Le fichier `.env` porte les valeurs, le code les lit, le `.gitignore` les garde hors du dépôt.
-- Changer de machine ne touche pas au code : seule l'adresse change.
+- Le `.env` porte les valeurs, le `.gitignore` les garde hors du dépôt.
 
 ---
 
@@ -249,18 +222,18 @@ engine = create_engine(
 
 | Type | Ce qu'il accepte | Le piège |
 | --- | --- | --- |
-| `INT` | -2,1 à 2,1 milliards | trop petit pour un identifiant à forte volumétrie |
-| `VARCHAR(n)` | n caractères | `n` se choisit, il ne se rallonge pas sans `ALTER` |
-| `TEXT` | long, non indexable en entier | trier dessus coûte cher |
-| `DECIMAL(7,2)` | 99 999,99 exact | `FLOAT` arrondit, jamais pour de l'argent |
-| `DATE`, `DATETIME` | date, date et heure | pas de fuseau : il se décide ailleurs |
-| `BOOLEAN` | vrai ou faux | c'est un `TINYINT(1)` déguisé |
+| `INT` | ± 2,1 milliards | trop petit pour un gros volume |
+| `VARCHAR(n)` | n caractères | la longueur ne se rallonge pas sans `ALTER` |
+| `TEXT` | long | trier dessus coûte cher |
+| `DECIMAL(7,2)` | 99 999,99 exact | `FLOAT` arrondit |
+| `DATE`, `DATETIME` | date, date et heure | pas de fuseau |
+| `BOOLEAN` | vrai ou faux | c'est un `TINYINT(1)` |
 
 ---
 
 ## IV. Les types
 
-### A. En SQL, les trois options qui changent l'usage
+### A. En SQL, les options
 
 ```sql
 CREATE TABLE salle (
@@ -272,9 +245,9 @@ CREATE TABLE salle (
 );
 ```
 
-- `AUTO_INCREMENT` : la base attribue l'identifiant, le code ne l'invente pas.
+- `AUTO_INCREMENT` : la base attribue l'identifiant.
 - `DEFAULT` : la valeur existe quand on ne la donne pas.
-- `NULL` : l'absence est autorisée, et elle devra être traitée partout où la colonne est lue.
+- `NULL` : l'absence est autorisée, et devra être traitée.
 
 ---
 
@@ -282,31 +255,29 @@ CREATE TABLE salle (
 
 ### B. En SQLModel
 
-| Annotation Python | Type SQL obtenu | Ce qu'elle change |
+| Annotation | Type SQL | Ce qu'elle change |
 | --- | --- | --- |
 | `int` | `INTEGER` | non nul par défaut |
-| `str` | `VARCHAR` | sans longueur explicite si non bornée |
+| `str` | `VARCHAR` | longueur non bornée |
 | `Decimal` | `DECIMAL` | exact, pour l'argent |
-| `date`, `datetime` | `DATE`, `DATETIME` | pas de fuseau porté par le type |
+| `date`, `datetime` | `DATE`, `DATETIME` | pas de fuseau |
 | `bool` | `BOOLEAN` | stocké comme un entier |
 
-- `int | None` rend la colonne nullable. Ce n'est pas une commodité de typage, c'est une décision de schéma.
-- `Field(max_length=80)` borne la validation du modèle, **pas** la colonne en base : la contrainte réelle se pose en SQL.
+- `int | None` rend la colonne nullable : c'est une décision de schéma.
+- `Field(max_length=80)` borne le modèle, pas la colonne.
 
 ---
 
 ## IV. Les types
 
-### B. En SQLModel, ce que l'affinité ne tient pas
+### B. En SQLModel, la limite
 
-Sur un moteur qui applique les types, une chaîne ne rentre pas dans une colonne entière. Sur SQLite, si.
+Une chaîne ne rentre pas dans une colonne entière. Ce que le type garantit dépend du moteur.
 
 ```python
 # SQLite accepte ceci sans un mot
 INSERT INTO salle (nom, places) VALUES ('B204', 'douze')
 ```
-
-> Sur un serveur, une chaîne ne rentre pas dans une colonne entière. Ce que le type garantit dépend du moteur.
 
 ---
 
@@ -324,7 +295,7 @@ INSERT INTO salle (nom, places) VALUES ('B204', 'douze')
 
 ### A. En SQL
 
-`CREATE TABLE` avec ses colonnes, ses types, sa clé primaire, ses contraintes, sa clé étrangère, et l'action de suppression avec sa raison.
+`CREATE TABLE` : colonnes, types, clé primaire, unicité, `NOT NULL`, `DEFAULT`, `CHECK`, clé étrangère, action de suppression.
 
 ---
 
@@ -332,7 +303,7 @@ INSERT INTO salle (nom, places) VALUES ('B204', 'douze')
 
 ### B. En SQLModel
 
-`table=True`, `Field`, `foreign_key`, `ondelete`, `__table_args__`. Ce que le registre des modèles exige pour que `create_all` voie la table.
+`table=True`, `Field`, `foreign_key`, `ondelete`, `__table_args__`. Le registre des modèles, et ce que `create_all` exige.
 
 ---
 
@@ -340,7 +311,7 @@ INSERT INTO salle (nom, places) VALUES ('B204', 'douze')
 
 ### A. En SQL
 
-`INSERT` d'une ligne, puis de plusieurs. `INSERT ... SELECT`. Les requêtes de contrôle, qui ne sont pas du confort.
+`INSERT` d'une ligne et de plusieurs, `INSERT ... SELECT`, puis les requêtes de contrôle.
 
 ---
 
@@ -348,7 +319,7 @@ INSERT INTO salle (nom, places) VALUES ('B204', 'douze')
 
 ### B. En SQLModel
 
-Moteur, session, `add`, `flush`, `commit`, `rollback`. Et l'ordre des écritures quand deux tables sont liées par une clé étrangère.
+Moteur, session, `add`, `flush`, `commit`, `rollback`. L'ordre des écritures entre deux tables liées.
 
 ---
 
@@ -356,7 +327,7 @@ Moteur, session, `add`, `flush`, `commit`, `rollback`. Et l'ordre des écritures
 
 ### A. En SQL
 
-`ALTER TABLE` : ajouter une colonne, changer un type, poser une contrainte après coup. Ce qu'on fait dès que la base contient des données.
+`ALTER TABLE` : ajouter une colonne, changer un type, poser une contrainte après coup.
 
 ---
 
@@ -364,7 +335,7 @@ Moteur, session, `add`, `flush`, `commit`, `rollback`. Et l'ordre des écritures
 
 ### B. En SQLModel
 
-`create_all` ne migre pas. Il ne voit pas les écarts, ne les signale pas, et l'échec arrive plus tard, ailleurs. Ce que cela impose de faire autrement.
+`create_all` ne migre pas : il ne voit pas les écarts et l'échec arrive plus tard, ailleurs.
 
 ---
 
@@ -382,7 +353,7 @@ Moteur, session, `add`, `flush`, `commit`, `rollback`. Et l'ordre des écritures
 
 ### A. En SQL
 
-`SELECT` avec projection et alias, `DISTINCT`, `WHERE`, `IN`, `BETWEEN`, `LIKE`, le piège de `NULL`, `ORDER BY`, `LIMIT` et `OFFSET`.
+`SELECT` et ses alias, `DISTINCT`, `WHERE`, `IN`, `BETWEEN`, `LIKE`, le piège de `NULL`, `ORDER BY`, `LIMIT` et `OFFSET`.
 
 ---
 
@@ -390,7 +361,7 @@ Moteur, session, `add`, `flush`, `commit`, `rollback`. Et l'ordre des écritures
 
 ### B. En SQLModel
 
-`select()`, `where`, `order_by`, `limit` et `offset`. Le résultat est une collection d'objets, pas des lignes. `first` contre `one`.
+`select()`, `where`, `order_by`, `limit`, `offset`. Le résultat est une collection d'objets. `first` contre `one`.
 
 ---
 
@@ -398,7 +369,7 @@ Moteur, session, `add`, `flush`, `commit`, `rollback`. Et l'ordre des écritures
 
 ### A. En SQL
 
-`COUNT`, `SUM`, `AVG`, `MIN`, `MAX`, `GROUP BY`, `HAVING`, et la différence décisive entre `COUNT(*)` et `COUNT(colonne)`.
+`COUNT`, `SUM`, `AVG`, `MIN`, `MAX`, `GROUP BY`, `HAVING`, et `COUNT(*)` contre `COUNT(colonne)`.
 
 ---
 
@@ -414,7 +385,7 @@ Moteur, session, `add`, `flush`, `commit`, `rollback`. Et l'ordre des écritures
 
 ### A. En SQL
 
-`INNER`, `LEFT`, la ligne qui double sans qu'on l'ait demandé, l'anti-jointure. Ce qu'un `JOIN` répond et qu'aucune autre écriture ne remplace.
+`INNER`, `LEFT`, la ligne qui double sans qu'on l'ait demandé, l'anti-jointure.
 
 ---
 
@@ -422,9 +393,9 @@ Moteur, session, `add`, `flush`, `commit`, `rollback`. Et l'ordre des écritures
 
 ### B. En SQLModel
 
-`selectinload` contre le N+1, avec le comptage des requêtes avant et après. Puis le `JOIN` qu'on écrit quand même dans une application réelle.
+`selectinload` contre le N+1, comptage des requêtes avant et après, puis le `JOIN` qu'on écrit quand même.
 
-> L'ORM évite la jointure dans le cas courant, il ne l'élimine jamais. Le tout-ORM et le tout-SQL sont deux erreurs symétriques.
+> L'ORM évite la jointure dans le cas courant, il ne l'élimine jamais.
 
 ---
 
@@ -442,7 +413,7 @@ Moteur, session, `add`, `flush`, `commit`, `rollback`. Et l'ordre des écritures
 
 ### A. En SQL
 
-`UPDATE` et `DELETE`, la règle du `WHERE`, viser puis tirer. Et le refus de la base quand une clé étrangère tient.
+`UPDATE` et `DELETE`, la règle du `WHERE`, viser puis tirer, et le refus d'une clé étrangère.
 
 ---
 
@@ -450,7 +421,7 @@ Moteur, session, `add`, `flush`, `commit`, `rollback`. Et l'ordre des écritures
 
 ### B. En SQLModel
 
-Lire l'objet, le modifier, le commiter. Supprimer. L'idempotence d'un `DELETE`, et `passive_deletes` quand la base doit agir seule.
+Lire l'objet, le modifier, le commiter. Supprimer. L'idempotence, et `passive_deletes`.
 
 ---
 
@@ -458,7 +429,7 @@ Lire l'objet, le modifier, le commiter. Supprimer. L'idempotence d'un `DELETE`, 
 
 ### A. En SQL
 
-`BEGIN`, `COMMIT`, `ROLLBACK`, ACID, l'autocommit. La démonstration à deux sessions, qui montre ce qu'aucune explication ne remplace.
+`BEGIN`, `COMMIT`, `ROLLBACK`, ACID, l'autocommit. La démonstration à deux sessions.
 
 ---
 
@@ -466,13 +437,13 @@ Lire l'objet, le modifier, le commiter. Supprimer. L'idempotence d'un `DELETE`, 
 
 ### B. En SQLModel
 
-`commit`, `rollback`, `expire_on_commit`, et l'objet détaché qui lève une erreur là où on ne l'attendait pas.
+`commit`, `rollback`, `expire_on_commit`, et l'objet détaché.
 
 ---
 
 ## III. Ce que le code protège
 
-### A. En SQL, la faille exécutée pour de vrai
+### A. En SQL, la faille exécutée
 
 ```python
 email = "' OR '1'='1"
@@ -480,13 +451,13 @@ curseur.execute(f"SELECT * FROM utilisateur WHERE email = '{email}'")
 #  toute la table sort
 ```
 
-Puis la parade, et sa mécanique :
+Puis la parade :
 
 ```python
 curseur.execute("SELECT * FROM utilisateur WHERE email = %s", (email,))
 ```
 
-> La requête préparée n'est pas la faille, elle en est le remède. La valeur liée ne devient jamais du code.
+> La requête préparée n'est pas la faille, elle en est le remède.
 
 ---
 
@@ -494,32 +465,29 @@ curseur.execute("SELECT * FROM utilisateur WHERE email = %s", (email,))
 
 ### B. En SQLModel
 
-- `where()` envoie un **paramètre lié** par construction : l'écriture fautive n'est pas à portée de main.
-- `text(f"...")` reste la trappe ouverte, et elle existe même avec un ORM.
-- Ce que l'ORM ne protège pas : une règle métier, une borne, une contrainte de contrôle. Elles se posent en base ou dans le modèle, pas dans l'espoir.
+- `where()` envoie un paramètre lié par construction.
+- `text(f"...")` reste la trappe ouverte.
+- Une règle métier se pose en base ou dans le modèle, pas dans l'espoir.
 
 ---
 
-## IV. Le TP-00 : conception du back-end
+## IV. Le TP-00
 
-Le socle persistant du domaine, livré à plat, sans HTTP, sans test automatisé.
+Le socle persistant du domaine, à plat, sans HTTP et sans test automatisé.
 
-- Le schéma écrit deux fois, et vérifié à la base.
+- Le schéma écrit deux fois, vérifié à la base.
 - L'amorçage des données.
-- Six opérations dans le repository : créer, lire, lister, filtrer, modifier, supprimer.
-- Les trois refus rendus distinctement : absent, doublon, contrainte violée.
+- Six opérations : créer, lire, lister, filtrer, modifier, supprimer.
+- Trois refus distincts : absent, doublon, contrainte violée.
 - `verifie.py` au vert.
-
-> Ce socle est le point de départ du TP-01, huit jours plus tard. Il n'est pas noté, il est publié.
 
 ---
 
 ## Ce qu'on emporte
 
-- Une base se règle **avant** d'être écrite : charset, collation, utilisateur, types.
-- Un schéma se décide en cardinalités, pas en colonnes.
-- Le SQL reste nécessaire : il écrit, il lit, il joint, et il explique ce que l'ORM fait à sa place.
-- L'ORM n'est pas une abstraction morale, c'est un outil qui a un domaine et des limites.
-- Le socle persistant est livré, et le cours suivant le branche.
+- Une base se règle avant d'être écrite : charset, collation, utilisateur, types.
+- Un schéma se décide en cardinalités.
+- Le SQL écrit, lit, joint, et explique ce que l'ORM fait à sa place.
+- L'ORM a un domaine et des limites.
 
 ---
