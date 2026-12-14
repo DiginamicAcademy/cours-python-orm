@@ -487,8 +487,8 @@ with Session(engine) as session:
 ## Trois chapitres pour lire
 
 - **03 Filtrer** : choisir les lignes et les colonnes.
-- **04 Agréger** : compter, grouper, résumer.
-- **05 Joindre** : croiser deux tables.
+- **04 Joindre** : croiser deux tables.
+- **05 Agréger** : compter, grouper, résumer.
 
 ---
 
@@ -623,51 +623,10 @@ SELECT nom FROM salle ORDER BY id LIMIT 10 OFFSET 20;
 ---
 
 <!-- _class: intercalaire -->
-<!-- header: "04 - Lire : agréger" -->
+<!-- header: "04 - Lire : joindre" -->
 <!-- _header: "" -->
 
-# 04 - Lire : agréger
-
-## Compter, grouper, résumer
-
----
-
-## I. Agréger
-
-```sql
-SELECT COUNT(*) FROM salle;            -- le nombre de lignes
-SELECT COUNT(etage) FROM salle;        -- le nombre d'étages renseignés
-SELECT AVG(places) AS moyenne FROM salle;
-SELECT MIN(places), MAX(places) FROM salle;
-```
-
-- `COUNT(*)` compte les lignes, `COUNT(colonne)` ignore les `NULL`.
-- Un agrégat sans `GROUP BY` répond sur toute la table, en une ligne.
-- `AVG` sur des entiers rend un décimal : attention au sens du nombre.
-
----
-
-## I. Grouper
-
-```sql
-SELECT etage, COUNT(*) AS salles, SUM(places) AS capacite
-FROM salle
-GROUP BY etage
-HAVING SUM(places) > 10
-ORDER BY etage;
-```
-
-- `GROUP BY` fabrique une ligne par groupe.
-- `HAVING` filtre les groupes, `WHERE` filtre les lignes, et l'ordre compte.
-- Hors agrégat, une colonne doit être groupée : sinon la base choisit, ou refuse.
-
----
-
-<!-- _class: intercalaire -->
-<!-- header: "05 - Lire : joindre" -->
-<!-- _header: "" -->
-
-# 05 - Lire : joindre
+# 04 - Lire : joindre
 
 ## Croiser deux tables
 
@@ -723,6 +682,47 @@ WHERE r.id IS NULL;
 - `LEFT JOIN` garde toutes les lignes de gauche, et remplit de `NULL` à droite.
 - Le test `IS NULL` sur la table de droite devient l'anti-jointure.
 - `INNER JOIN` aurait supprimé les salles sans réservation : le résultat est différent.
+
+---
+
+<!-- _class: intercalaire -->
+<!-- header: "05 - Lire : agréger" -->
+<!-- _header: "" -->
+
+# 05 - Lire : agréger
+
+## Compter, grouper, résumer
+
+---
+
+## I. Agréger
+
+```sql
+SELECT COUNT(*) FROM salle;            -- le nombre de lignes
+SELECT COUNT(etage) FROM salle;        -- le nombre d'étages renseignés
+SELECT AVG(places) AS moyenne FROM salle;
+SELECT MIN(places), MAX(places) FROM salle;
+```
+
+- `COUNT(*)` compte les lignes, `COUNT(colonne)` ignore les `NULL`.
+- Un agrégat sans `GROUP BY` répond sur toute la table, en une ligne.
+- `AVG` sur des entiers rend un décimal : attention au sens du nombre.
+
+---
+
+## I. Grouper
+
+```sql
+SELECT etage, COUNT(*) AS salles, SUM(places) AS capacite
+FROM salle
+GROUP BY etage
+HAVING SUM(places) > 10
+ORDER BY etage;
+```
+
+- `GROUP BY` fabrique une ligne par groupe.
+- `HAVING` filtre les groupes, `WHERE` filtre les lignes, et l'ordre compte.
+- Hors agrégat, une colonne doit être groupée : sinon la base choisit, ou refuse.
 
 ---
 
