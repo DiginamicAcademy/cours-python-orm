@@ -316,7 +316,7 @@ SELECT nom, places FROM salle WHERE etage = 3;
 | `INSERT INTO reservation (salle_id) VALUES (99)` | FOREIGN KEY | `Cannot add or update a child row: a foreign key constraint fails ('fk_reservation_salle')` |
 | `INSERT INTO salle (id, nom) VALUES (NULL, 'D1')` | PRIMARY KEY | `Column 'id' cannot be null` |
 
-> Le message d'erreur de la base est un document : il nomme la contrainte violée.
+> « Child » est la ligne qu'on insère, « parent » celle qu'elle désigne. Ce message dit que le parent n'existe pas.
 
 ---
 
